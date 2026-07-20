@@ -1,0 +1,538 @@
+/* AlmeriHub — mobile-first. El CSS base ES el layout móvil.
+   Los @media solo usan min-width: nunca quitan, solo añaden. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #fbfaf7;
+  --bg-soft: #f2efe8;
+  --surface: #ffffff;
+  --text: #1c1a17;
+  --text-soft: #56514a;
+  --text-faint: #7b746a;
+  --border: #e0dad0;
+  --border-strong: #c9c1b4;
+  --accent: #0a6f83;
+  --accent-text: #075766;
+  --focus: #b8560f;
+
+  /* Un color por communityType. Nunca es el único portador de información:
+     la etiqueta textual del tipo va siempre visible en la tarjeta. */
+  --t-conference: #b8560f;
+  --t-tech-meetup: #0a6f83;
+  --t-hacklab: #6b3fa0;
+  --t-collaborative-group: #2f7a3e;
+  --t-default: #7b746a;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(28 26 23 / 6%), 0 4px 12px rgb(28 26 23 / 4%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --bg-soft: #1b1e24;
+    --surface: #1f232a;
+    --text: #eceae6;
+    --text-soft: #b6b2ab;
+    --text-faint: #8d887f;
+    --border: #313640;
+    --border-strong: #454c58;
+    --accent: #5fc4d8;
+    --accent-text: #7fd3e4;
+    --focus: #ffab6b;
+
+    --t-conference: #ff9d5c;
+    --t-tech-meetup: #5fc4d8;
+    --t-hacklab: #b79bea;
+    --t-collaborative-group: #7cc98c;
+    --t-default: #9a948a;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 20%);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  /* 16px mínimo: por debajo, iOS hace zoom al enfocar campos. */
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.9rem, 7vw, 3.2rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent-text); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.15rem;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  z-index: 10;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+/* Visible solo para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- cabecera ---------- */
+
+.site-head {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.site-head .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  padding-block: 0.85rem;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  margin-inline-end: auto;
+}
+.brand span { color: var(--accent-text); }
+.site-nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+.site-nav a { color: var(--text-soft); text-decoration: none; }
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+
+/* ---------- hero ---------- */
+
+.hero { padding-block: 2.75rem 2rem; }
+.hero p.lede {
+  font-size: 1.15rem;
+  color: var(--text-soft);
+  max-width: 40rem;
+}
+.hero .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* min-height 44px: objetivo táctil mínimo. */
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .btn-primary { color: #10262c; }
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: transparent;
+}
+.btn-ghost:hover { background: var(--bg-soft); }
+
+/* ---------- secciones ---------- */
+
+section { padding-block: 1.5rem; }
+.section-intro { color: var(--text-soft); max-width: 44rem; }
+
+.is-what {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.5rem 2rem;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+}
+.panel h2 { font-size: 1.15rem; }
+.panel ul { margin: 0; padding-left: 1.15rem; color: var(--text-soft); }
+.panel li + li { margin-top: 0.45rem; }
+.panel-yes { border-left: 4px solid var(--t-collaborative-group); }
+.panel-no { border-left: 4px solid var(--t-conference); }
+
+/* ---------- grid de comunidades ---------- */
+
+.grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+.grid-head h2 { margin: 0; }
+.count { color: var(--text-faint); font-size: 0.95rem; }
+
+.shuffle-note {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  margin: 0 0 1.25rem;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.1rem 1.15rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--type-color, var(--t-default));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card[data-type="conference"] { --type-color: var(--t-conference); }
+.card[data-type="tech-meetup"] { --type-color: var(--t-tech-meetup); }
+.card[data-type="hacklab"] { --type-color: var(--t-hacklab); }
+.card[data-type="collaborative-group"] { --type-color: var(--t-collaborative-group); }
+
+.card-top { display: flex; align-items: center; gap: 0.75rem; }
+
+/* Logo del directorio si lo hay; si no, iniciales sobre fondo del tipo. */
+.avatar {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--type-color) 16%, transparent);
+  color: var(--type-color);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+img.avatar {
+  /* `contain` y no `cover`: son logos, recortarlos los estropea. */
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px;
+}
+
+.card h3 { margin: 0 0 0.15rem; font-size: 1.08rem; }
+
+/* El título es el enlace principal; ::after cubre la tarjeta entera para que
+   todo el bloque sea clicable sin anidar <a> dentro de <a>. */
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card h3 a:hover { text-decoration: underline; }
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+}
+.meta .type { color: var(--type-color); font-weight: 600; }
+
+.card p.desc {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+/* "Va bien para: Junior · Estudiantes". Solo aparece si la comunidad tiene
+   etiquetada su etapa profesional en el directorio. */
+.audience {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+.audience span {
+  color: var(--text-faint);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-inline-end: 0.15rem;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+.tags li {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.tags .more { border-style: dashed; color: var(--text-faint); }
+/* Móvil: 3 tags visibles. A partir de tablet, 4 (ver @media).
+   El contador "+N" cambia con el breakpoint, así que van los dos valores
+   en el HTML y el CSS enseña el que toca. */
+.tags li[data-overflow] { display: none; }
+.tags .more .at-md { display: none; }
+
+.links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.links a:hover { text-decoration: underline; }
+.links a::after { content: "↗"; font-size: 0.85em; color: var(--text-faint); }
+
+/* Tarjetas que solo son un enlace a otra página (contribuir/). Van dentro de
+   .prose, que es estrecho: se adaptan al hueco en vez de forzar 3 columnas. */
+.grid.link-cards {
+  margin-block: 1.25rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  /* .prose estiliza cualquier <ul>; aquí no queremos viñetas ni sangría. */
+  padding-left: 0;
+  list-style: none;
+}
+.grid.link-cards > li + li { margin-top: 0; }
+.link-cards .card { gap: 0.4rem; }
+.link-cards h3 { margin: 0; }
+/* Aquí la tarjeta entera es un enlace y no hay fila de enlaces debajo que lo
+   delate: el título va en color de enlace para que se note que se puede pulsar. */
+.link-cards h3 a { color: var(--accent-text); }
+.link-cards .desc { font-size: 0.95rem; }
+
+/* ---------- stand-by ---------- */
+
+.standby { background: var(--bg-soft); border-top: 1px solid var(--border); }
+.standby .card { opacity: 0.82; }
+.standby .card:hover,
+.standby .card:focus-within { opacity: 1; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text-soft);
+}
+.badge-archived { background: transparent; border: 1px dashed var(--border-strong); }
+
+/* ---------- avisos ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  animation: rise 0.25s ease-out;
+}
+.toast[hidden] { display: none; }
+@keyframes rise {
+  from { opacity: 0; transform: translate(-50%, 0.5rem); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- contenido largo (FAQ, contribuir) ---------- */
+
+.prose { max-width: 44rem; padding-block: 2rem 1rem; }
+.prose h2 { margin-top: 2.25rem; }
+.prose h3 { margin-top: 1.75rem; }
+.prose ul, .prose ol { padding-left: 1.25rem; color: var(--text-soft); }
+.prose li + li { margin-top: 0.4rem; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+}
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--bg-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-soft);
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 0.35rem 0;
+}
+summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: outside;
+}
+summary::marker { color: var(--text-faint); }
+details[open] summary { color: var(--accent-text); }
+details > :not(summary) { color: var(--text-soft); }
+details > p:last-child { padding-bottom: 0.75rem; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+@media (prefers-color-scheme: dark) {
+  .steps > li::before { color: #10262c; }
+}
+.steps h3 { margin-top: 0; }
+
+/* ---------- pie ---------- */
+
+.site-foot {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding-block: 1.75rem 2.5rem;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+.site-foot ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+
+/* ---------- ampliaciones ---------- */
+
+@media (min-width: 48rem) {
+  .wrap { padding-inline: 1.75rem; }
+  .hero { padding-block: 4rem 2.5rem; }
+  .hero p.lede { font-size: 1.25rem; }
+  section { padding-block: 2rem; }
+  .is-what { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  /* Desde tablet caben 4 tags por tarjeta. */
+  .tags li[data-overflow="4"] { display: revert; }
+  .tags .more .at-sm { display: none; }
+  .tags .more .at-md { display: revert; }
+  .tags .more.sm-only { display: none; }
+}
+
+@media (min-width: 72rem) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

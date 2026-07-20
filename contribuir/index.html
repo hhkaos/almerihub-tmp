@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuir — AlmeriHub</title>
+<meta name="description" content="Cómo añadir tu comunidad tech de Almería a AlmeriHub, corregir sus datos o publicar tus eventos. Sin saber programar.">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌞</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Almeri<span>Hub</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="../#comunidades">Comunidades</a>
+      <a href="../faq/">FAQ</a>
+      <a href="./" aria-current="page">Contribuir</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap prose">
+
+    <h1>Contribuir</h1>
+    <p class="lede">
+      Esta web es un repo de GitHub: todo lo que ves se cambia con un pull request.
+      Para casi todo <strong>no hace falta saber programar</strong>.
+    </p>
+    <blockquote>
+      ¿Prefieres no pelearte con GitHub?
+      <a href="https://github.com/hhkaos/almerihub-tmp/issues/new" rel="noopener">Abre un issue</a>
+      contando lo que quieres y lo hacemos nosotros. En serio: preferimos eso a que tu
+      comunidad se quede fuera.
+    </blockquote>
+
+    <h2>Añadir tu comunidad</h2>
+    <p>
+      La regla corta: <strong>da de alta tu comunidad en el directorio nacional de
+      comunidades tech y aparecerás aquí</strong>. No mantenemos un censo propio —
+      esta web es la vista de Almería de ese directorio, así que un alta te sirve
+      para todo.
+    </p>
+
+    <ol class="steps">
+      <li>
+        <h3>Da de alta la comunidad en el directorio nacional</h3>
+        <p>
+          Necesitas nombre, web, tipo de comunidad, ubicación y unas etiquetas de
+          temática y público. Es un directorio abierto de comunidades tech de toda
+          España, mantenido por
+          <a href="https://github.com/ComBuildersES" rel="noopener">Community Builders</a>.
+        </p>
+        <p>
+          <a class="btn btn-primary" href="https://combuilderses.github.io/communities-directory/es/" rel="noopener">Ir al directorio</a>
+        </p>
+      </li>
+      <li>
+        <h3>Añade su identificador a esta web</h3>
+        <p>
+          Cuando la acepten, tu comunidad tendrá un <code>id</code> en el directorio.
+          Añádelo a <code>data/community-ids.json</code>: es una línea, y se edita desde
+          la propia web de GitHub sin instalar nada.
+        </p>
+        <p>
+          <a class="btn btn-ghost" href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#a%C3%B1adir-una-comunidad" rel="noopener">Ver los pasos con detalle</a>
+        </p>
+      </li>
+      <li>
+        <h3>Ya está</h3>
+        <p>
+          En cuanto se acepte el cambio, tu comunidad sale en la portada. Barajada con
+          el resto, que aquí no hay ranking.
+        </p>
+      </li>
+    </ol>
+
+    <h2>Lo demás, por temas</h2>
+    <p class="section-intro">
+      Cada apartado se explica entero en el <code>CONTRIBUTING.md</code> del repo.
+      Estos son los enlaces directos.
+    </p>
+
+    <ul class="grid link-cards">
+
+      <li class="card" id="organizadores" data-type="hacklab">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#el-grupo-de-organizadores" rel="noopener">
+            El grupo de organizadores<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          Un WhatsApp donde estamos quienes movemos estas comunidades: para no pisarnos
+          las fechas, compartir ponentes y montar cosas juntas. Si promueves algo en
+          Almería, estás invitada.
+        </p>
+      </li>
+
+      <li class="card" id="dudas" data-type="tech-meetup">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#mi-iniciativa-encaja-aqu%C3%AD" rel="noopener">
+            ¿Mi iniciativa encaja aquí?<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          En la duda, proponla: preferimos pecar de inclusivos. Base en Almería, tech en
+          sentido amplio y sin ánimo de lucro. Dónde está el límite exacto se debate
+          en abierto y puedes opinar.
+        </p>
+      </li>
+
+      <li class="card" id="comercial" data-type="conference">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#si-tu-actividad-es-comercial" rel="noopener">
+            Si tu actividad es comercial<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          Este no es tu sitio, y te decimos cuáles sí. Cobrar entrada, en cambio, no te
+          convierte en comercial: muchas conferencias sin ánimo de lucro lo hacen para
+          cubrir costes.
+        </p>
+      </li>
+
+      <li class="card" id="eventos" data-type="collaborative-group">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#que-tus-eventos-aparezcan-autom%C3%A1ticamente" rel="noopener">
+            Que tus eventos aparezcan solos<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          Con un <code>.ics</code> basta, y seguramente ya lo tienes sin saberlo. Es lo
+          que nos permitirá montar un calendario unificado de la provincia.
+        </p>
+      </li>
+
+      <li class="card" id="corregir" data-type="hacklab">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#mantener-los-datos-al-d%C3%ADa" rel="noopener">
+            Mantener los datos al día<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          Esta web no sobrescribe el directorio: los datos se corrigen allí. Revisa de vez
+          en cuando tus etiquetas y el público al que os dirigís — es lo que hace que la
+          gente adecuada os encuentre.
+        </p>
+      </li>
+
+      <li class="card" id="reactivar" data-type="tech-meetup">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#comunidades-en-stand-by" rel="noopener">
+            Retomar una comunidad parada<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          ¿Organizaste una de las que están en stand-by? Cuéntanos si te replantearías
+          retomarla o si te parecería bien ceder el testigo. Y si quieres coger tú alguna,
+          te ponemos en contacto con quien la llevaba.
+        </p>
+      </li>
+
+      <li class="card" id="baja" data-type="collaborative-group">
+        <h3>
+          <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#quitar-una-comunidad" rel="noopener">
+            Quitar una comunidad<span class="sr-only"> (sitio externo)</span>
+          </a>
+        </h3>
+        <p class="desc">
+          Pídelo y ya está, sin explicaciones ni preguntas incómodas.
+        </p>
+      </li>
+
+    </ul>
+
+    <h2>Si vas a tocar el código</h2>
+    <p>
+      No hay build ni dependencias: HTML, CSS y un módulo de JavaScript. Se abre
+      <code>index.html</code> en el navegador y funciona.
+    </p>
+    <p>
+      Lo único con truco es que las tarjetas del listado están generadas — hay que
+      regenerarlas con <code>node tools/build-seed.mjs</code> en vez de editarlas a mano.
+      Está explicado en
+      <a href="https://github.com/hhkaos/almerihub-tmp/blob/main/CONTRIBUTING.md#para-quien-mantiene-el-repo" rel="noopener">el CONTRIBUTING</a>.
+    </p>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="../">Inicio</a></li>
+      <li><a href="../faq/">Preguntas frecuentes</a></li>
+      <li><a href="https://github.com/hhkaos/almerihub-tmp" rel="noopener">Repositorio</a></li>
+    </ul>
+    <p>Sin cookies, sin analítica, sin rastreo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

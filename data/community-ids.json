@@ -1,0 +1,22 @@
+{
+  "_readme": "Qué comunidades del directorio de ComBuilders se muestran en AlmeriHub, por `id`. Una lista explícita en vez de filtrar por el campo `location`: así controlamos qué entra, no dependemos de cómo esté escrito el municipio, y añadir una comunidad es una línea. Los ids son los del directorio: https://github.com/ComBuildersES/communities-directory",
+  "_howToAdd": "1) Da de alta la comunidad en ComBuilders. 2) Busca su `id` en su communities.json. 3) Añádelo aquí con un comentario en `_names`. `node tools/build-seed.mjs` avisa si detecta comunidades de Almería que no estén en esta lista.",
+  "ids": [23, 24, 25, 127, 151, 244, 257, 309, 470, 563, 589, 603],
+  "_names": {
+    "23": "Almería R users",
+    "24": "AlmeríaJS",
+    "25": "AlmeriaTech",
+    "127": "Databeers Almería",
+    "151": "Drupal Almería",
+    "244": "HackLab Almería",
+    "257": "Iniciador Almería",
+    "309": "La Jaquería",
+    "470": "Wikiproyecto Almería",
+    "563": "CanallaCon",
+    "589": "Jam Attack",
+    "603": "AlmerIA SUMMIT"
+  },
+  "_excluded": {
+    "_readme": "Comunidades que salen al filtrar por Almería pero que decidimos NO mostrar. Se documenta el motivo para no volver a discutirlo cada vez. Ver SPEC.md §7.2."
+  }
+}

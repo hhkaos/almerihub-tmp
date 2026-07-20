@@ -1,0 +1,19 @@
+{
+  "_readme": "Descripciones de las tarjetas. Es LO ÚNICO que esta web añade por su cuenta, porque el directorio nacional no tiene un campo para esto. Todo lo demás (nombre, estado, etiquetas, público, enlaces) sale del directorio y NO se sobrescribe aquí: si algo está mal, se corrige en https://combuilderses.github.io/communities-directory/es/ y se refleja solo. Ver SPEC.md §4.4.",
+  "_aviso": "Estos textos los hemos escrito nosotros sin consultar a cada comunidad. Si eres de una de ellas y no te representa, cámbialo: PR de una línea, se acepta sin discutir.",
+  "byId": {
+    "25": "Comunidad tech generalista de Almería: charlas, encuentros y punto de reunión para quien trabaja o quiere trabajar en tecnología en la provincia.",
+    "470": "Grupo de wikimedistas que mejora y amplía el contenido sobre Almería en Wikipedia y proyectos hermanos. Cultura abierta, encuentros y trabajo colaborativo.",
+    "603": "Encuentros sobre inteligencia artificial en Almería, con foco en IA generativa aplicada, startups e innovación.",
+    "309": "Hacklab almeriense. Sesiones abiertas de software y hardware libre, robótica, videojuegos y tecnología con propósito social.",
+    "563": "Congreso de ciberseguridad organizado por CosasDeHackers en Roquetas de Mar. Charlas técnicas y talleres de hacking ético.",
+    "589": "Jam de desarrollo de videojuegos en Viator: se monta un juego en equipo y contrarreloj. Abierta a cualquier nivel.",
+    "127": "Charlas cortas sobre datos alrededor de unas cervezas. Formato Databeers, capítulo de Almería.",
+    "244": "Laboratorio ciudadano de tecnología libre en Almería: software y hardware abierto, cacharreo y activismo digital.",
+    "23": "Grupo de personas usuarias de R en Almería: análisis de datos y estadística con software libre.",
+    "24": "Comunidad almeriense de JavaScript: desarrollo web, Node y el ecosistema que hay alrededor.",
+    "257": "Capítulo almeriense de Iniciador: encuentros de emprendimiento donde quien ha montado algo cuenta cómo le fue.",
+    "151": "Grupo local de Drupal en Almería. Solo se conserva una copia archivada de su web.",
+    "-1": "Capítulo local de la Interaction Design Foundation. Encuentros sobre diseño de interacción, UX y producto digital."
+  }
+}

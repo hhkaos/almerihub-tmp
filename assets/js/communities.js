@@ -1,0 +1,417 @@
+// AlmeriHub — render del directorio.
+//
+// La página ya llega con las tarjetas en el HTML (ver index.html): sin JS
+// funciona igual, solo que en el orden fijo del documento. Este script hace
+// dos cosas encima de eso:
+//   1. Baraja el grid en cada carga (aquí no hay ranking).
+//   2. Revalida los datos contra el directorio de ComBuilders en segundo
+//      plano y refresca el grid si han cambiado.
+//
+// Nada de esto bloquea el primer render. Si algo falla, se queda lo que ya
+// se está viendo. Ver SPEC.md §4.2.
+
+const UPSTREAM =
+  "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json";
+// Resueltas contra la URL del propio script: así funciona igual en un dominio
+// propio (/) que en un GitHub Pages de proyecto (/almerihub/).
+const SEED = new URL("../../data/communities.seed.json", import.meta.url);
+const IDS = new URL("../../data/community-ids.json", import.meta.url);
+const DESCRIPTIONS = new URL("../../data/descriptions.json", import.meta.url);
+const PENDING = new URL("../../data/pending-upstream.json", import.meta.url);
+const LOGOS = new URL("../img/logos/", import.meta.url);
+
+// OJO: subir la versión SIEMPRE que cambie la forma de los objetos cacheados.
+// Si no, quien ya visitó la web sigue viendo el esquema viejo hasta que caduque
+// y los campos nuevos no aparecen. Pasó con `logo` y `audience` (v1 → v2).
+const CACHE_VERSION = "v2";
+const CACHE_KEY = `almerihub:communities:${CACHE_VERSION}`;
+const FETCHED_AT_KEY = `almerihub:communities:fetchedAt:${CACHE_VERSION}`;
+const MAX_AGE_MS = 6 * 60 * 60 * 1000; // 6 h
+
+const TYPE_LABEL = {
+  "tech-meetup": "Meetup",
+  conference: "Conferencia",
+  hacklab: "Hacklab",
+  "collaborative-group": "Grupo colaborativo",
+  "umbrella-org": "Organización paraguas",
+};
+
+const LINK_LABEL = {
+  eventsUrl: "Eventos",
+  github: "GitHub",
+  telegram: "Telegram",
+  whatsapp: "WhatsApp",
+  mastodon: "Mastodon",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  instagram: "Instagram",
+  twitter: "X",
+  twitch: "Twitch",
+  tiktok: "TikTok",
+};
+
+// Solo se pintan estos y en este orden: una tarjeta con ocho enlaces no la
+// lee nadie. El resto sigue en la ficha de ComBuilders.
+const LINK_ORDER = ["eventsUrl", "github", "telegram", "mastodon", "linkedin"];
+
+// De la taxonomía `targetAudience` de ComBuilders solo se pinta la categoría
+// "Etapa profesional": es la que responde a "¿puedo ir si acabo de empezar?".
+// Los perfiles de rol (Cybersecurity Engineer, Game Developer…) ya se intuyen
+// por los tags y llenarían la tarjeta de ruido.
+// https://github.com/ComBuildersES/communities-directory/blob/master/public/data/audience.json
+const AUDIENCE_SHORT = {
+  minors: "Menores",
+  student: "Estudiantes",
+  "junior-developer": "Junior",
+  "career-changer": "Cambio de sector",
+  "senior-staff": "Senior",
+  mentee: "Mentoría",
+  mentor: "Mentoría",
+};
+
+const audienceStage = (ids = []) => [
+  ...new Set(ids.map((id) => AUDIENCE_SHORT[id]).filter(Boolean)),
+];
+
+/* ---------- utilidades ---------- */
+
+/** Fisher–Yates. Barajado in situ. */
+function shuffle(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function initials(name) {
+  const words = name.replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/);
+  const [first, second] = words;
+  // Nombres con mayúscula interna (IxDF, AlmeriaTech) se leen mejor con las dos
+  // primeras letras que cogiendo una inicial de cada palabra.
+  if (/\p{Lu}[\p{L}]*\p{Lu}/u.test(first)) return first.slice(0, 2).toUpperCase();
+  if (!second) return first.slice(0, 2).toUpperCase();
+  return (first[0] + second[0]).toUpperCase();
+}
+
+const el = (tag, props = {}, children = []) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const child of [].concat(children)) {
+    if (child) node.append(child);
+  }
+  return node;
+};
+
+/* ---------- datos ---------- */
+
+async function loadJson(url, { signal } = {}) {
+  const res = await fetch(url, { signal });
+  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+  return res.json();
+}
+
+/** Añade la descripción (lo único que es nuestro) sin tocar nada más.
+ *  Esta web NO sobrescribe el directorio: si un dato está mal, se corrige allí. */
+const withDescription = (c, descriptions) => ({
+  ...c,
+  descriptionEs: descriptions[String(c.id)] ?? "",
+});
+
+function normalize(c) {
+  return {
+    id: c.id,
+    name: c.name,
+    status: c.status ?? "unknown",
+    communityType: c.communityType ?? "",
+    location: c.location ?? "Almería",
+    descriptionEs: c.descriptionEs ?? "",
+    tags: Array.isArray(c.tags) ? c.tags : [],
+    // El seed ya trae `audience` resuelto; de upstream llega como targetAudience.
+    audience: Array.isArray(c.audience)
+      ? c.audience
+      : audienceStage(c.targetAudience),
+    communityUrl: c.communityUrl ?? "",
+    urls: c.urls ?? {},
+    // Copia local del logo del directorio (tools/fetch-logos.mjs). El seed ya lo
+    // trae resuelto; de upstream se deduce de que exista thumbnailUrl.
+    logo: c.logo ?? (c.thumbnailUrl ? `${c.id}.webp` : null),
+    // Se deduce de la URL, no se marca a mano.
+    archivedUrl: /web\.archive\.org/.test(c.communityUrl ?? ""),
+    icsUrl: c.urls?.icsUrl ?? c.icsUrl ?? null,
+    oteFeedUrl: c.urls?.oteFeedUrl ?? c.oteFeedUrl ?? null,
+  };
+}
+
+/** Comparación estable para decidir si el grid ha cambiado de verdad. */
+const fingerprint = (list) =>
+  JSON.stringify(
+    [...list]
+      .sort((a, b) => a.id - b.id)
+      .map((c) => [c.id, c.name, c.status, c.tags.join(","), c.communityUrl])
+  );
+
+function readCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length ? parsed.map(normalize) : null;
+  } catch {
+    return null; // localStorage bloqueado o JSON corrupto: da igual, hay seed.
+  }
+}
+
+/** Borra cachés de versiones anteriores para no dejar basura en el navegador. */
+function dropOldCaches() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("almerihub:communities:") && !key.includes(CACHE_VERSION)) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch {
+    /* localStorage bloqueado: nada que limpiar */
+  }
+}
+
+function writeCache(list) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(list));
+    localStorage.setItem(FETCHED_AT_KEY, new Date().toISOString());
+  } catch {
+    /* modo privado, cuota llena… no es motivo para romper nada */
+  }
+}
+
+function cacheIsFresh() {
+  try {
+    const at = localStorage.getItem(FETCHED_AT_KEY);
+    return Boolean(at) && Date.now() - Date.parse(at) < MAX_AGE_MS;
+  } catch {
+    return false;
+  }
+}
+
+/* ---------- render ---------- */
+
+function renderTags(tags) {
+  const list = el("ul", { className: "tags" });
+  // 4 visibles como máximo (3 en móvil, lo decide el CSS); el resto va al contador.
+  const shown = tags.slice(0, 4);
+  shown.forEach((tag, i) => {
+    const li = el("li", { textContent: `#${tag}` });
+    if (i === 3) li.dataset.overflow = "4";
+    list.append(li);
+  });
+
+  const hiddenSm = tags.length - 3; // ocultos en móvil
+  const hiddenMd = tags.length - 4; // ocultos de tablet en adelante
+  if (hiddenSm > 0) {
+    const more = el("li", { className: "more" });
+    more.append(el("span", { className: "at-sm", textContent: `+${hiddenSm}` }));
+    if (hiddenMd > 0) {
+      more.append(el("span", { className: "at-md", textContent: `+${hiddenMd}` }));
+    } else {
+      // A partir de tablet caben todos: el contador sobra y el CSS lo esconde.
+      more.classList.add("sm-only");
+    }
+    list.append(more);
+  }
+  return list;
+}
+
+function renderLinks(c) {
+  const links = el("div", { className: "links" });
+
+  const main = el("a", {
+    href: c.communityUrl,
+    rel: "noopener",
+    textContent: c.archivedUrl ? "Copia archivada" : "Web",
+  });
+  links.append(main);
+
+  for (const key of LINK_ORDER) {
+    const href = c.urls?.[key];
+    if (!href || href === c.communityUrl) continue;
+    links.append(
+      el("a", { href, rel: "noopener", textContent: LINK_LABEL[key] ?? key })
+    );
+  }
+  return links;
+}
+
+/** Logo del directorio si lo hay; si no (o si falla la carga), iniciales. */
+function avatar(c) {
+  const fallback = () =>
+    el("div", {
+      className: "avatar",
+      textContent: initials(c.name),
+      ariaHidden: "true",
+    });
+
+  if (!c.logo) return fallback();
+
+  const img = el("img", {
+    className: "avatar",
+    src: new URL(c.logo, LOGOS).href,
+    alt: "",
+    width: 128,
+    height: 128,
+    loading: "lazy",
+    decoding: "async",
+  });
+  // Si el fichero no está (logo nuevo upstream aún no descargado), iniciales.
+  img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });
+  return img;
+}
+
+function renderCard(c) {
+  const card = el("li", { className: "card" });
+  card.dataset.type = c.communityType;
+
+  const heading = el("h3");
+  const titleLink = el("a", {
+    href: c.communityUrl,
+    rel: "noopener",
+    textContent: c.name,
+  });
+  titleLink.append(
+    el("span", { className: "sr-only", textContent: " (sitio externo)" })
+  );
+  heading.append(titleLink);
+
+  const meta = el("div", { className: "meta" }, [
+    el("span", {
+      className: "type",
+      textContent: TYPE_LABEL[c.communityType] ?? "Comunidad",
+    }),
+    el("span", { textContent: c.location }),
+  ]);
+  if (c.status !== "active") {
+    meta.append(el("span", { className: "badge", textContent: "En stand-by" }));
+  }
+  if (c.archivedUrl) {
+    meta.append(
+      el("span", { className: "badge badge-archived", textContent: "Archivada" })
+    );
+  }
+
+  card.append(
+    el("div", { className: "card-top" }, [avatar(c), el("div", {}, [heading, meta])])
+  );
+
+  if (c.descriptionEs) {
+    card.append(el("p", { className: "desc", textContent: c.descriptionEs }));
+  }
+  if (c.audience.length) {
+    card.append(
+      el("p", { className: "audience" }, [
+        el("span", { textContent: "Va bien para" }),
+        ` ${c.audience.join(" · ")}`,
+      ])
+    );
+  }
+  if (c.tags.length) card.append(renderTags(c.tags));
+  card.append(renderLinks(c));
+
+  return card;
+}
+
+function paint(gridEl, list) {
+  gridEl.replaceChildren(...list.map(renderCard));
+  const counter = document.querySelector(
+    `[data-count-for="${gridEl.id}"]`
+  );
+  if (counter) counter.textContent = `${list.length}`;
+}
+
+function toast(message) {
+  const node = document.getElementById("toast");
+  if (!node) return;
+  node.textContent = message;
+  node.hidden = false;
+  setTimeout(() => {
+    node.hidden = true;
+  }, 6000);
+}
+
+/* ---------- arranque ---------- */
+
+const gridActive = document.getElementById("grid-activas");
+const gridStandby = document.getElementById("grid-standby");
+
+const isActive = (c) => c.status === "active";
+
+function render(list) {
+  // Se barajan por separado para que las inactivas no se cuelen entre las activas.
+  if (gridActive) paint(gridActive, shuffle(list.filter(isActive)));
+  if (gridStandby) paint(gridStandby, shuffle(list.filter((c) => !isActive(c))));
+}
+
+async function boot() {
+  if (!gridActive && !gridStandby) return;
+  dropOldCaches();
+
+  // 1. Pintar ya, con lo que haya: caché primero, seed si no hay caché.
+  let current = readCache();
+  if (!current) {
+    try {
+      const seed = await loadJson(SEED);
+      current = seed.communities.map(normalize);
+    } catch {
+      return; // Se queda el HTML estático, que es correcto. No tocamos nada.
+    }
+  }
+  render(current);
+
+  // 2. Revalidar en segundo plano, sin prisa y sin bloquear.
+  if (cacheIsFresh()) return;
+  revalidate(current);
+}
+
+async function revalidate(current) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const [all, allowlist, descriptions, pending] = await Promise.all([
+      loadJson(UPSTREAM, { signal: controller.signal }),
+      loadJson(IDS, { signal: controller.signal }),
+      loadJson(DESCRIPTIONS, { signal: controller.signal }).catch(() => ({})),
+      loadJson(PENDING, { signal: controller.signal }).catch(() => ({})),
+    ]);
+
+    // Lista explícita de ids, no filtro por `location`: lo que se ve aquí se
+    // decide en data/community-ids.json.
+    const allowed = new Set(allowlist.ids ?? []);
+    const fresh = [
+      ...all.filter((c) => allowed.has(c.id)),
+      // Fichas provisionales: comunidades cuya alta upstream está en curso.
+      ...(pending.communities ?? []).filter(
+        (p) => !all.some((c) => c.communityUrl === p.communityUrl)
+      ),
+    ]
+      .map((c) => withDescription(c, descriptions.byId ?? {}))
+      .map(normalize);
+    if (!fresh.length) return; // Filtro roto o formato cambiado: no pisamos nada.
+
+    writeCache(fresh);
+
+    if (fingerprint(fresh) !== fingerprint(current)) {
+      render(fresh);
+      toast("Directorio actualizado");
+    }
+  } catch {
+    // Sin red, upstream caído, CORS, JSON inválido: silencio. Ya hay datos en pantalla.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// requestIdleCallback donde exista: la revalidación no compite con el primer render.
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(boot, { timeout: 2000 });
+} else {
+  setTimeout(boot, 200);
+}

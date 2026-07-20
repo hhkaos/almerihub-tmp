@@ -1,0 +1,34 @@
+name: Comprobaciones
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Lunes a las 6:00 UTC: avisa si el directorio de ComBuilders ha cambiado
+    # y el seed local se ha quedado atrás.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Sin dependencias que instalar: el script solo usa fetch y fs.
+      - name: El seed y las tarjetas están al día
+        run: node tools/build-seed.mjs --check
+
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Los JSON de data/ son válidos
+        run: |
+          for f in data/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" \
+              && echo "ok  $f" || exit 1
+          done

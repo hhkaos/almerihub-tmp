@@ -1,0 +1,281 @@
+{
+  "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con los overrides ya aplicados. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders o, si no cabe allí, a data/overrides.json.",
+  "generatedAt": "2026-07-20",
+  "source": "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json",
+  "communities": [
+    {
+      "id": -1,
+      "name": "IxDF Almería",
+      "status": "active",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Capítulo local de la Interaction Design Foundation. Encuentros sobre diseño de interacción, UX y producto digital.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/",
+      "urls": {
+        "eventsUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/"
+      },
+      "logo": null,
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 25,
+      "name": "AlmeriaTech",
+      "status": "active",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Comunidad tech generalista de Almería: charlas, encuentros y punto de reunión para quien trabaja o quiere trabajar en tecnología en la provincia.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://www.almeriatech.es/",
+      "urls": {
+        "youtube": "https://www.youtube.com/@AlmeriaTech_es/videos",
+        "linkedin": "https://www.linkedin.com/company/almeriatech/",
+        "instagram": "https://www.instagram.com/almeriatech_es/",
+        "twitter": "https://twitter.com/almeriatech_es",
+        "github": "https://github.com/almeriatech"
+      },
+      "logo": "25.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 309,
+      "name": "La Jaquería",
+      "status": "active",
+      "communityType": "hacklab",
+      "location": "Almería",
+      "descriptionEs": "Hacklab almeriense. Sesiones abiertas de software y hardware libre, robótica, videojuegos y tecnología con propósito social.",
+      "tags": [
+        "tech4good",
+        "digital-activism",
+        "tech-ethics",
+        "stem",
+        "open-hardware",
+        "free-software",
+        "game-development",
+        "game-design",
+        "indie-games",
+        "robotics"
+      ],
+      "audience": [
+        "Junior",
+        "Estudiantes",
+        "Senior",
+        "Cambio de sector"
+      ],
+      "communityUrl": "https://lajaqueria.org/sesiones/",
+      "urls": {
+        "github": "https://github.com/LaJaqueria",
+        "instagram": "https://instagram.com/lajaqueria",
+        "twitter": "https://www.twitter.com/LaJaqueria",
+        "youtube": "https://youtube.com/channel/UCYKcbF-qtcpfLj4WpUNOH2w"
+      },
+      "logo": "309.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 470,
+      "name": "Wikiproyecto Almería",
+      "status": "active",
+      "communityType": "collaborative-group",
+      "location": "Almería",
+      "descriptionEs": "Grupo de wikimedistas que mejora y amplía el contenido sobre Almería en Wikipedia y proyectos hermanos. Cultura abierta, encuentros y trabajo colaborativo.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://es.wikipedia.org/wiki/Wikiproyecto:Almer%C3%ADa/",
+      "urls": {
+        "telegram": "https://t.me/WP_Almeria",
+        "eventsUrl": "https://es.wikipedia.org/wiki/Wikiproyecto:Almer%C3%ADa/Actividades"
+      },
+      "logo": "470.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 563,
+      "name": "CanallaCon",
+      "status": "active",
+      "communityType": "conference",
+      "location": "Roquetas de Mar, Almería",
+      "descriptionEs": "Congreso de ciberseguridad organizado por CosasDeHackers en Roquetas de Mar. Charlas técnicas y talleres de hacking ético.",
+      "tags": [
+        "cybersecurity",
+        "ethical-hacking",
+        "pentesting",
+        "cloud-security",
+        "web-security",
+        "cryptography",
+        "digital-forensics"
+      ],
+      "audience": [],
+      "communityUrl": "https://canallacon.com/",
+      "urls": {
+        "twitter": "https://x.com/CosasDeHackers",
+        "youtube": "https://www.youtube.com/@CosasDeHackers",
+        "twitch": "https://www.twitch.tv/cosasdehackers",
+        "instagram": "https://www.instagram.com/cosasdehackers/",
+        "linkedin": "https://www.linkedin.com/company/cosasdehackers/",
+        "telegram": "https://t.me/CosasDeHackers"
+      },
+      "logo": "563.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 589,
+      "name": "Jam Attack",
+      "status": "active",
+      "communityType": "conference",
+      "location": "Viator, Almería",
+      "descriptionEs": "Jam de desarrollo de videojuegos en Viator: se monta un juego en equipo y contrarreloj. Abierta a cualquier nivel.",
+      "tags": [
+        "game-development",
+        "vfx",
+        "3d-modeling",
+        "game-design",
+        "indie-games",
+        "unity",
+        "unreal-engine"
+      ],
+      "audience": [
+        "Menores",
+        "Junior",
+        "Estudiantes",
+        "Cambio de sector"
+      ],
+      "communityUrl": "https://arcadejam.github.io/",
+      "urls": {
+        "twitter": "https://x.com/heartbytestudio",
+        "instagram": "https://instagram.com/arcadebits"
+      },
+      "logo": "589.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 603,
+      "name": "AlmerIA SUMMIT",
+      "status": "active",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Encuentros sobre inteligencia artificial en Almería, con foco en IA generativa aplicada, startups e innovación.",
+      "tags": [
+        "generative-ai",
+        "startups",
+        "innovation"
+      ],
+      "audience": [],
+      "communityUrl": "https://iaenalmeria.com/",
+      "urls": {
+        "instagram": "https://www.instagram.com/iaenalmeria/",
+        "whatsapp": "https://chat.whatsapp.com/CPrkjmfpdR6LbLct23hi4Y"
+      },
+      "logo": "603.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 23,
+      "name": "Almería R users",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Grupo de personas usuarias de R en Almería: análisis de datos y estadística con software libre.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://almeriarusers.wordpress.com/",
+      "urls": {
+        "twitter": "https://x.com/AlmeriaRUsers",
+        "web": "https://almeriarusers.wordpress.com/"
+      },
+      "logo": "23.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 24,
+      "name": "AlmeríaJS",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Comunidad almeriense de JavaScript: desarrollo web, Node y el ecosistema que hay alrededor.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://x.com/AlmeriaJs",
+      "urls": {
+        "twitter": "https://x.com/AlmeriaJs",
+        "eventsUrl": "https://www.meetup.com/es-es/almeriajs/"
+      },
+      "logo": "24.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 127,
+      "name": "Databeers Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Charlas cortas sobre datos alrededor de unas cervezas. Formato Databeers, capítulo de Almería.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://www.meetup.com/es-ES/databeers-almeria/",
+      "urls": {
+        "eventsUrl": "https://www.meetup.com/es-ES/databeers-almeria/"
+      },
+      "logo": "127.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 151,
+      "name": "Drupal Almería",
+      "status": "unknown",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Grupo local de Drupal en Almería. Solo se conserva una copia archivada de su web.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "http://web.archive.org/web/20250531043545/https://groups.drupal.org/almeria",
+      "urls": {},
+      "logo": null,
+      "archivedUrl": true,
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 244,
+      "name": "HackLab",
+      "status": "inactive",
+      "communityType": "collaborative-group",
+      "location": "Almería",
+      "descriptionEs": "Laboratorio ciudadano de tecnología libre en Almería: software y hardware abierto, cacharreo y activismo digital.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://hacklabalmeria.net/",
+      "urls": {},
+      "logo": "244.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 257,
+      "name": "Iniciador Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Capítulo almeriense de Iniciador: encuentros de emprendimiento donde quien ha montado algo cuenta cómo le fue.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://iniciador.com/Almeria",
+      "urls": {},
+      "logo": null,
+      "icsUrl": null,
+      "oteFeedUrl": null
+    }
+  ]
+}

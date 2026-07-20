@@ -1,0 +1,19 @@
+{
+  "_readme": "Fichas PROVISIONALES de comunidades cuya alta en el directorio nacional está en curso. No son un parche sobre el directorio: son comunidades que todavía no existen allí. En cuanto aparezcan upstream hay que borrarlas de aquí y añadir su `id` a community-ids.json — el build avisa si una ficha de aquí ya existe en el directorio. Ver SPEC.md §4.5.",
+  "communities": [
+    {
+      "id": -1,
+      "name": "IxDF Almería",
+      "status": "active",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "tags": [],
+      "targetAudience": [],
+      "communityUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/",
+      "urls": {
+        "eventsUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/"
+      },
+      "_altaUpstream": "pendiente"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+# Cómo contribuir a AlmeriHub
+
+Esta web es un repo de GitHub. Todo lo que ves se cambia con un *pull request*, y
+no hace falta saber programar para la mayoría de cosas.
+
+Si algo de aquí no se entiende, [abre un issue](https://github.com/hhkaos/almerihub-tmp/issues/new)
+y lo hacemos por ti. En serio: preferimos eso a que te quedes fuera.
+
+---
+
+## Añadir una comunidad
+
+**La regla corta: da de alta tu comunidad en el directorio nacional de comunidades tech y aparecerás aquí.**
+
+AlmeriHub no mantiene su propio censo de comunidades. Es la vista de Almería del
+[directorio nacional de comunidades tech](https://combuilderses.github.io/communities-directory/es/),
+un proyecto nacional que ya recoge más de 600 comunidades tech de toda España. Con un
+alta apareces en las dos webs (y en las de otras provincias que usan el mismo directorio),
+y los datos viven en un único sitio en vez de desperdigados.
+
+### Paso 1 — Alta en el directorio nacional
+
+Ve a [combuilderses.github.io/communities-directory](https://combuilderses.github.io/communities-directory/es/)
+y sigue su procedimiento de alta. Necesitarás, como mínimo: nombre, web, tipo de
+comunidad, ubicación y unas etiquetas de temática.
+
+### Paso 2 — Añade su `id` a esta web
+
+Una vez aceptada el alta, tu comunidad tiene un `id` en
+[`communities.json`](https://github.com/ComBuildersES/communities-directory/blob/master/public/data/communities.json).
+Añádelo a [`data/community-ids.json`](data/community-ids.json):
+
+```json
+{
+  "ids": [23, 24, 25, 603, TU_ID],
+  "_names": {
+    "TU_ID": "Nombre de tu comunidad"
+  }
+}
+```
+
+Se puede editar desde la web de GitHub, sin instalar nada: abre el fichero, pulsa el
+lápiz, cambia la línea y GitHub te crea el PR solo.
+
+> **¿Por qué una lista y no filtrar por "Almería" automáticamente?** Porque así
+> controlamos qué entra y no dependemos de cómo esté escrito el municipio en cada ficha.
+
+---
+
+<a id="organizadores"></a>
+
+## El grupo de organizadores
+
+Detrás de esta web estamos algunas de las personas que movemos estas mismas comunidades.
+Hay un grupo de WhatsApp para coordinarnos: no pisarnos las fechas, compartir ponentes y
+espacios, y montar cosas juntas.
+
+**Si promueves una comunidad tech en Almería, estás invitada.** Da igual que lleve años
+funcionando o que la estés empezando esta semana.
+
+Para entrar, [abre un issue](https://github.com/hhkaos/almerihub-tmp/issues/new) y te
+contamos. No hace falta que tu comunidad esté ya listada aquí.
+
+---
+
+<a id="dudas"></a>
+
+## ¿Mi iniciativa encaja aquí?
+
+**En la duda, proponla.** Preferimos pecar de inclusivos.
+
+Los requisitos son pocos: que tenga base en Almería, que sea tech en un sentido
+amplio y que **no tenga ánimo de lucro**.
+
+Dónde está el límite de "comunidad tech" no es una pregunta cerrada, y no la
+respondemos nosotros por nuestra cuenta: se está debatiendo en abierto en
+[este hilo de Community Builders](https://github.com/ComBuildersES/communities-directory/issues/62),
+donde puedes leer los casos dudosos y opinar. Nuestra postura, alineada con ese hilo:
+
+- **"Tech" en sentido transversal, no purista.** Si lo limitáramos a informática pura
+  se quedaría fuera gente que claramente aporta. El Wikiproyecto Almería es el ejemplo:
+  casi nadie allí es informático, pero comparten valores y dinámicas de comunidad tech.
+- **Cuenta el espíritu de comunidad, no la etiqueta.** Una iniciativa que en la práctica
+  funciona como negocio o escuela con envoltorio comunitario no encaja, aunque se
+  declare *non-profit*.
+- **Temática mixta no excluye.** Tech + cultura, tech + deporte, sectoriales tipo
+  AgroTech o CivicTech: entran con sus etiquetas puestas, para que quien quiera
+  pueda distinguirlas.
+- **Los eventos sueltos no son comunidad.** Listamos comunidades y organizaciones,
+  no un hackathón concreto — salvo conferencias recurrentes con identidad propia.
+
+<a id="comercial"></a>
+
+### Si tu actividad es comercial
+
+Este no es tu sitio, y no es nada personal: la web existe para dar visibilidad a
+iniciativas sin ánimo de lucro y mezclarlas con promoción comercial le quitaría
+todo el sentido.
+
+Para llegar a público tech en Almería tienes alternativas mejores:
+[Meetup](https://www.meetup.com/), [Eventbrite](https://www.eventbrite.es/) o
+[Luma](https://lu.ma/) para tus propios eventos, LinkedIn para difusión, y los
+canales de las comunidades listadas si alguna considera que tu propuesta les
+interesa — pregúntales directamente.
+
+Cobrar entrada **no** te convierte en comercial: muchas conferencias sin ánimo de lucro
+cobran para cubrir sala, catering o viajes de ponentes. La diferencia está en si alguien
+se lleva beneficio.
+
+---
+
+<a id="eventos"></a>
+
+## Que tus eventos aparezcan automáticamente
+
+**Hoy: publica un `.ics` y pásanos el enlace.** Un calendario en una URL estable, nada más.
+Meetup, Google Calendar, Luma y Eventbrite ya lo exportan; no tienes que montar nada.
+El enlace va en tu ficha del directorio.
+
+Es lo que nos permitirá montar el calendario unificado de la provincia: una sola
+página donde ver qué pasa esta semana en Almería.
+
+**A futuro: OpenTechEvents.** ICS se queda corto para eventos técnicos — no sabe de
+ponentes, precios, CFP ni accesibilidad. Estamos colaborando con otras comunidades en la
+spec [OpenTechEvents](https://opentechevents.org/) para llegar a algo más versátil:
+un feed JSON en URL estable, descubrible con un `<link>` en el `<head>` de tu web y
+exportable a iCal, RSS y schema.org sin duplicar trabajo. Cuando esté lista lo
+contaremos. **No hace falta que hagas nada ahora**; si te apetece participar en la
+conversación, eres bienvenida.
+
+---
+
+<a id="corregir"></a>
+
+## Mantener los datos al día
+
+**Los datos de tu comunidad se corrigen en el
+[directorio nacional](https://combuilderses.github.io/communities-directory/es/), no aquí.**
+Nombre, web, redes, estado, etiquetas de temática, público al que os dirigís: todo eso
+vive en su `communities.json`. Lo cambias allí y en unas horas se refleja en esta web
+sola — y de paso en cualquier otra web provincial que use los mismos datos.
+
+**Esta web no sobrescribe el directorio.** Es una decisión deliberada: si dejáramos
+parches locales, acabaríamos con dos versiones de la verdad y el trabajo de mantener el
+directorio nacional se desperdiciaría. Lo que se ve aquí es lo que hay allí.
+
+Si eres organizadora, **revisa tu ficha de vez en cuando**. Merece especialmente la pena:
+
+- **Las etiquetas de temática** (`tags`). Sin ellas, tu tarjeta sale desnuda y cuesta más
+  que alguien con tus mismos intereses te encuentre.
+- **El público al que os dirigís** (`targetAudience`). Es lo que hace que la tarjeta diga
+  "va bien para estudiantes / junior / cambio de sector", que es justo lo que mira quien
+  duda de si ese sitio es para ella. El catálogo de públicos está
+  [aquí](https://github.com/ComBuildersES/communities-directory/blob/master/public/data/audience.json).
+- **El estado** (`status`), si habéis parado o habéis vuelto.
+
+### Lo único que vive en este repo
+
+Las **descripciones** de las tarjetas: el directorio no tiene un campo para eso, así que
+las hemos escrito nosotros, en [`data/descriptions.json`](data/descriptions.json). Son
+texto nuestro, no datos del directorio.
+
+Las escribimos sin consultaros. **Si la de tu comunidad no os representa, cambiadla.**
+Es un PR de una línea y lo aceptamos sin discutir: es vuestra comunidad, no nuestra.
+
+---
+
+<a id="reactivar"></a>
+
+## Comunidades en stand-by
+
+Las comunidades paradas no se borran: se quedan marcadas como "en stand-by". Sirven
+para saber qué se ha intentado ya en Almería, y varias podrían volver si alguien
+coge el testigo.
+
+**Si organizaste una de ellas**, nos gustaría hablar contigo:
+
+- **¿Te replantearías retomarla?** Cuéntanos qué haría falta. A lo mejor es cuestión de
+  encontrar a dos personas más, o un sitio donde quedar, y eso sí lo podemos mover.
+- **¿Prefieres pasar el testigo?** Hay gente con ganas de organizar cosas que no sabe por
+  dónde empezar, y arrancar sobre algo que ya existió es mucho más fácil que desde cero.
+  Si te parece bien que otra gente lo retome, dínoslo y hacemos de puente.
+- **¿No quieres ni una cosa ni otra?** Perfecto también. Y si prefieres que la
+  comunidad no aparezca listada, la quitamos sin más.
+
+**Si quieres coger tú una comunidad parada**, escríbenos y buscamos a quien la llevaba
+para poneros en contacto.
+
+Y lo operativo:
+
+- **¿Tu comunidad ha vuelto?** Cambia su `status` a `active` en el directorio.
+- **¿Quieres montar algo nuevo y buscas gente?** También va por issues. Difundir eso
+  es literalmente para lo que existe esta web.
+
+---
+
+<a id="baja"></a>
+
+## Quitar una comunidad
+
+Pídelo y ya está, sin explicaciones. Un issue o un PR quitando el `id` de
+`community-ids.json`. Si además quieres salir del directorio nacional, eso se pide
+allí.
+
+---
+
+## Para quien mantiene el repo
+
+El HTML de las tarjetas está generado, no se edita a mano:
+
+```bash
+node tools/build-seed.mjs          # regenera data/communities.seed.json y las tarjetas de index.html
+node tools/build-seed.mjs --check  # falla si algo está desactualizado (lo usa CI)
+```
+
+Descarga el directorio, filtra por `data/community-ids.json`, aplica los overrides y
+reescribe los bloques `<!-- CARDS:… -->` de `index.html`. Eso es lo que hace que la
+web funcione con JavaScript desactivado. También avisa por consola de comunidades de
+Almería que hayan aparecido upstream y aún no estén listadas.
+
+Requiere Node 18+. No hay dependencias que instalar.
+
+Al tocar el render hay que tocar **los dos sitios**: `tools/build-seed.mjs` (estático)
+y `assets/js/communities.js` (cliente). Producen el mismo HTML a propósito.
