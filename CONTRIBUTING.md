@@ -1,7 +1,11 @@
 # Cómo contribuir a AlmeriHub
 
-Esta web es un repo de GitHub. Todo lo que ves se cambia con un *pull request*, y
-no hace falta saber programar para la mayoría de cosas.
+Esta web la mantenemos entre quienes organizamos varias de las comunidades que salen
+listadas en ella. No hay una entidad detrás: si organizas algo en Almería, esto es tan
+tuyo como nuestro y puedes tocarlo.
+
+Es un repo de GitHub. Todo lo que ves se cambia con un *pull request*, y no hace falta
+saber programar para la mayoría de cosas.
 
 Si algo de aquí no se entiende, [abre un issue](https://github.com/hhkaos/almerihub-tmp/issues/new)
 y lo hacemos por ti. En serio: preferimos eso a que te quedes fuera.
@@ -51,11 +55,12 @@ lápiz, cambia la línea y GitHub te crea el PR solo.
 
 ## El grupo de organizadores
 
-Detrás de esta web estamos algunas de las personas que movemos estas mismas comunidades.
-Hay un grupo de WhatsApp para coordinarnos: no pisarnos las fechas, compartir ponentes y
-espacios, y montar cosas juntas.
+Aquí no hay separación entre "quien mantiene la web" y "las comunidades": son las mismas
+personas. Hay un grupo de WhatsApp donde nos coordinamos para no pisarnos las fechas,
+compartir ponentes y espacios, y montar cosas juntas. De ahí sale también lo que se
+cambia en esta web.
 
-**Si promueves una comunidad tech en Almería, estás invitada.** Da igual que lleve años
+**Si promueves una comunidad tech en Almería, te queremos ahí.** Da igual que lleve años
 funcionando o que la estés empezando esta semana.
 
 Para entrar, [abre un issue](https://github.com/hhkaos/almerihub-tmp/issues/new) y te
@@ -126,7 +131,7 @@ spec [OpenTechEvents](https://opentechevents.org/) para llegar a algo más vers�
 un feed JSON en URL estable, descubrible con un `<link>` en el `<head>` de tu web y
 exportable a iCal, RSS y schema.org sin duplicar trabajo. Cuando esté lista lo
 contaremos. **No hace falta que hagas nada ahora**; si te apetece participar en la
-conversación, eres bienvenida.
+conversación, ahí estamos.
 
 ---
 
@@ -144,13 +149,13 @@ sola — y de paso en cualquier otra web provincial que use los mismos datos.
 parches locales, acabaríamos con dos versiones de la verdad y el trabajo de mantener el
 directorio nacional se desperdiciaría. Lo que se ve aquí es lo que hay allí.
 
-Si eres organizadora, **revisa tu ficha de vez en cuando**. Merece especialmente la pena:
+Si organizas una comunidad, **revisa su ficha de vez en cuando**. Merece especialmente la pena:
 
 - **Las etiquetas de temática** (`tags`). Sin ellas, tu tarjeta sale desnuda y cuesta más
   que alguien con tus mismos intereses te encuentre.
 - **El público al que os dirigís** (`targetAudience`). Es lo que hace que la tarjeta diga
   "va bien para estudiantes / junior / cambio de sector", que es justo lo que mira quien
-  duda de si ese sitio es para ella. El catálogo de públicos está
+  duda de si encajará ahí. El catálogo de públicos está
   [aquí](https://github.com/ComBuildersES/communities-directory/blob/master/public/data/audience.json).
 - **El estado** (`status`), si habéis parado o habéis vuelto.
 

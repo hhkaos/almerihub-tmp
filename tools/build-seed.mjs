@@ -258,12 +258,29 @@ console.log(
   `Almería: ${communities.length} comunidades (${activas.length} activas, ${standby.length} en stand-by)`
 );
 
+// Huella del contenido: cambia solo si cambian las comunidades, no en cada
+// ejecución. El navegador la usa para saber si su caché es de un despliegue
+// anterior y hay que tirarla (ver assets/js/communities.js).
+const contentHash = (() => {
+  const canonical = JSON.stringify(
+    [...communities]
+      .sort((a, b) => a.id - b.id)
+      .map((c) => [c.id, c.name, c.status, c.tags.join(","), c.communityUrl])
+  );
+  let h = 5381;
+  for (let i = 0; i < canonical.length; i++) {
+    h = ((h << 5) + h + canonical.charCodeAt(i)) >>> 0;
+  }
+  return h.toString(36);
+})();
+
 const seed =
   JSON.stringify(
     {
       _readme:
         "Snapshot del directorio de ComBuilders filtrado a Almería, con los overrides ya aplicados. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders o, si no cabe allí, a data/overrides.json.",
       generatedAt: new Date().toISOString().slice(0, 10),
+      contentHash,
       source: UPSTREAM,
       communities,
     },

@@ -151,14 +151,25 @@ const fingerprint = (list) =>
       .map((c) => [c.id, c.name, c.status, c.tags.join(","), c.communityUrl])
   );
 
-function readCache() {
+/** Caché válida solo si se escribió sobre el mismo despliegue que se está viendo.
+ *  Si el HTML es más nuevo (hubo deploy), la caché está obsoleta por definición:
+ *  se tira. Sin esto, una caché reciente puede *ocultar* comunidades que el
+ *  despliegue ya trae — que es exactamente el fallo que tuvo GDG Almería. */
+function readCache(seedHash) {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length ? parsed.map(normalize) : null;
+    if (parsed?.seedHash !== seedHash) {
+      localStorage.removeItem(CACHE_KEY);
+      localStorage.removeItem(FETCHED_AT_KEY);
+      return null;
+    }
+    return Array.isArray(parsed.communities) && parsed.communities.length
+      ? parsed.communities.map(normalize)
+      : null;
   } catch {
-    return null; // localStorage bloqueado o JSON corrupto: da igual, hay seed.
+    return null; // localStorage bloqueado o JSON corrupto: da igual, está el HTML.
   }
 }
 
@@ -175,9 +186,12 @@ function dropOldCaches() {
   }
 }
 
-function writeCache(list) {
+function writeCache(list, seedHash) {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(list));
+    localStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ seedHash, communities: list })
+    );
     localStorage.setItem(FETCHED_AT_KEY, new Date().toISOString());
   } catch {
     /* modo privado, cuota llena… no es motivo para romper nada */
@@ -349,28 +363,47 @@ function render(list) {
   if (gridStandby) paint(gridStandby, shuffle(list.filter((c) => !isActive(c))));
 }
 
+/** Baraja las tarjetas que ya vienen en el HTML, sin repintarlas.
+ *  Es lo primero que pasa y no necesita ni datos ni red: el HTML estático ya
+ *  trae el contenido correcto del último despliegue. */
+function shuffleStaticCards() {
+  for (const grid of [gridActive, gridStandby]) {
+    if (!grid) continue;
+    const cards = [...grid.children];
+    if (cards.length > 1) grid.replaceChildren(...shuffle(cards));
+  }
+}
+
 async function boot() {
   if (!gridActive && !gridStandby) return;
   dropOldCaches();
 
-  // 1. Pintar ya, con lo que haya: caché primero, seed si no hay caché.
-  let current = readCache();
-  if (!current) {
-    try {
-      const seed = await loadJson(SEED);
-      current = seed.communities.map(normalize);
-    } catch {
-      return; // Se queda el HTML estático, que es correcto. No tocamos nada.
-    }
-  }
-  render(current);
+  // 1. Barajar lo que ya está pintado. Instantáneo y sin red.
+  shuffleStaticCards();
 
-  // 2. Revalidar en segundo plano, sin prisa y sin bloquear.
+  // 2. ¿Hubo cambios en el directorio DESPUÉS del último despliegue? Eso es lo
+  //    único que la caché puede aportar sobre el HTML, y solo vale si se guardó
+  //    sobre este mismo despliegue.
+  let seed;
+  try {
+    seed = await loadJson(SEED);
+  } catch {
+    return; // Sin seed no hay con qué comparar. El HTML ya es correcto.
+  }
+  const seedHash = seed.contentHash ?? "";
+  const seedList = seed.communities.map(normalize);
+
+  const cached = readCache(seedHash);
+  if (cached && fingerprint(cached) !== fingerprint(seedList)) {
+    render(cached);
+  }
+
+  // 3. Revalidar contra el directorio, en segundo plano.
   if (cacheIsFresh()) return;
-  revalidate(current);
+  revalidate(cached ?? seedList, seedHash);
 }
 
-async function revalidate(current) {
+async function revalidate(current, seedHash) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
 
@@ -396,7 +429,7 @@ async function revalidate(current) {
       .map(normalize);
     if (!fresh.length) return; // Filtro roto o formato cambiado: no pisamos nada.
 
-    writeCache(fresh);
+    writeCache(fresh, seedHash);
 
     if (fingerprint(fresh) !== fingerprint(current)) {
       render(fresh);

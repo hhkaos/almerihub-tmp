@@ -14,6 +14,20 @@
         "eventsUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/"
       },
       "_altaUpstream": "pendiente"
+    },
+    {
+      "id": -2,
+      "name": "GDG Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "tags": [],
+      "targetAudience": [],
+      "communityUrl": "https://www.meetup.com/gdgalmeria/",
+      "urls": {
+        "eventsUrl": "https://www.meetup.com/gdgalmeria/"
+      },
+      "_altaUpstream": "pendiente — el directorio ya tiene ~25 capítulos GDG (ids 195-205 y siguientes), así que el alta debería ser directa"
     }
   ]
 }

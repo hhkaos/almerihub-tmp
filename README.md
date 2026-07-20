@@ -4,7 +4,8 @@ Las comunidades tech de Almería, en un solo sitio.
 
 Un nexo entre las iniciativas que ya existen —meetups, hacklabs, congresos,
 asociaciones— para que se vean, se encuentren y colaboren. **No es una comunidad
-nueva** ni organiza eventos propios.
+nueva** ni organiza eventos propios: lo mantenemos entre quienes organizamos varias
+de las comunidades que salen listadas aquí.
 
 Iniciativa hermana de [GranadaTech](https://www.granadatech.org/) y equivalentes en
 otras provincias.

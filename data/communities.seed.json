@@ -1,6 +1,7 @@
 {
   "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con los overrides ya aplicados. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders o, si no cabe allí, a data/overrides.json.",
   "generatedAt": "2026-07-20",
+  "contentHash": "1r9x28r",
   "source": "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json",
   "communities": [
     {
@@ -175,6 +176,23 @@
         "whatsapp": "https://chat.whatsapp.com/CPrkjmfpdR6LbLct23hi4Y"
       },
       "logo": "603.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": -2,
+      "name": "GDG Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Capítulo almeriense de los Google Developer Groups: encuentros sobre tecnologías de Google, Android y desarrollo en general.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://www.meetup.com/gdgalmeria/",
+      "urls": {
+        "eventsUrl": "https://www.meetup.com/gdgalmeria/"
+      },
+      "logo": null,
       "icsUrl": null,
       "oteFeedUrl": null
     },
