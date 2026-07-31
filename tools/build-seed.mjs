@@ -59,10 +59,9 @@ const audienceStage = (ids = []) => [
 ];
 
 const isActive = (c) => c.status === "active";
-// Solo para avisar al mantenedor de altas nuevas: el filtro de verdad es la
-// lista explícita de data/community-ids.json.
-const looksAlmeria = (c) =>
-  typeof c.location === "string" && /almer[íi]a/i.test(c.location);
+// Provincia incluida: "Almería", "Almeria, Spain", "Roquetas de Mar, Almería"…
+// Mantener idéntico en assets/js/communities.js y tools/fetch-logos.mjs.
+const isAlmeria = (c) => /almer[íi]a/i.test(c.location ?? "");
 
 const esc = (s) =>
   String(s).replace(
@@ -209,30 +208,34 @@ const read = async (file) =>
 
 const descriptions = (await read("descriptions.json")).byId ?? {};
 const pending = (await read("pending-upstream.json")).communities ?? [];
-const allowed = new Set((await read("community-ids.json")).ids);
+const filter = await read("community-filter.json");
+const include = new Set(Object.keys(filter.include ?? {}).map(Number));
+const exclude = new Set(Object.keys(filter.exclude ?? {}).map(Number));
+// Se muestra todo Almería del directorio; community-filter.json solo ajusta
+// casos raros. Misma lógica que assets/js/communities.js.
+const show = (c) => (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id);
 
-const res = await fetch(UPSTREAM);
+// Cache-buster: raw.githubusercontent (Fastly) cachea 5 min y durante ese rato
+// distintos POP sirven copias distintas tras un cambio. El snapshot committeado
+// tiene que reflejar el estado REAL del directorio, no una copia rezagada.
+const res = await fetch(`${UPSTREAM}?_=${Date.now()}`);
 if (!res.ok) throw new Error(`Upstream devolvió HTTP ${res.status}`);
 const all = await res.json();
 
-// Aviso de altas nuevas: comunidades de Almería que upstream ya tiene y
-// nosotros aún no listamos. No se añaden solas, se decide a mano.
-const candidatas = all.filter((c) => looksAlmeria(c) && !allowed.has(c.id));
-if (candidatas.length) {
-  console.log("\nNuevas en el directorio y no listadas todavía:");
-  for (const c of candidatas) console.log(`  ${c.id}  ${c.name} — ${c.communityUrl}`);
-  console.log("Si encajan, añade su id a data/community-ids.json.\n");
-}
-
-const faltan = [...allowed].filter((id) => !all.some((c) => c.id === id));
-if (faltan.length) {
+// include/exclude son la única curación manual. Avisa si alguno ya no existe
+// upstream (id renumerado o comunidad borrada), para poder limpiarlo.
+const fantasma = [...include, ...exclude].filter(
+  (id) => !all.some((c) => c.id === id)
+);
+if (fantasma.length) {
   console.warn(
-    `Aviso: ids en community-ids.json que ya no existen upstream: ${faltan.join(", ")}`
+    `Aviso: ids en community-filter.json que ya no existen upstream: ${fantasma.join(", ")}`
   );
 }
 
 // Las fichas provisionales dejan de serlo en cuanto la comunidad aparece en el
-// directorio: entonces hay que borrarlas de aquí y añadir su id a la allowlist.
+// directorio: entonces basta con borrarlas de aquí (si su location es de Almería
+// se muestran solas; si no, se añade su id a `include` en community-filter.json).
 const yaUpstream = pending.filter((p) =>
   all.some((c) => c.communityUrl === p.communityUrl)
 );
@@ -240,11 +243,11 @@ if (yaUpstream.length) {
   console.warn(
     `\nYa están en el directorio y siguen en pending-upstream.json: ${yaUpstream
       .map((c) => c.name)
-      .join(", ")}.\nBórralas de ahí y añade su id a community-ids.json.\n`
+      .join(", ")}.\nBórralas de ahí (community-filter.json solo si no son de Almería).\n`
   );
 }
 
-const communities = [...all.filter((c) => allowed.has(c.id)), ...pending]
+const communities = [...all.filter(show), ...pending]
   .map((c) => withDescription(c, descriptions))
   .map(normalize)
   // Activas primero y, dentro de cada grupo, por id: orden estable para que

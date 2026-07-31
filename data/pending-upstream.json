@@ -1,5 +1,5 @@
 {
-  "_readme": "Fichas PROVISIONALES de comunidades cuya alta en el directorio nacional está en curso. No son un parche sobre el directorio: son comunidades que todavía no existen allí. En cuanto aparezcan upstream hay que borrarlas de aquí y añadir su `id` a community-ids.json — el build avisa si una ficha de aquí ya existe en el directorio. Ver SPEC.md §4.5.",
+  "_readme": "Fichas PROVISIONALES de comunidades cuya alta en el directorio nacional está en curso. No son un parche sobre el directorio: son comunidades que todavía no existen allí. En cuanto aparezcan upstream hay que borrarlas de aquí (si su location es de Almería se muestran solas; si no, se añade su id a `include` en community-filter.json) — el build avisa si una ficha de aquí ya existe en el directorio. Ver SPEC.md §4.5.",
   "communities": [
     {
       "id": -1,

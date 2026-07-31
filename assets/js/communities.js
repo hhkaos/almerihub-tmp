@@ -15,7 +15,7 @@ const UPSTREAM =
 // Resueltas contra la URL del propio script: así funciona igual en un dominio
 // propio (/) que en un GitHub Pages de proyecto (/almerihub/).
 const SEED = new URL("../../data/communities.seed.json", import.meta.url);
-const IDS = new URL("../../data/community-ids.json", import.meta.url);
+const FILTER = new URL("../../data/community-filter.json", import.meta.url);
 const DESCRIPTIONS = new URL("../../data/descriptions.json", import.meta.url);
 const PENDING = new URL("../../data/pending-upstream.json", import.meta.url);
 const LOGOS = new URL("../img/logos/", import.meta.url);
@@ -25,8 +25,6 @@ const LOGOS = new URL("../img/logos/", import.meta.url);
 // y los campos nuevos no aparecen. Pasó con `logo` y `audience` (v1 → v2).
 const CACHE_VERSION = "v2";
 const CACHE_KEY = `almerihub:communities:${CACHE_VERSION}`;
-const FETCHED_AT_KEY = `almerihub:communities:fetchedAt:${CACHE_VERSION}`;
-const MAX_AGE_MS = 6 * 60 * 60 * 1000; // 6 h
 
 const TYPE_LABEL = {
   "tech-meetup": "Meetup",
@@ -72,6 +70,10 @@ const AUDIENCE_SHORT = {
 const audienceStage = (ids = []) => [
   ...new Set(ids.map((id) => AUDIENCE_SHORT[id]).filter(Boolean)),
 ];
+
+// Provincia incluida: "Almería", "Almeria, Spain", "Roquetas de Mar, Almería"…
+// Mantener idéntico en tools/build-seed.mjs y tools/fetch-logos.mjs.
+const isAlmeria = (c) => /almer[íi]a/i.test(c.location ?? "");
 
 /* ---------- utilidades ---------- */
 
@@ -162,7 +164,6 @@ function readCache(seedHash) {
     const parsed = JSON.parse(raw);
     if (parsed?.seedHash !== seedHash) {
       localStorage.removeItem(CACHE_KEY);
-      localStorage.removeItem(FETCHED_AT_KEY);
       return null;
     }
     return Array.isArray(parsed.communities) && parsed.communities.length
@@ -192,18 +193,8 @@ function writeCache(list, seedHash) {
       CACHE_KEY,
       JSON.stringify({ seedHash, communities: list })
     );
-    localStorage.setItem(FETCHED_AT_KEY, new Date().toISOString());
   } catch {
     /* modo privado, cuota llena… no es motivo para romper nada */
-  }
-}
-
-function cacheIsFresh() {
-  try {
-    const at = localStorage.getItem(FETCHED_AT_KEY);
-    return Boolean(at) && Date.now() - Date.parse(at) < MAX_AGE_MS;
-  } catch {
-    return false;
   }
 }
 
@@ -409,13 +400,14 @@ async function boot() {
   const seedHash = seed.contentHash ?? "";
   const seedList = seed.communities.map(normalize);
 
+  // La caché solo sirve para pintar al instante lo último que se vio mientras
+  // llega la respuesta del directorio; no frena la revalidación.
   const cached = readCache(seedHash);
   if (cached && fingerprint(cached) !== fingerprint(seedList)) {
     render(cached);
   }
 
-  // 3. Revalidar contra el directorio, en segundo plano.
-  if (cacheIsFresh()) return;
+  // 3. Revalidar contra el directorio en cada carga, en segundo plano.
   revalidate(cached ?? seedList, seedHash);
 }
 
@@ -424,18 +416,24 @@ async function revalidate(current, seedHash) {
   const timeout = setTimeout(() => controller.abort(), 15000);
 
   try {
-    const [all, allowlist, descriptions, pending] = await Promise.all([
+    const [all, filter, descriptions, pending] = await Promise.all([
       loadJson(UPSTREAM, { signal: controller.signal }),
-      loadJson(IDS, { signal: controller.signal }),
+      loadJson(FILTER, { signal: controller.signal }),
       loadJson(DESCRIPTIONS, { signal: controller.signal }).catch(() => ({})),
       loadJson(PENDING, { signal: controller.signal }).catch(() => ({})),
     ]);
 
-    // Lista explícita de ids, no filtro por `location`: lo que se ve aquí se
-    // decide en data/community-ids.json.
-    const allowed = new Set(allowlist.ids ?? []);
+    // Se muestran solas todas las de Almería del directorio (una nueva aparece
+    // sin tocar el repo). data/community-filter.json solo ajusta casos raros:
+    // `include` fuerza mostrar sin location de Almería; `exclude` oculta.
+    // MISMA lógica en tools/build-seed.mjs y tools/fetch-logos.mjs: si tocas una,
+    // toca las otras.
+    const include = new Set(Object.keys(filter.include ?? {}).map(Number));
+    const exclude = new Set(Object.keys(filter.exclude ?? {}).map(Number));
+    const show = (c) =>
+      (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id);
     const fresh = [
-      ...all.filter((c) => allowed.has(c.id)),
+      ...all.filter(show),
       // Fichas provisionales: comunidades cuya alta upstream está en curso.
       ...(pending.communities ?? []).filter(
         (p) => !all.some((c) => c.communityUrl === p.communityUrl)

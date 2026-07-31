@@ -14,10 +14,12 @@ otras provincias.
 
 Date de alta en el
 [directorio nacional de comunidades tech](https://combuilderses.github.io/communities-directory/es/)
-y añade su `id` a [`data/community-ids.json`](data/community-ids.json). Los detalles,
-en [CONTRIBUTING.md](CONTRIBUTING.md).
+con la ubicación en Almería. **Y ya**: esta web muestra sola todas las comunidades
+del directorio cuya ubicación sea de la provincia, así que aparecerás sin tocar este
+repo. Los detalles, en [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Si no te apañas con GitHub, abre un issue y lo hacemos nosotros.
+Si tu comunidad es de aquí pero no tiene una ubicación concreta en el directorio (una
+iniciativa regional, un evento itinerante…), abre un issue y la añadimos a mano.
 
 ## Cómo funciona
 
@@ -25,8 +27,9 @@ Web estática, sin build ni dependencias: HTML, CSS y un módulo de JavaScript.
 Se abre `index.html` en el navegador y ya.
 
 - **Los datos vienen del [directorio nacional de comunidades tech](https://github.com/ComBuildersES/communities-directory)**.
-  Aquí solo se elige qué `id`s se muestran: **esta web no sobrescribe el directorio**.
-  Si un dato está mal, se corrige allí y se refleja aquí solo.
+  Se muestran solas las comunidades cuya ubicación es de Almería: **esta web no
+  sobrescribe el directorio**. Si un dato está mal, se corrige allí y se refleja aquí
+  solo. `data/community-filter.json` solo afina casos raros (incluir/excluir a mano).
 - **Las tarjetas están en el HTML**, así que la web funciona con JavaScript desactivado.
   El JS solo baraja el orden y revalida los datos en segundo plano.
 - **El orden es aleatorio** en cada carga. No hay ranking.
@@ -40,7 +43,7 @@ contribuir/             cómo añadir o corregir una comunidad
 assets/css/main.css     estilos (mobile-first)
 assets/js/communities.js  barajado + revalidación en segundo plano
 assets/img/logos/       copias locales de los logos del directorio
-data/community-ids.json qué comunidades se muestran  ← lo que se edita normalmente
+data/community-filter.json  afina el filtro (incluir/excluir a mano), normalmente vacío
 data/descriptions.json  las descripciones de las tarjetas (lo único propio)
 data/pending-upstream.json  fichas provisionales, alta en el directorio en curso
 data/communities.seed.json  snapshot generado, no editar a mano

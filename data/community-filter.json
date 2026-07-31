@@ -1,0 +1,7 @@
+{
+  "_readme": "Ajuste fino de qué comunidades del directorio de ComBuilders se muestran en AlmeriHub. POR DEFECTO NO HAY QUE TOCAR NADA: se muestran solas todas las del directorio cuya `location` sea de Almería (provincia incluida: Roquetas, Viator…), así que una comunidad nueva de Almería aparece sin editar este repo. Esto solo cubre los dos casos raros de abajo. Los ids son los del directorio: https://github.com/ComBuildersES/communities-directory",
+  "_include": "Ids a mostrar AUNQUE su `location` no diga Almería: comunidades regionales o 'virtuales', sin ubicación concreta, que sí son de aquí. Formato id → motivo.",
+  "include": {},
+  "_exclude": "Ids que salen al filtrar por Almería pero que NO queremos mostrar (mal etiquetadas, fuera de alcance…). Formato id → motivo, para no rediscutirlo. Ver SPEC.md §7.2.",
+  "exclude": {}
+}

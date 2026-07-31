@@ -28,26 +28,28 @@ Ve a [combuilderses.github.io/communities-directory](https://combuilderses.githu
 y sigue su procedimiento de alta. Necesitarás, como mínimo: nombre, web, tipo de
 comunidad, ubicación y unas etiquetas de temática.
 
-### Paso 2 — Añade su `id` a esta web
+### Paso 2 — Ya está
 
-Una vez aceptada el alta, tu comunidad tiene un `id` en
-[`communities.json`](https://github.com/ComBuildersES/communities-directory/blob/master/public/data/communities.json).
-Añádelo a [`data/community-ids.json`](data/community-ids.json):
+Si en el directorio tu comunidad tiene la ubicación en Almería (o en un municipio de la
+provincia: Roquetas, Viator…), **no hay que hacer nada más**: esta web muestra sola
+todas las de Almería y tu comunidad aparecerá en la portada en la siguiente carga.
+
+La excepción es si tu comunidad es de aquí pero en el directorio no tiene una ubicación
+concreta (una iniciativa regional o "virtual"). Entonces se añade su `id` a mano en
+[`data/community-filter.json`](data/community-filter.json), dentro de `include`:
 
 ```json
 {
-  "ids": [23, 24, 25, 603, TU_ID],
-  "_names": {
-    "TU_ID": "Nombre de tu comunidad"
-  }
+  "include": { "TU_ID": "por qué se incluye pese a no tener location de Almería" }
 }
 ```
 
 Se puede editar desde la web de GitHub, sin instalar nada: abre el fichero, pulsa el
-lápiz, cambia la línea y GitHub te crea el PR solo.
+lápiz y GitHub te crea el PR solo. O abre un issue y lo hacemos nosotros.
 
-> **¿Por qué una lista y no filtrar por "Almería" automáticamente?** Porque así
-> controlamos qué entra y no dependemos de cómo esté escrito el municipio en cada ficha.
+> **¿Por qué por ubicación y no una lista a mano?** Para que una comunidad nueva de
+> Almería aparezca sola, sin que nadie tenga que tocar este repo. `include`/`exclude`
+> en `community-filter.json` quedan solo para los casos raros.
 
 ---
 
@@ -203,8 +205,8 @@ Y lo operativo:
 
 ## Quitar una comunidad
 
-Pídelo y ya está, sin explicaciones. Un issue o un PR quitando el `id` de
-`community-ids.json`. Si además quieres salir del directorio nacional, eso se pide
+Pídelo y ya está, sin explicaciones. Un issue o un PR añadiendo tu `id` a `exclude` en
+`community-filter.json`. Si además quieres salir del directorio nacional, eso se pide
 allí.
 
 ---
@@ -218,10 +220,10 @@ node tools/build-seed.mjs          # regenera data/communities.seed.json y las t
 node tools/build-seed.mjs --check  # falla si algo está desactualizado (lo usa CI)
 ```
 
-Descarga el directorio, filtra por `data/community-ids.json`, aplica los overrides y
-reescribe los bloques `<!-- CARDS:… -->` de `index.html`. Eso es lo que hace que la
-web funcione con JavaScript desactivado. También avisa por consola de comunidades de
-Almería que hayan aparecido upstream y aún no estén listadas.
+Descarga el directorio, filtra por ubicación (Almería) aplicando los ajustes de
+`data/community-filter.json`, y reescribe los bloques `<!-- CARDS:… -->` de `index.html`.
+Eso es lo que hace que la web funcione con JavaScript desactivado. También avisa por
+consola si algún `id` de `community-filter.json` ya no existe upstream.
 
 Requiere Node 18+. No hay dependencias que instalar.
 

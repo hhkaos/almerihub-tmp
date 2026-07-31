@@ -12,7 +12,7 @@
 // llegan a pesar 100 KB. Necesita `sips` (macOS) y `cwebp`; si no están, guarda
 // el original y avisa.
 
-import { mkdir, writeFile, unlink, stat } from "node:fs/promises";
+import { mkdir, writeFile, unlink, stat, readFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
@@ -31,14 +31,15 @@ const has = async (bin) =>
     () => false
   );
 
-const allowed = new Set(
-  JSON.parse(
-    await (await import("node:fs/promises")).readFile(
-      new URL("data/community-ids.json", root),
-      "utf8"
-    )
-  ).ids
+// Mismo filtro que assets/js/communities.js y tools/build-seed.mjs: todo
+// Almería del directorio, más los ajustes de data/community-filter.json.
+const isAlmeria = (c) => /almer[íi]a/i.test(c.location ?? "");
+const filter = JSON.parse(
+  await readFile(new URL("data/community-filter.json", root), "utf8")
 );
+const include = new Set(Object.keys(filter.include ?? {}).map(Number));
+const exclude = new Set(Object.keys(filter.exclude ?? {}).map(Number));
+const show = (c) => (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id);
 
 const all = await (await fetch(UPSTREAM)).json();
 await mkdir(outDir, { recursive: true });
@@ -53,7 +54,7 @@ if (!puedeReescalar) {
 let ok = 0;
 const sinLogo = [];
 
-for (const c of all.filter((x) => allowed.has(x.id))) {
+for (const c of all.filter(show)) {
   if (!c.thumbnailUrl) {
     sinLogo.push(c.name);
     continue;

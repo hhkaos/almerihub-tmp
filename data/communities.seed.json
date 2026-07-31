@@ -1,7 +1,7 @@
 {
   "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con los overrides ya aplicados. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders o, si no cabe allí, a data/overrides.json.",
-  "generatedAt": "2026-07-20",
-  "contentHash": "1r9x28r",
+  "generatedAt": "2026-07-31",
+  "contentHash": "2wy1v7",
   "source": "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json",
   "communities": [
     {
@@ -292,6 +292,46 @@
       "communityUrl": "https://iniciador.com/Almeria",
       "urls": {},
       "logo": null,
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 623,
+      "name": "Betabeers Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almeria, Spain",
+      "descriptionEs": "Capítulo almeriense de Betabeers: quedadas informales donde se presentan proyectos tech y se hace networking entre quienes desarrollan y emprenden.",
+      "tags": [],
+      "audience": [],
+      "communityUrl": "https://betabeers.com/community/betabeers-almeria-25/",
+      "urls": {
+        "twitter": "https://x.com/betabeersalm"
+      },
+      "logo": "623.webp",
+      "icsUrl": null,
+      "oteFeedUrl": null
+    },
+    {
+      "id": 624,
+      "name": "Geoinquietos Almería",
+      "status": "inactive",
+      "communityType": "tech-meetup",
+      "location": "Almería",
+      "descriptionEs": "Grupo almeriense de Geoinquietos: comunidad en torno a la geomática libre, los datos abiertos y OpenStreetMap.",
+      "tags": [
+        "geospatial",
+        "data-visualization",
+        "data-engineering",
+        "data-science",
+        "spatial-databases"
+      ],
+      "audience": [],
+      "communityUrl": "https://wiki.osgeo.org/wiki/Geoinquietos_Almer%C3%ADa",
+      "urls": {
+        "twitter": "https://x.com/geoinquietosalm"
+      },
+      "logo": "624.webp",
       "icsUrl": null,
       "oteFeedUrl": null
     }
