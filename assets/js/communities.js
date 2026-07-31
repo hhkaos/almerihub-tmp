@@ -334,6 +334,9 @@ function renderCard(c) {
 
 function paint(gridEl, list) {
   gridEl.replaceChildren(...list.map(renderCard));
+  // La tarjeta CTA no cuenta como comunidad: va detrás y no toca el contador.
+  const cta = ctaCards.get(gridEl);
+  if (cta) gridEl.append(cta);
   const counter = document.querySelector(
     `[data-count-for="${gridEl.id}"]`
   );
@@ -355,6 +358,16 @@ function toast(message) {
 const gridActive = document.getElementById("grid-activas");
 const gridStandby = document.getElementById("grid-standby");
 
+// Tarjetas de "call to action" (¿falta la mía?, ¿recuerdas otra?). Viven en el
+// HTML y no son datos: no se barajan ni se repintan, solo se mantienen fijas al
+// final de su grid pase lo que pase (shuffle, render desde caché, revalidación).
+const ctaCards = new Map();
+for (const grid of [gridActive, gridStandby]) {
+  if (!grid) continue;
+  const cta = grid.querySelector(":scope > .card-cta");
+  if (cta) ctaCards.set(grid, cta);
+}
+
 const isActive = (c) => c.status === "active";
 
 function render(list) {
@@ -369,8 +382,11 @@ function render(list) {
 function shuffleStaticCards() {
   for (const grid of [gridActive, gridStandby]) {
     if (!grid) continue;
-    const cards = [...grid.children];
+    const cta = ctaCards.get(grid);
+    const cards = [...grid.children].filter((c) => c !== cta);
     if (cards.length > 1) grid.replaceChildren(...shuffle(cards));
+    else grid.replaceChildren(...cards);
+    if (cta) grid.append(cta); // siempre la última.
   }
 }
 

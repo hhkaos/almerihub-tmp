@@ -377,6 +377,46 @@ img.avatar {
 .link-cards h3 a { color: var(--accent-text); }
 .link-cards .desc { font-size: 0.95rem; }
 
+/* ---------- tarjeta "call to action" (¿falta la mía?, ¿recuerdas otra?) ----
+   Se mezcla con las comunidades pero se distingue: borde discontinuo y tinte
+   del acento. No es una comunidad, es una invitación a sumar una. */
+.card-cta {
+  border-style: dashed;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  box-shadow: none;
+}
+.standby .card-cta { opacity: 1; }
+.card-cta .avatar {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-text);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.card-cta .meta .type { color: var(--accent-text); }
+/* Enlace interno: flecha "seguir aquí", no "↗ sitio externo". */
+.card-cta .links a::after { content: "→"; }
+
+/* ---------- banda call-to-action (montar algo sin comunidad) ---------- */
+
+.cta-band {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cta-panel {
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.cta-panel h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
+.cta-panel p { color: var(--text-soft); max-width: 46rem; }
+.cta-panel .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
 /* ---------- stand-by ---------- */
 
 .standby { background: var(--bg-soft); border-top: 1px solid var(--border); }
