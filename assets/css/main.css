@@ -22,6 +22,7 @@
   --t-tech-meetup: #0a6f83;
   --t-hacklab: #6b3fa0;
   --t-collaborative-group: #2f7a3e;
+  --t-persona: #9c3272;
   --t-default: #7b746a;
 
   --radius: 12px;
@@ -46,6 +47,7 @@
     --t-tech-meetup: #5fc4d8;
     --t-hacklab: #b79bea;
     --t-collaborative-group: #7cc98c;
+    --t-persona: #f0a3cf;
     --t-default: #9a948a;
 
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 20%);
@@ -55,6 +57,11 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+/* `display` en una clase gana a `display:none` del atributo `hidden`, y aquí hay
+   bastantes elementos con display propio (.card, .btn, .filters) que se ocultan
+   con `hidden` desde JS. Sin esto, filtrar no esconde nada. */
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -135,7 +142,15 @@ a:hover { text-decoration-thickness: 2px; }
   margin-inline-end: auto;
 }
 .brand span { color: var(--accent-text); }
-.site-nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+/* flex-wrap: con seis enlaces, en un móvil estrecho no caben en una línea y sin
+   esto la cabecera desborda a lo ancho. */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.95rem;
+  min-width: 0;
+}
 .site-nav a { color: var(--text-soft); text-decoration: none; }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
@@ -397,26 +412,6 @@ img.avatar {
 /* Enlace interno: flecha "seguir aquí", no "↗ sitio externo". */
 .card-cta .links a::after { content: "→"; }
 
-/* ---------- banda call-to-action (montar algo sin comunidad) ---------- */
-
-.cta-band {
-  background: var(--bg-soft);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.cta-panel {
-  border-left: 4px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
-}
-.cta-panel h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
-.cta-panel p { color: var(--text-soft); max-width: 46rem; }
-.cta-panel .cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.25rem;
-}
-
 /* ---------- stand-by ---------- */
 
 .standby { background: var(--bg-soft); border-top: 1px solid var(--border); }
@@ -575,4 +570,265 @@ details > p:last-child { padding-bottom: 0.75rem; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- nota discreta del hero ---------- */
+
+.hero-note {
+  margin-top: 1.3rem;
+  font-size: 0.92rem;
+  color: var(--text-faint);
+  max-width: 38rem;
+}
+
+/* ---------- avisos destacados ----------
+   .notice-proto es el que dice que los perfiles son inventados. Tiene que
+   cantar: es lo que impide leer el prototipo como un directorio real. */
+
+.notice {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  max-width: 48rem;
+}
+.notice-proto {
+  border-color: var(--t-persona);
+  border-left-width: 4px;
+  border-left-style: solid;
+  background: color-mix(in srgb, var(--t-persona) 8%, var(--surface));
+}
+.notice-proto strong { color: var(--text); }
+
+/* ---------- sección de personas ----------
+   Es la primera cosa después del hero: lleva fondo propio para que se lea como
+   el contenido principal y no como un apartado más. */
+
+.people {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: 2rem;
+}
+.people .section-intro { margin-bottom: 1.5rem; }
+
+.card[data-type="persona"] { --type-color: var(--t-persona); }
+
+/* Perfil ficticio: sin enlaces de contacto y sin nada que simule adopción
+   (ni seguidores, ni "activo hace 2 días", ni valoraciones). */
+.card-person { gap: 0.6rem; }
+.card-person .meta .type {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+.person-headline {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.card-person .desc { margin: 0; }
+
+.facet { margin-top: 0.15rem; }
+.facet-label {
+  display: block;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+.facet-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.facet-items li { padding-left: 0.9rem; position: relative; }
+.facet-items li + li { margin-top: 0.2rem; }
+.facet-items li::before {
+  content: "·";
+  position: absolute;
+  left: 0.15rem;
+  color: var(--text-faint);
+}
+/* Las motivaciones se distinguen de los intereses por el tinte, no solo por la
+   etiqueta de arriba. */
+.tags-motivation li {
+  background: color-mix(in srgb, var(--t-persona) 10%, var(--bg-soft));
+  border-color: color-mix(in srgb, var(--t-persona) 30%, var(--border));
+}
+
+/* Dos columnas como máximo: la tarjeta de persona lleva bastante texto y a
+   tres columnas se vuelve ilegible. */
+.grid.grid-personas { grid-template-columns: 1fr; }
+
+/* ---------- filtros del prototipo ----------
+   Llegan con `hidden` desde el HTML; los destapa assets/js/people-prototype.js.
+   Sin JavaScript se ven todos los perfiles y no hay controles muertos. */
+
+.filters {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.filters-intro {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+.filter-group + .filter-group { margin-top: 0.9rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.chip {
+  /* 2.2rem + padding deja el objetivo táctil por encima de 40px sin que la
+     rejilla de chips ocupe media pantalla en móvil. */
+  min-height: 2.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chip:hover { background: var(--bg-soft); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+  .chip[aria-pressed="true"] { color: #10262c; }
+}
+
+.filters-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.filters-count {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-faint);
+}
+.btn-sm {
+  min-height: 2.4rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.no-results {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.people-cta {
+  margin-top: 1.5rem;
+  border-left: 4px solid var(--t-persona);
+}
+.people-cta h3 { margin-bottom: 0.4rem; }
+.people-cta p { color: var(--text-soft); max-width: 46rem; }
+.people-cta .cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+/* Botón cuyo destino aún no está configurado (data/config.json). No se enlaza
+   a ningún sitio inventado: se dice que falta y se ofrece la vía que existe. */
+.cta-pending {
+  margin: 0;
+  flex: 1 1 18rem;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+.cta-pending strong { color: var(--text); }
+
+/* ---------- iniciativas ---------- */
+
+.initiatives { padding-block: 2rem; }
+.initiatives .section-intro { margin-bottom: 1.5rem; }
+
+.initiative { border-left: 4px solid var(--t-conference); }
+.initiative + .initiative { margin-top: 1rem; }
+.initiative h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.initiative p { color: var(--text-soft); max-width: 46rem; }
+.initiative-status { margin: 0 0 0.6rem; }
+.initiative .initiative-summary { color: var(--text); font-size: 1.05rem; }
+
+.badge-seeking {
+  background: color-mix(in srgb, var(--t-conference) 18%, transparent);
+  color: var(--t-conference);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.initiative .facet { margin-top: 1.1rem; }
+
+.initiative-meta {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.initiative-row p { margin: 0; font-size: 0.95rem; }
+/* Hueco honesto: lo que no está decidido se dice, no se rellena. */
+.pending {
+  color: var(--text-faint);
+  font-style: italic;
+}
+.initiative-note {
+  margin-top: 1.1rem;
+  font-size: 0.92rem;
+}
+.initiatives .cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- cómo participar ---------- */
+
+.link-cards.participar .card { gap: 0.6rem; }
+.link-cards.participar h3 { font-size: 1.05rem; }
+.link-cards.participar .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.link-cards.participar .cta-pending { flex-basis: 100%; }
+
+/* ---------- ampliaciones de las secciones nuevas ---------- */
+
+@media (min-width: 48rem) {
+  .people { padding-block: 3rem; }
+  .initiatives { padding-block: 3rem; }
+  .grid.grid-personas { grid-template-columns: repeat(2, 1fr); }
+  .initiative-meta { grid-template-columns: repeat(3, 1fr); }
 }
