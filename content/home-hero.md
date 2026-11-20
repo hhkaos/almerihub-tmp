@@ -1,5 +1,5 @@
-# Descubre personas con tus mismas inquietudes *o con quien colaborar* {.hero-title}
+# Descubre a las personas que buscas {.hero-title}
 
-En Almería hay comunidades, encuentros y gente haciendo cosas con tecnología.
-La pregunta de siempre es por dónde empezar: AlmeriHub está para orientarte y
-ponerte en contacto con quien te puede echar una mano. {.lede}
+En Almería hay comunidades, encuentros y gente haciendo cosas interesantes.
+Aquí queremos orientarte y ayudarte a encontrarlas: personas con tus mismas
+inquietudes e intereses, o con quien colaborar. {.lede}
