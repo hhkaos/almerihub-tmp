@@ -3,7 +3,7 @@
 Lo que queda pendiente **por tu parte**: decisiones que no puedo tomar yo, cosas que
 solo tú puedes crear o confirmar, y textos que conviene que revises.
 
-Estado a 20/11/2026. Rama `personas-first`, 9 commits sin mergear a `main`.
+Estado a 20/11/2026. Rama `personas-first`, 12 commits sin mergear a `main`.
 
 ---
 
@@ -70,7 +70,7 @@ Forms, no en la web:
 
 Todos se editan directamente, sin tocar HTML. Después, `node tools/build-seed.mjs`.
 
-- [ ] **Las 6 necesidades de la portada** — [`content/dolores/`](content/dolores/). Son
+- [ ] **Las 7 necesidades de la portada** — [`content/dolores/`](content/dolores/). Son
       lo primero que lee alguien: merece una lectura tuya. Cada fichero tiene la
       etiqueta del botón, el texto de respuesta y a dónde lleva.
 - [ ] **El resto de bloques** — [`content/`](content/), 12 ficheros. Hero, personas,
@@ -111,7 +111,7 @@ sea útil de verdad le falta:
 - [ ] **SPEC.md está en `.gitignore`** y por tanto no se versiona ni se publica. Lo he
       mantenido actualizado en local, pero **no entra en ningún commit**. ¿Lo sacamos
       del ignore? Es donde está el porqué de cada decisión.
-- [ ] **Mergear `personas-first` a `main`** cuando lo des por bueno. Son 9 commits.
+- [ ] **Mergear `personas-first` a `main`** cuando lo des por bueno. Son 12 commits.
 
 ---
 
