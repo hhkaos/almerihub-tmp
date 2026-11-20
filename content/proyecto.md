@@ -30,6 +30,12 @@ Cualquiera con interés en la tecnología, con el nivel que sea.
 Lo que importa de alguien aquí son sus intereses y sus ganas de echar una mano.
 **No es una red para promocionarse**: sin rankings, sin métricas, sin marca personal.
 
+Por eso los perfiles no llevan cargo, ni empresa, ni años de experiencia. No es un
+descuido: un puesto de trabajo te dice en qué trabaja alguien, no si te apetecería
+tomarte un café con esa persona, y ordenar a la gente por su carrera es exactamente lo
+que hace que quien está empezando o viene de otro sector no se atreva a aparecer. Hay
+herramientas estupendas para lo profesional; esto es otra cosa.
+
 ## Qué significa participar
 
 **No obliga a nada.** Ni cuotas, ni asistencia mínima, ni compromiso de seguir.
@@ -71,7 +77,7 @@ La intención, dicha en alto para poder exigirla luego:
 - **No es una comunidad nueva.** No compite con las que ya hay.
 - **No organiza eventos.** Cada evento es de quien lo monta.
 - **No es una organización paraguas** ni representa al ecosistema.
-- **No es networking profesional.** No va de contactos ni de ofertas.
+- **No es una red profesional.** Ni cargos, ni empresas, ni contactos, ni ofertas.
 - **No es un sello de calidad.** No valida, no ordena, no destaca.
 - **No es un escaparate comercial.** Solo iniciativas sin ánimo de lucro.
 - **No tiene todavía un directorio de personas.** Hay un prototipo ficticio.

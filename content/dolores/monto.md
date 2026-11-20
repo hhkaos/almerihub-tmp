@@ -1,5 +1,5 @@
 ---
-orden: 4
+orden: 5
 etiqueta: Quiero montar algo y busco sinergias
 openTo: collaborations, co-organisers, venues
 destino: directorio/?ot=collaborations,co-organisers#comunidades

@@ -38,6 +38,23 @@ Forms, no en la web:
 - [ ] **"¿Estarías dispuesto/a…"** → la barra de género es lo único del proyecto que
       interpela por género. *"¿Te gustaría aparecer en un futuro directorio público?"*
       dice lo mismo.
+- [ ] **Añadir la pregunta de necesidades** (casillas). Es la única forma de saber
+      cuáles resuenan: el selector de la portada no se puede medir, porque no hay
+      analítica ni rastreo y las selecciones solo viven en la URL. Texto listo para
+      pegar:
+
+      > **¿Te suena alguna de estas? (marca las que te pasen)**
+      > - No sé qué comunidades o eventos hay
+      > - Estoy aprendiendo y no conozco a nadie
+      > - Me da palo ir a algo donde no conozco a nadie
+      > - Sé cosas y me encantaría compartirlas
+      > - Quiero montar algo y busco sinergias
+      > - Quiero echar una mano en lo que ya existe
+      > - No soy perfil técnico y me da que esto no es para mí
+      > - Otra (cuéntamela abajo)
+
+      Si cambias las necesidades de [`content/dolores/`](content/dolores/), acuérdate
+      de cambiarlas también aquí: si no, los datos dejan de ser comparables.
 
 ## Formulario de iniciativas
 
