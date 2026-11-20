@@ -21,9 +21,10 @@ Para no vender humo, lo que hay ahora mismo:
 
 | Estado | Qué es |
 |---|---|
-| **Funciona** | El **directorio de comunidades** de la provincia (activas y en stand-by), sincronizado con el directorio nacional de comunidades tech. |
+| **Funciona** | El **directorio de comunidades** de la provincia (activas y en stand-by), sincronizado con el [directorio nacional de comunidades tech](https://directory.communitybuilders.dev/), con filtros por tipo y por "abierta a…". |
 | **Es una demostración** | El **prototipo de directorio de personas** de la portada: 5 perfiles **inventados** con filtros que funcionan, para validar la idea. No hay directorio real y nadie está dado de alta. |
 | **Es una propuesta** | La sección de **iniciativas**: ideas que buscan colaboradores. Nada confirmado, y AlmeriHub no las organiza. |
+| **No existe todavía** | **Un directorio de eventos.** Es lo siguiente: hoy hay que seguir a cada comunidad por su cuenta. |
 | **Planeado, no existe** | Directorio de personas real con altas voluntarias, calendario unificado de eventos, mantenimiento distribuido. Ver [SPEC.md](SPEC.md). |
 
 ## Cómo participar
@@ -119,22 +120,25 @@ Hay dos marcas propias al final de una línea: `{.clase}` para darle un estilo a
 bloque y `{#ancla}` para fijar el id de un encabezado (así un enlace no se rompe
 si el título cambia).
 
-**Los dolores de la portada** son un fichero cada uno en `content/dolores/`. La
-cabecera dice en qué orden sale, qué texto lleva el botón y qué filtros del
-directorio activa:
+**Las necesidades de la portada** son un fichero cada una en `content/dolores/`. La
+cabecera dice en qué orden sale, qué texto lleva el botón, **a dónde lleva** y, si
+toca, qué filtros del directorio activa:
 
 ```markdown
 ---
-orden: 1
-etiqueta: Estoy aprendiendo y no conozco a nadie
-intereses: programacion
-motivaciones: aprender, conocer-gente
+orden: 3
+etiqueta: Sé cosas y me encantaría compartirlas
+destino: directorio/?ot=speakers#comunidades
+cta: Comunidades abiertas a ponentes
+motivaciones: compartir
 ---
 
-El texto que se enseña al marcarlo.
+El texto que se enseña al marcarla.
 ```
 
-Añadir o quitar un dolor es añadir o borrar un fichero. Después, `node tools/build-seed.mjs`.
+`destino` y `cta` son lo importante: una necesidad sin destino concreto no orienta a
+nadie. Añadir o quitar una es añadir o borrar un fichero. Después,
+`node tools/build-seed.mjs`.
 
 ## Configuración
 

@@ -1,4 +1,5 @@
-# En Almería pasan cosas. *Enterarte es otra historia.* {.hero-title}
+# Descubre personas con tus mismas inquietudes *o con quien colaborar* {.hero-title}
 
-Comunidades, gente cacharreando, sitios donde aprender. Lo que falta es la pieza
-que conecta: saber quién hay y cómo llegar. {.lede}
+En Almería hay comunidades, encuentros y gente haciendo cosas con tecnología.
+La pregunta de siempre es por dónde empezar: AlmeriHub está para orientarte y
+ponerte en contacto con quien te puede echar una mano. {.lede}

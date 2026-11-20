@@ -29,8 +29,10 @@ import { fileURLToPath } from "node:url";
 import { markdown, frontMatter } from "./markdown.mjs";
 
 const root = new URL("../", import.meta.url);
-const UPSTREAM =
-  "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json";
+// El artefacto publicado del directorio. OJO: hasta 2026 esto vivía en
+// raw.githubusercontent (public/data/communities.json); esa ruta ya no existe,
+// el fichero se genera en el build de ComBuilders y solo se publica aquí.
+const UPSTREAM = "https://directory.communitybuilders.dev/data/communities.json";
 
 const check = process.argv.includes("--check");
 // Sin red (o para re-renderizar solo el HTML): la fuente pasa a ser el seed ya
@@ -78,6 +80,59 @@ const isActive = (c) => c.status === "active";
 // Mantener idéntico en assets/js/communities.js y tools/fetch-logos.mjs.
 const isAlmeria = (c) => /almer[íi]a/i.test(c.location ?? "");
 
+// El directorio está migrando `urls` de objeto a lista y la mayoría de las
+// entradas nuevas vienen SIN `kind`: la convención upstream es que el dominio
+// ya lo dice. Esto normaliza las dos formas a una lista de [kind, url].
+//
+// Mantener idéntico en tools/build-seed.mjs y assets/js/communities.js.
+const KIND_BY_HOST = [
+  [/(^|\.)github\.com$/, "github"],
+  [/(^|\.)t\.me$|(^|\.)telegram\.(me|org)$/, "telegram"],
+  [/(^|\.)linkedin\.com$/, "linkedin"],
+  [/(^|\.)meetup\.com$/, "eventsUrl"],
+  [/(^|\.)eventbrite\.[a-z.]+$/, "eventsUrl"],
+  [/(^|\.)lu\.ma$/, "eventsUrl"],
+  [/(^|\.)x\.com$|(^|\.)twitter\.com$/, "twitter"],
+  [/(^|\.)youtube\.com$|(^|\.)youtu\.be$/, "youtube"],
+  [/(^|\.)instagram\.com$/, "instagram"],
+  [/(^|\.)twitch\.tv$/, "twitch"],
+  [/(^|\.)tiktok\.com$/, "tiktok"],
+  [/(^|\.)mastodon\.[a-z.]+$|(^|\.)fosstodon\.org$|(^|\.)masto\.es$/, "mastodon"],
+  [/(^|\.)chat\.whatsapp\.com$/, "whatsapp"],
+  [/(^|\.)discord\.(gg|com)$/, "discord"],
+];
+
+function kindOf(url, declared) {
+  if (declared && declared !== "web") return declared;
+  let host = "";
+  try {
+    host = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return declared ?? "";
+  }
+  for (const [re, kind] of KIND_BY_HOST) if (re.test(host)) return kind;
+  return declared ?? "";
+}
+
+/** Devuelve { kind: url } con la primera URL de cada tipo, que es lo que pinta
+ *  la tarjeta. Acepta las dos formas del directorio. */
+function urlsByKind(urls) {
+  const out = {};
+  if (Array.isArray(urls)) {
+    for (const entry of urls) {
+      const url = typeof entry === "string" ? entry : entry?.url;
+      if (!url) continue;
+      const kind = kindOf(url, typeof entry === "object" ? entry.kind : "");
+      if (kind && !out[kind]) out[kind] = url;
+    }
+    return out;
+  }
+  for (const [kind, url] of Object.entries(urls ?? {})) {
+    if (typeof url === "string" && url) out[kind] = url;
+  }
+  return out;
+}
+
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -113,14 +168,17 @@ const normalize = (c) => ({
   // De upstream llega como `targetAudience`; el seed ya lo trae resuelto.
   audience: Array.isArray(c.audience) ? c.audience : audienceStage(c.targetAudience),
   communityUrl: c.communityUrl ?? "",
-  urls: c.urls ?? {},
+  urls: urlsByKind(c.urls),
+  // Disponibilidad DECLARADA por la comunidad. Vacío o ausente significa "sin
+  // información", nunca rechazo: eso manda en cómo se pinta y cómo se filtra.
+  openTo: Array.isArray(c.openTo) ? c.openTo : [],
   // Copia local del logo del directorio, descargada con tools/fetch-logos.mjs.
   // Si el directorio no tiene logo, la tarjeta cae en las iniciales.
   logo: c.logo ?? (c.thumbnailUrl ? `${c.id}.webp` : null),
   // Se deduce de la URL, no se marca a mano.
   ...(/web\.archive\.org/.test(c.communityUrl ?? "") ? { archivedUrl: true } : {}),
-  icsUrl: c.urls?.icsUrl ?? null,
-  oteFeedUrl: c.urls?.oteFeedUrl ?? null,
+  icsUrl: urlsByKind(c.urls).icsUrl ?? null,
+  oteFeedUrl: urlsByKind(c.urls).ote ?? urlsByKind(c.urls).oteFeedUrl ?? null,
 });
 
 function tagsHtml(tags) {
@@ -169,7 +227,9 @@ function cardHtml(c) {
       : "",
   ].join("");
 
-  return `      <li class="card" data-type="${esc(c.communityType)}">
+  return `      <li class="card" data-type="${esc(c.communityType)}" data-opento="${esc(
+    (c.openTo ?? []).join(" ")
+  )}">
         <div class="card-top">
           ${
             c.logo
@@ -197,11 +257,84 @@ function cardHtml(c) {
                 .join(" · ")}</p>`
             : ""
         }
+        ${openToHtml(c.openTo)}
         ${tagsHtml(c.tags)}
         ${linksHtml(c)}
       </li>`;
 }
 
+/** "Abierta a…": solo si la comunidad lo ha declarado. No se deduce de nada. */
+function openToHtml(openTo = []) {
+  if (!openTo.length) return "";
+  const items = openTo
+    .map((id) => OPEN_TO_LABEL[id])
+    .filter(Boolean)
+    .map((l) => `<li>${esc(l)}</li>`)
+    .join("");
+  return items ? `<ul class="tags tags-open">${items}</ul>` : "";
+}
+
+/** Filtros de comunidades: tipo y "abierta a". Compactos y plegables, porque
+ *  una barra de filtros que ocupa media pantalla estorba más que ayuda. */
+function communityFiltersHtml(list) {
+  const tipos = [...new Set(list.map((c) => c.communityType).filter(Boolean))];
+  const declarados = [...new Set(list.flatMap((c) => c.openTo))];
+
+  const chips = (vocab, kind) =>
+    vocab
+      .map(
+        ([slug, label]) =>
+          `<button type="button" class="chip" data-filter="${kind}" data-value="${esc(
+            slug
+          )}" aria-pressed="false">${esc(label)}</button>`
+      )
+      .join("");
+
+  // Si NADIE ha declarado disponibilidad, un filtro vacío solo frustra: se
+  // explica por qué no está en vez de enseñar botones que no devuelven nada.
+  const abierta = declarados.length
+    ? `<div class="filter-group" role="group" aria-label="Abierta a">
+            <span class="facet-label">Abierta a</span>
+            <div class="filter-chips">${chips(
+              Object.entries(OPEN_TO_LABEL).filter(([id]) => declarados.includes(id)),
+              "opento"
+            )}</div>
+          </div>`
+    : `<p class="filters-nota">Todavía ninguna comunidad de Almería ha indicado a qué está abierta (ponentes, voluntariado, colaboraciones…). Es un campo nuevo del directorio nacional: que esté vacío significa que no hay información, <strong>no que digan que no</strong>. Pregúntales por su canal.</p>`;
+
+  return `      <details class="filters filters-compact" id="filtros-comunidades" hidden>
+        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
+        <div class="filters-body">
+          <div class="filter-group" role="group" aria-label="Tipo">
+            <span class="facet-label">Tipo</span>
+            <div class="filter-chips">${chips(
+              tipos.map((t) => [t, TYPE_LABEL[t] ?? t]),
+              // "type" y no "tipo": tiene que coincidir con `data-type` de la
+              // tarjeta, que es lo que lee el filtro (dataset.type).
+              "type"
+            )}</div>
+          </div>
+          ${abierta}
+          <div class="filters-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="limpiar-comunidades" hidden>Quitar filtros</button>
+          </div>
+        </div>
+      </details>`;
+}
+
+
+// Disponibilidad declarada por la comunidad. Etiquetas y semántica son las del
+// directorio nacional: vacío o ausente significa SIN INFORMACIÓN, nunca rechazo.
+// https://github.com/ComBuildersES/communities-directory/blob/master/docs/DATA.md
+const OPEN_TO_LABEL = {
+  volunteers: "Voluntariado",
+  collaborations: "Colaborar entre comunidades",
+  "co-organisers": "Coorganizar",
+  speakers: "Ponentes",
+  sponsors: "Patrocinio",
+  venues: "Espacios",
+  mentors: "Mentoría",
+};
 
 /* ---------- el indalo ----------
    Grafismo de la casa. Siempre decorativo: aria-hidden y nunca como único
@@ -292,17 +425,18 @@ function personFiltersHtml({ interests, motivations }) {
             .join("")}</div>
         </div>`;
 
-  return `      <div class="filters" id="filtros-personas" hidden>
-        <p class="filters-intro">Marca lo que te interese para ver cómo se buscaría a alguien afín.</p>${group(
-          "Intereses",
-          interests,
-          "interests"
-        )}${group("Motivaciones", motivations, "motivations")}
-        <div class="filters-foot">
-          <button type="button" class="btn btn-ghost btn-sm" id="limpiar-filtros" hidden>Quitar filtros</button>
-          <p class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></p>
+  return `      <details class="filters filters-compact" id="filtros-personas" hidden>
+        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
+        <div class="filters-body">${group("Intereses", interests, "interests")}${group(
+          "Motivaciones",
+          motivations,
+          "motivations"
+        )}
+          <div class="filters-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="limpiar-filtros" hidden>Quitar filtros</button>
+          </div>
         </div>
-      </div>`;
+      </details>`;
 }
 
 /* ---------- iniciativas ----------
@@ -376,17 +510,10 @@ function initiativeTeaserHtml(ini, statuses) {
    selección múltiple y enseña la respuesta correspondiente. */
 
 function doloresHtml(dolores) {
-  const item = (d) => {
-    const q = new URLSearchParams();
-    if (d.intereses.length) q.set("i", d.intereses.join(","));
-    if (d.motivaciones.length) q.set("m", d.motivaciones.join(","));
-    const href = `directorio/${q.toString() ? `?${q}` : ""}#personas`;
-    return `        <li><a class="dolor" href="${esc(href)}" data-dolor="${esc(d.id)}"
-            data-interests="${esc(d.intereses.join(" "))}"
-            data-motivations="${esc(d.motivaciones.join(" "))}"><span class="marca" aria-hidden="true">✓</span>${esc(
-              d.etiqueta
-            )}</a></li>`;
-  };
+  const item = (d) =>
+    `        <li><a class="dolor" href="${esc(d.destino)}" data-dolor="${esc(
+      d.id
+    )}"><span class="marca" aria-hidden="true">✓</span>${esc(d.etiqueta)}</a></li>`;
   return `      <ul class="dolor-list">\n${dolores.map(item).join("\n")}\n      </ul>`;
 }
 
@@ -394,16 +521,17 @@ function doloresHtml(dolores) {
  *  JavaScript; el JS solo decide cuáles se ven. */
 function respuestasHtml(dolores) {
   const bloque = (d) =>
-    `        <div class="dolor-texto" data-dolor="${esc(d.id)}">${markdown(d.body, {
-      headingIds: false,
-    })}</div>`;
+    `        <div class="dolor-texto" data-dolor="${esc(d.id)}">
+          <h4>${esc(d.etiqueta)}</h4>
+          ${markdown(d.body, { headingIds: false })}
+          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="${esc(
+            d.destino
+          )}">${esc(d.cta)}</a></p>
+        </div>`;
   return `      <div class="respuesta" id="respuesta" hidden>
-        <h3>${INDALO()}<span>Por dónde tirar</span></h3>
+        <h3>${INDALO()}<span>Por dónde seguir</span></h3>
 ${dolores.map(bloque).join("\n")}
-        <div class="cta">
-          <a class="btn btn-primary" href="directorio/">Ver el directorio</a>
-          <a class="btn btn-ghost" href="#participar">Decir que me interesa</a>
-        </div>
+        <p class="respuesta-pie">¿Nada de esto encaja? <a href="#participar">Cuéntanos qué necesitas</a>.</p>
       </div>`;
 }
 
@@ -507,6 +635,11 @@ for (const file of await readdir(doloresDir)) {
     etiqueta: data.etiqueta ?? file,
     intereses: lista(data.intereses),
     motivaciones: lista(data.motivaciones),
+    openTo: lista(data.openTo),
+    // A dónde lleva esta necesidad y con qué texto. Es lo que la convierte en
+    // una respuesta útil y no en un test de personalidad.
+    destino: data.destino ?? "directorio/",
+    cta: data.cta ?? "Ver el directorio",
     body,
   });
 }
@@ -532,7 +665,11 @@ if (offline) {
   const exclude = new Set(Object.keys(filter.exclude ?? {}).map(Number));
   // Se muestra todo Almería del directorio; community-filter.json solo ajusta
   // casos raros. Misma lógica que assets/js/communities.js.
-  const show = (c) => (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id);
+  // `merged` = la comunidad se fusionó con otra y ya no existe por separado:
+  // listarla mandaría a la gente a un sitio muerto (upstream dice a cuál
+  // continúa en `mergedIntoId`).
+  const show = (c) =>
+    (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id) && c.status !== "merged";
 
   // Cache-buster: raw.githubusercontent (Fastly) cachea 5 min y durante ese rato
   // distintos POP sirven copias distintas tras un cambio. El snapshot committeado
@@ -660,6 +797,7 @@ const PAGES = {
         "      </ul>",
       ].join("\n")
     );
+    html = replaceBlock(html, "FILTROS:comunidades", communityFiltersHtml(communities));
     html = replaceBlock(html, "CARDS:activas", activas.map(cardHtml).join("\n"));
     html = replaceBlock(html, "CARDS:standby", standby.map(cardHtml).join("\n"));
     html = replaceCount(html, "grid-activas", activas.length);

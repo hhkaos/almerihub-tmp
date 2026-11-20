@@ -10,8 +10,10 @@
 // Nada de esto bloquea el primer render. Si algo falla, se queda lo que ya
 // se está viendo. Ver SPEC.md §4.2.
 
-const UPSTREAM =
-  "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json";
+// El artefacto publicado del directorio. La ruta vieja de raw.githubusercontent
+// (public/data/communities.json) ya no existe: devolvía 404 en silencio y la
+// revalidación dejó de funcionar sin que se notara.
+const UPSTREAM = "https://directory.communitybuilders.dev/data/communities.json";
 // Resueltas contra la URL del propio script: así funciona igual en un dominio
 // propio (/) que en un GitHub Pages de proyecto (/almerihub/).
 const SEED = new URL("../../data/communities.seed.json", import.meta.url);
@@ -22,8 +24,9 @@ const LOGOS = new URL("../img/logos/", import.meta.url);
 
 // OJO: subir la versión SIEMPRE que cambie la forma de los objetos cacheados.
 // Si no, quien ya visitó la web sigue viendo el esquema viejo hasta que caduque
-// y los campos nuevos no aparecen. Pasó con `logo` y `audience` (v1 → v2).
-const CACHE_VERSION = "v2";
+// y los campos nuevos no aparecen. Pasó con `logo` y `audience` (v1 → v2), y
+// otra vez al normalizar `urls` y añadir `openTo` (v2 → v3).
+const CACHE_VERSION = "v3";
 const CACHE_KEY = `almerihub:communities:${CACHE_VERSION}`;
 
 const TYPE_LABEL = {
@@ -52,6 +55,18 @@ const LINK_LABEL = {
 // lee nadie. El resto sigue en la ficha de ComBuilders.
 const LINK_ORDER = ["eventsUrl", "github", "telegram", "mastodon", "linkedin"];
 
+// Disponibilidad declarada por la comunidad. Etiquetas del directorio nacional:
+// vacío o ausente significa SIN INFORMACIÓN, nunca rechazo.
+const OPEN_TO_LABEL = {
+  volunteers: "Voluntariado",
+  collaborations: "Colaborar entre comunidades",
+  "co-organisers": "Coorganizar",
+  speakers: "Ponentes",
+  sponsors: "Patrocinio",
+  venues: "Espacios",
+  mentors: "Mentoría",
+};
+
 // De la taxonomía `targetAudience` de ComBuilders solo se pinta la categoría
 // "Etapa profesional": es la que responde a "¿puedo ir si acabo de empezar?".
 // Los perfiles de rol (Cybersecurity Engineer, Game Developer…) ya se intuyen
@@ -74,6 +89,59 @@ const audienceStage = (ids = []) => [
 // Provincia incluida: "Almería", "Almeria, Spain", "Roquetas de Mar, Almería"…
 // Mantener idéntico en tools/build-seed.mjs y tools/fetch-logos.mjs.
 const isAlmeria = (c) => /almer[íi]a/i.test(c.location ?? "");
+
+// El directorio está migrando `urls` de objeto a lista y la mayoría de las
+// entradas nuevas vienen SIN `kind`: la convención upstream es que el dominio
+// ya lo dice. Esto normaliza las dos formas a una lista de [kind, url].
+//
+// Mantener idéntico en tools/build-seed.mjs y assets/js/communities.js.
+const KIND_BY_HOST = [
+  [/(^|\.)github\.com$/, "github"],
+  [/(^|\.)t\.me$|(^|\.)telegram\.(me|org)$/, "telegram"],
+  [/(^|\.)linkedin\.com$/, "linkedin"],
+  [/(^|\.)meetup\.com$/, "eventsUrl"],
+  [/(^|\.)eventbrite\.[a-z.]+$/, "eventsUrl"],
+  [/(^|\.)lu\.ma$/, "eventsUrl"],
+  [/(^|\.)x\.com$|(^|\.)twitter\.com$/, "twitter"],
+  [/(^|\.)youtube\.com$|(^|\.)youtu\.be$/, "youtube"],
+  [/(^|\.)instagram\.com$/, "instagram"],
+  [/(^|\.)twitch\.tv$/, "twitch"],
+  [/(^|\.)tiktok\.com$/, "tiktok"],
+  [/(^|\.)mastodon\.[a-z.]+$|(^|\.)fosstodon\.org$|(^|\.)masto\.es$/, "mastodon"],
+  [/(^|\.)chat\.whatsapp\.com$/, "whatsapp"],
+  [/(^|\.)discord\.(gg|com)$/, "discord"],
+];
+
+function kindOf(url, declared) {
+  if (declared && declared !== "web") return declared;
+  let host = "";
+  try {
+    host = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return declared ?? "";
+  }
+  for (const [re, kind] of KIND_BY_HOST) if (re.test(host)) return kind;
+  return declared ?? "";
+}
+
+/** Devuelve { kind: url } con la primera URL de cada tipo, que es lo que pinta
+ *  la tarjeta. Acepta las dos formas del directorio. */
+function urlsByKind(urls) {
+  const out = {};
+  if (Array.isArray(urls)) {
+    for (const entry of urls) {
+      const url = typeof entry === "string" ? entry : entry?.url;
+      if (!url) continue;
+      const kind = kindOf(url, typeof entry === "object" ? entry.kind : "");
+      if (kind && !out[kind]) out[kind] = url;
+    }
+    return out;
+  }
+  for (const [kind, url] of Object.entries(urls ?? {})) {
+    if (typeof url === "string" && url) out[kind] = url;
+  }
+  return out;
+}
 
 /* ---------- utilidades ---------- */
 
@@ -134,14 +202,16 @@ function normalize(c) {
       ? c.audience
       : audienceStage(c.targetAudience),
     communityUrl: c.communityUrl ?? "",
-    urls: c.urls ?? {},
+    urls: urlsByKind(c.urls),
+    // Disponibilidad DECLARADA. Vacío o ausente = sin información, no rechazo.
+    openTo: Array.isArray(c.openTo) ? c.openTo : [],
     // Copia local del logo del directorio (tools/fetch-logos.mjs). El seed ya lo
     // trae resuelto; de upstream se deduce de que exista thumbnailUrl.
     logo: c.logo ?? (c.thumbnailUrl ? `${c.id}.webp` : null),
     // Se deduce de la URL, no se marca a mano.
     archivedUrl: /web\.archive\.org/.test(c.communityUrl ?? ""),
-    icsUrl: c.urls?.icsUrl ?? c.icsUrl ?? null,
-    oteFeedUrl: c.urls?.oteFeedUrl ?? c.oteFeedUrl ?? null,
+    icsUrl: urlsByKind(c.urls).icsUrl ?? c.icsUrl ?? null,
+    oteFeedUrl: urlsByKind(c.urls).ote ?? c.oteFeedUrl ?? null,
   };
 }
 
@@ -274,6 +344,8 @@ function avatar(c) {
 function renderCard(c) {
   const card = el("li", { className: "card" });
   card.dataset.type = c.communityType;
+  // Lo que lee el filtro de "abierta a…" (assets/js/filtros.js).
+  card.dataset.opento = c.openTo.join(" ");
 
   const heading = el("h3");
   const titleLink = el("a", {
@@ -317,6 +389,13 @@ function renderCard(c) {
       ])
     );
   }
+  if (c.openTo.length) {
+    const abierta = el("ul", { className: "tags tags-open" });
+    for (const id of c.openTo) {
+      if (OPEN_TO_LABEL[id]) abierta.append(el("li", { textContent: OPEN_TO_LABEL[id] }));
+    }
+    if (abierta.children.length) card.append(abierta);
+  }
   if (c.tags.length) card.append(renderTags(c.tags));
   card.append(renderLinks(c));
 
@@ -332,6 +411,11 @@ function paint(gridEl, list) {
     `[data-count-for="${gridEl.id}"]`
   );
   if (counter) counter.textContent = `${list.length}`;
+
+  // Este módulo reemplaza las tarjetas por nodos nuevos (barajado y
+  // revalidación). Quien dependa de ellas —los filtros— se quedaría mirando
+  // nodos huérfanos: por eso se avisa en cada repintado.
+  document.dispatchEvent(new CustomEvent("almerihub:repintado", { detail: { grid: gridEl } }));
 }
 
 function toast(message) {
@@ -430,8 +514,13 @@ async function revalidate(current, seedHash) {
     // toca las otras.
     const include = new Set(Object.keys(filter.include ?? {}).map(Number));
     const exclude = new Set(Object.keys(filter.exclude ?? {}).map(Number));
+    // `merged` = la comunidad se fusionó con otra y ya no existe por separado:
+    // listarla mandaría a la gente a un sitio muerto (upstream dice a cuál
+    // continúa en `mergedIntoId`).
     const show = (c) =>
-      (isAlmeria(c) || include.has(c.id)) && !exclude.has(c.id);
+      (isAlmeria(c) || include.has(c.id)) &&
+      !exclude.has(c.id) &&
+      c.status !== "merged";
     const fresh = [
       ...all.filter(show),
       // Fichas provisionales: comunidades cuya alta upstream está en curso.

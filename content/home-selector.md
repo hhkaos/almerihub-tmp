@@ -1,3 +1,3 @@
-## ¿Con cuál te identificas?
+## ¿Tienes alguna de estas necesidades?
 
-Marca lo tuyo y te decimos por dónde tirar.
+Marca las tuyas y te decimos por dónde seguir.

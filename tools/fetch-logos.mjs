@@ -20,9 +20,8 @@ const run = promisify(execFile);
 const root = new URL("../", import.meta.url);
 const outDir = new URL("assets/img/logos/", root);
 
-const UPSTREAM =
-  "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json";
-const IMAGES_BASE = "https://combuilderses.github.io/communities-directory/";
+const UPSTREAM = "https://directory.communitybuilders.dev/data/communities.json";
+const IMAGES_BASE = "https://directory.communitybuilders.dev/";
 const MAX_PX = 128;
 
 const has = async (bin) =>

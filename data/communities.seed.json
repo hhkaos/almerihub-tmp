@@ -1,8 +1,8 @@
 {
   "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con las descripciones ya aplicadas. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders; las descripciones están en data/descriptions.json.",
-  "generatedAt": "2026-07-31",
+  "generatedAt": "2026-11-20",
   "contentHash": "2wy1v7",
-  "source": "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json",
+  "source": "https://directory.communitybuilders.dev/data/communities.json",
   "communities": [
     {
       "id": -1,
@@ -17,6 +17,7 @@
       "urls": {
         "eventsUrl": "https://www.meetup.com/es-es/interaction-design-foundation-almeria/"
       },
+      "openTo": [],
       "logo": null,
       "icsUrl": null,
       "oteFeedUrl": null
@@ -38,6 +39,7 @@
         "twitter": "https://twitter.com/almeriatech_es",
         "github": "https://github.com/almeriatech"
       },
+      "openTo": [],
       "logo": "25.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -74,6 +76,7 @@
         "twitter": "https://www.twitter.com/LaJaqueria",
         "youtube": "https://youtube.com/channel/UCYKcbF-qtcpfLj4WpUNOH2w"
       },
+      "openTo": [],
       "logo": "309.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -92,6 +95,7 @@
         "telegram": "https://t.me/WP_Almeria",
         "eventsUrl": "https://es.wikipedia.org/wiki/Wikiproyecto:Almer%C3%ADa/Actividades"
       },
+      "openTo": [],
       "logo": "470.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -122,6 +126,7 @@
         "linkedin": "https://www.linkedin.com/company/cosasdehackers/",
         "telegram": "https://t.me/CosasDeHackers"
       },
+      "openTo": [],
       "logo": "563.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -153,6 +158,7 @@
         "twitter": "https://x.com/heartbytestudio",
         "instagram": "https://instagram.com/arcadebits"
       },
+      "openTo": [],
       "logo": "589.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -175,6 +181,7 @@
         "instagram": "https://www.instagram.com/iaenalmeria/",
         "whatsapp": "https://chat.whatsapp.com/CPrkjmfpdR6LbLct23hi4Y"
       },
+      "openTo": [],
       "logo": "603.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -192,6 +199,7 @@
       "urls": {
         "eventsUrl": "https://www.meetup.com/gdgalmeria/"
       },
+      "openTo": [],
       "logo": null,
       "icsUrl": null,
       "oteFeedUrl": null
@@ -210,6 +218,7 @@
         "twitter": "https://x.com/AlmeriaRUsers",
         "web": "https://almeriarusers.wordpress.com/"
       },
+      "openTo": [],
       "logo": "23.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -228,6 +237,7 @@
         "twitter": "https://x.com/AlmeriaJs",
         "eventsUrl": "https://www.meetup.com/es-es/almeriajs/"
       },
+      "openTo": [],
       "logo": "24.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -245,6 +255,7 @@
       "urls": {
         "eventsUrl": "https://www.meetup.com/es-ES/databeers-almeria/"
       },
+      "openTo": [],
       "logo": "127.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -260,6 +271,7 @@
       "audience": [],
       "communityUrl": "http://web.archive.org/web/20250531043545/https://groups.drupal.org/almeria",
       "urls": {},
+      "openTo": [],
       "logo": null,
       "archivedUrl": true,
       "icsUrl": null,
@@ -276,6 +288,7 @@
       "audience": [],
       "communityUrl": "https://hacklabalmeria.net/",
       "urls": {},
+      "openTo": [],
       "logo": "244.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -291,6 +304,7 @@
       "audience": [],
       "communityUrl": "https://iniciador.com/Almeria",
       "urls": {},
+      "openTo": [],
       "logo": null,
       "icsUrl": null,
       "oteFeedUrl": null
@@ -308,6 +322,7 @@
       "urls": {
         "twitter": "https://x.com/betabeersalm"
       },
+      "openTo": [],
       "logo": "623.webp",
       "icsUrl": null,
       "oteFeedUrl": null
@@ -329,8 +344,10 @@
       "audience": [],
       "communityUrl": "https://wiki.osgeo.org/wiki/Geoinquietos_Almer%C3%ADa",
       "urls": {
-        "twitter": "https://x.com/geoinquietosalm"
+        "twitter": "https://x.com/geoinquietosalm",
+        "forum": "https://wiki.osgeo.org/wiki/Geoinquietos_Almer%C3%ADa"
       },
+      "openTo": [],
       "logo": "624.webp",
       "icsUrl": null,
       "oteFeedUrl": null

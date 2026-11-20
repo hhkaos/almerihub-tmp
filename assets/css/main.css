@@ -367,7 +367,25 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .respuesta .indalo { width: 1.1rem; height: 1.1rem; color: var(--ocre); }
 .respuesta p { color: var(--texto-suave); }
-.respuesta .dolor-texto + .dolor-texto { margin-top: 0.9rem; }
+.respuesta .dolor-texto + .dolor-texto {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--borde);
+}
+.respuesta h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--texto-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.dolor-cta { margin: 0.7rem 0 0; }
+.respuesta-pie {
+  margin: 1.2rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.9rem;
+  color: var(--texto-tenue);
+}
 
 /* ---------- secciones ---------- */
 
@@ -658,18 +676,86 @@ img.avatar {
 }
 .notice strong { color: var(--texto); }
 
+/* ---------- pestañas del directorio ----------
+   Sin JavaScript son dos enlaces a dos secciones visibles; con JavaScript, un
+   tablist de verdad. */
+
+.dir-title { margin-bottom: 0.75rem; padding-top: 1.75rem; }
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--borde);
+}
+.tabs a {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radio) var(--radio) 0 0;
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -0.3rem;
+}
+.tabs a:hover { color: var(--texto); }
+.tabs a[aria-selected="true"] {
+  color: var(--texto);
+  border-bottom-color: var(--ocre);
+}
+
+.tab-panel { padding-top: 0; }
+.standby-head { margin-top: 2.5rem; }
+
+/* Aviso de dato que falta upstream, no de prototipo: otro color para que no se
+   confunda con el aviso de "esto es ficticio". */
+.notice-dato {
+  border-color: var(--ocre);
+  border-left-color: var(--ocre);
+  background: color-mix(in srgb, var(--ocre) 7%, var(--superficie));
+}
+
 /* ---------- filtros ----------
    Llegan con `hidden` desde el HTML; los destapa el JS. Sin JavaScript se ve
-   todo y no hay controles muertos. */
+   todo y no hay controles muertos.
+
+   Plegados por defecto: la rejilla de chips abierta ocupaba media pantalla
+   antes de ver una sola ficha. El resumen dice cuántas hay y, si hay algún
+   filtro puesto, el JS lo abre solo. */
 
 .filters {
   margin-bottom: 1.25rem;
-  padding: 0.9rem 1rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
+  padding: 0;
 }
-.filters-intro { margin: 0 0 0.75rem; font-size: 0.93rem; color: var(--texto-suave); }
+.filters > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--texto);
+  list-style: none;
+}
+.filters > summary::-webkit-details-marker { display: none; }
+.filters > summary::before {
+  content: "▾";
+  font-size: 0.8em;
+  color: var(--texto-tenue);
+  transition: transform 0.15s ease;
+}
+.filters[open] > summary::before { transform: rotate(180deg); }
+.filters[open] > summary { border-bottom: 1px solid var(--borde); }
+.filters-body { padding: 0.9rem 1rem; }
+.filters-nota {
+  margin: 0.8rem 0 0;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
 .filter-group + .filter-group { margin-top: 0.8rem; }
 .filter-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
 
@@ -702,7 +788,20 @@ img.avatar {
   gap: 0.5rem 1rem;
   margin-top: 0.9rem;
 }
-.filters-count { margin: 0; font-size: 0.88rem; color: var(--texto-tenue); }
+.filters-count {
+  margin: 0 0 0 auto;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto-tenue);
+}
+
+/* "Abierta a…": disponibilidad declarada por la comunidad. Se distingue de las
+   etiquetas temáticas porque es otra cosa: una invitación, no un tema. */
+.tags-open li {
+  background: color-mix(in srgb, var(--t-collaborative-group) 10%, var(--superficie));
+  border-color: color-mix(in srgb, var(--t-collaborative-group) 35%, var(--borde));
+  color: var(--texto);
+}
 
 .no-results {
   margin: 0;

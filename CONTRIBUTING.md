@@ -317,22 +317,36 @@ con `-` y encabezados con `#`. Dos marcas propias al final de una línea:
 Lo que **no** se puede meter ahí: HTML, imágenes ni tablas. Si un texto necesita
 eso, el sitio es el HTML.
 
-**Los dolores de la portada** son un fichero por dolor en `content/dolores/`:
+**Las necesidades de la portada** son un fichero cada una en `content/dolores/`:
 
 ```markdown
 ---
-orden: 1
-etiqueta: Estoy aprendiendo y no conozco a nadie
-intereses: programacion
-motivaciones: aprender, conocer-gente
+orden: 3
+etiqueta: Sé cosas y me encantaría compartirlas
+destino: directorio/?ot=speakers#comunidades
+cta: Comunidades abiertas a ponentes
+motivaciones: compartir
 ---
 
-El texto que se enseña cuando alguien lo marca.
+El texto que se enseña cuando alguien la marca.
 ```
 
-`intereses` y `motivaciones` son slugs de los vocabularios de
-`data/people-prototype.json`: son los filtros que se activan en el directorio al
-pulsar ese dolor. Añadir uno nuevo es añadir un fichero.
+- `destino` y `cta`: a dónde lleva y con qué texto. **Es lo importante**: una
+  necesidad sin destino concreto no orienta a nadie.
+- `intereses` y `motivaciones`: slugs de los vocabularios de
+  `data/people-prototype.json` (filtran el directorio de personas con `?i=` y `?m=`).
+- Para filtrar comunidades, el destino lleva `?tipo=` (tipo de comunidad) o `?ot=`
+  (a qué está abierta: `volunteers`, `collaborations`, `co-organisers`, `speakers`,
+  `sponsors`, `venues`, `mentors`).
+
+Añadir una necesidad nueva es añadir un fichero.
+
+> **Sobre `openTo` / "abierta a…".** Es un campo del directorio nacional que recoge
+> **disponibilidad declarada por la propia comunidad**. Vacío o ausente significa
+> *sin información*, **nunca rechazo**, y no se deduce del tipo ni de la temática.
+> Hoy ninguna comunidad de Almería lo tiene relleno, así que la web lo explica en vez
+> de enseñar un filtro que no devuelve nada. Si organizas una comunidad, rellenarlo
+> upstream es de lo más útil que puedes hacer por quien busca dónde encajar.
 
 Después de cualquier cambio en `content/`, hay que ejecutar
 `node tools/build-seed.mjs`. Si no puedes, abre el PR igual y lo regeneramos.

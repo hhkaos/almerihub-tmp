@@ -32,7 +32,17 @@
 
   <div class="wrap">
 
-    <section id="personas" aria-labelledby="h-personas">
+    <h1 class="dir-title">Directorio</h1>
+
+    <!-- Sin JavaScript son dos enlaces a dos secciones que están las dos en la
+         página; con JavaScript (assets/js/pestanas.js) se comportan como
+         pestañas y solo se ve una. -->
+    <nav class="tabs" id="tabs-directorio" aria-label="Secciones del directorio">
+      <a href="#personas" data-tab="personas">Personas</a>
+      <a href="#comunidades" data-tab="comunidades">Comunidades</a>
+    </nav>
+
+    <section id="personas" class="tab-panel" aria-labelledby="h-personas">
       <!-- MD:directorio-personas — texto en content/directorio-personas.md -->
       <h2>Personas</h2>
       <p>Filtra por intereses y motivaciones para ver cómo se buscaría a alguien afín.</p>
@@ -43,8 +53,9 @@
         está inventado para que puedas opinar sobre la idea.
       </p>
       <!-- CARDS:personas — generado desde data/people-prototype.json. No editar a mano. -->
-      <div class="filters" id="filtros-personas" hidden>
-        <p class="filters-intro">Marca lo que te interese para ver cómo se buscaría a alguien afín.</p>
+      <details class="filters filters-compact" id="filtros-personas" hidden>
+        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
+        <div class="filters-body">
         <div class="filter-group" role="group" aria-label="Intereses">
           <span class="facet-label">Intereses</span>
           <div class="filter-chips"><button type="button" class="chip" data-filter="interests" data-value="programacion" aria-pressed="false">Programación</button><button type="button" class="chip" data-filter="interests" data-value="datos-ia" aria-pressed="false">Datos e IA</button><button type="button" class="chip" data-filter="interests" data-value="educacion-stem" aria-pressed="false">Educación y STEM</button><button type="button" class="chip" data-filter="interests" data-value="diseno" aria-pressed="false">Diseño de producto</button><button type="button" class="chip" data-filter="interests" data-value="accesibilidad" aria-pressed="false">Accesibilidad</button><button type="button" class="chip" data-filter="interests" data-value="hardware" aria-pressed="false">Hardware y cacharreo</button><button type="button" class="chip" data-filter="interests" data-value="software-libre" aria-pressed="false">Software libre</button><button type="button" class="chip" data-filter="interests" data-value="videojuegos" aria-pressed="false">Videojuegos</button><button type="button" class="chip" data-filter="interests" data-value="ciberseguridad" aria-pressed="false">Ciberseguridad</button></div>
@@ -53,11 +64,11 @@
           <span class="facet-label">Motivaciones</span>
           <div class="filter-chips"><button type="button" class="chip" data-filter="motivations" data-value="aprender" aria-pressed="false">Aprender</button><button type="button" class="chip" data-filter="motivations" data-value="conocer-gente" aria-pressed="false">Conocer gente</button><button type="button" class="chip" data-filter="motivations" data-value="compartir" aria-pressed="false">Compartir lo que sé</button><button type="button" class="chip" data-filter="motivations" data-value="colaborar" aria-pressed="false">Colaborar en proyectos</button><button type="button" class="chip" data-filter="motivations" data-value="organizar" aria-pressed="false">Organizar actividades</button></div>
         </div>
-        <div class="filters-foot">
-          <button type="button" class="btn btn-ghost btn-sm" id="limpiar-filtros" hidden>Quitar filtros</button>
-          <p class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></p>
+          <div class="filters-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="limpiar-filtros" hidden>Quitar filtros</button>
+          </div>
         </div>
-      </div>
+      </details>
       <ul class="grid grid-personas" id="grid-personas">
       <li class="card card-person" data-type="persona" data-interests="programacion software-libre" data-motivations="aprender conocer-gente">
         <div class="card-top">
@@ -153,11 +164,7 @@
       </div>
     </section>
 
-    <div class="regla" role="presentation">
-      <svg class="indalo" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v40"/><path d="M50 80 36 97M50 80l14 17"/><path d="M50 46 18 52M50 46l32 6"/><path d="M18 52C18 14 82 14 82 52"/></svg>
-    </div>
-
-    <section id="comunidades" aria-labelledby="h-comunidades">
+    <section id="comunidades" class="tab-panel" aria-labelledby="h-comunidades">
       <div class="grid-head">
         <!-- MD:directorio-comunidades — texto en content/directorio-comunidades.md -->
       <h2>Comunidades</h2>
@@ -165,9 +172,24 @@
         <!-- /MD:directorio-comunidades -->
         <span class="count"><span data-count-for="grid-activas">7</span> en marcha</span>
       </div>
+      <!-- FILTROS:comunidades — generado. No editar a mano. -->
+      <details class="filters filters-compact" id="filtros-comunidades" hidden>
+        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
+        <div class="filters-body">
+          <div class="filter-group" role="group" aria-label="Tipo">
+            <span class="facet-label">Tipo</span>
+            <div class="filter-chips"><button type="button" class="chip" data-filter="type" data-value="tech-meetup" aria-pressed="false">Meetup</button><button type="button" class="chip" data-filter="type" data-value="hacklab" aria-pressed="false">Hacklab</button><button type="button" class="chip" data-filter="type" data-value="collaborative-group" aria-pressed="false">Grupo colaborativo</button><button type="button" class="chip" data-filter="type" data-value="conference" aria-pressed="false">Conferencia</button></div>
+          </div>
+          <p class="filters-nota">Todavía ninguna comunidad de Almería ha indicado a qué está abierta (ponentes, voluntariado, colaboraciones…). Es un campo nuevo del directorio nacional: que esté vacío significa que no hay información, <strong>no que digan que no</strong>. Pregúntales por su canal.</p>
+          <div class="filters-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="limpiar-comunidades" hidden>Quitar filtros</button>
+          </div>
+        </div>
+      </details>
+        <!-- /FILTROS:comunidades -->
       <ul class="grid" id="grid-activas">
         <!-- CARDS:activas — generado. No editar a mano. -->
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <div class="avatar" aria-hidden="true">IX</div>
           <div>
@@ -178,9 +200,10 @@
         <p class="desc">Capítulo local de la Interaction Design Foundation. Encuentros sobre diseño de interacción, UX y producto digital.</p>
         
         
+        
         <div class="links"><a href="https://www.meetup.com/es-es/interaction-design-foundation-almeria/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/25.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -191,9 +214,10 @@
         <p class="desc">Comunidad tech generalista de Almería: charlas, encuentros y punto de reunión para quien trabaja o quiere trabajar en tecnología en la provincia.</p>
         
         
+        
         <div class="links"><a href="https://www.almeriatech.es/" rel="noopener">Web</a><a href="https://github.com/almeriatech" rel="noopener">GitHub</a><a href="https://www.linkedin.com/company/almeriatech/" rel="noopener">LinkedIn</a></div>
       </li>
-      <li class="card" data-type="hacklab">
+      <li class="card" data-type="hacklab" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/309.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -203,10 +227,11 @@
         </div>
         <p class="desc">Hacklab almeriense. Sesiones abiertas de software y hardware libre, robótica, videojuegos y tecnología con propósito social.</p>
         <p class="audience"><span>Va bien para</span> Junior · Estudiantes · Senior · Cambio de sector</p>
+        
         <ul class="tags"><li>#tech4good</li><li>#digital-activism</li><li>#tech-ethics</li><li data-overflow="4">#stem</li><li class="more"><span class="at-sm">+7</span><span class="at-md">+6</span></li></ul>
         <div class="links"><a href="https://lajaqueria.org/sesiones/" rel="noopener">Web</a><a href="https://github.com/LaJaqueria" rel="noopener">GitHub</a></div>
       </li>
-      <li class="card" data-type="collaborative-group">
+      <li class="card" data-type="collaborative-group" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/470.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -217,9 +242,10 @@
         <p class="desc">Grupo de wikimedistas que mejora y amplía el contenido sobre Almería en Wikipedia y proyectos hermanos. Cultura abierta, encuentros y trabajo colaborativo.</p>
         
         
+        
         <div class="links"><a href="https://es.wikipedia.org/wiki/Wikiproyecto:Almer%C3%ADa/" rel="noopener">Web</a><a href="https://es.wikipedia.org/wiki/Wikiproyecto:Almer%C3%ADa/Actividades" rel="noopener">Eventos</a><a href="https://t.me/WP_Almeria" rel="noopener">Telegram</a></div>
       </li>
-      <li class="card" data-type="conference">
+      <li class="card" data-type="conference" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/563.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -229,10 +255,11 @@
         </div>
         <p class="desc">Congreso de ciberseguridad organizado por CosasDeHackers en Roquetas de Mar. Charlas técnicas y talleres de hacking ético.</p>
         
+        
         <ul class="tags"><li>#cybersecurity</li><li>#ethical-hacking</li><li>#pentesting</li><li data-overflow="4">#cloud-security</li><li class="more"><span class="at-sm">+4</span><span class="at-md">+3</span></li></ul>
         <div class="links"><a href="https://canallacon.com/" rel="noopener">Web</a><a href="https://t.me/CosasDeHackers" rel="noopener">Telegram</a><a href="https://www.linkedin.com/company/cosasdehackers/" rel="noopener">LinkedIn</a></div>
       </li>
-      <li class="card" data-type="conference">
+      <li class="card" data-type="conference" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/589.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -242,10 +269,11 @@
         </div>
         <p class="desc">Jam de desarrollo de videojuegos en Viator: se monta un juego en equipo y contrarreloj. Abierta a cualquier nivel.</p>
         <p class="audience"><span>Va bien para</span> Menores · Junior · Estudiantes · Cambio de sector</p>
+        
         <ul class="tags"><li>#game-development</li><li>#vfx</li><li>#3d-modeling</li><li data-overflow="4">#game-design</li><li class="more"><span class="at-sm">+4</span><span class="at-md">+3</span></li></ul>
         <div class="links"><a href="https://arcadejam.github.io/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/603.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -254,6 +282,7 @@
           </div>
         </div>
         <p class="desc">Encuentros sobre inteligencia artificial en Almería, con foco en IA generativa aplicada, startups e innovación.</p>
+        
         
         <ul class="tags"><li>#generative-ai</li><li>#startups</li><li>#innovation</li></ul>
         <div class="links"><a href="https://iaenalmeria.com/" rel="noopener">Web</a></div>
@@ -273,11 +302,8 @@
       </ul>
     </section>
 
-  </div>
-
-  <section class="band standby" aria-labelledby="h-standby">
-    <div class="wrap">
-      <div class="grid-head">
+      <div class="standby" id="standby">
+      <div class="grid-head standby-head">
         <h2 id="h-standby">En stand-by</h2>
         <span class="count"><span data-count-for="grid-standby">9</span> paradas</span>
       </div>
@@ -288,7 +314,7 @@
       </p>
       <ul class="grid" id="grid-standby">
         <!-- CARDS:standby — generado. No editar a mano. -->
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <div class="avatar" aria-hidden="true">GD</div>
           <div>
@@ -299,9 +325,10 @@
         <p class="desc">Capítulo almeriense de los Google Developer Groups: encuentros sobre tecnologías de Google, Android y desarrollo en general.</p>
         
         
+        
         <div class="links"><a href="https://www.meetup.com/gdgalmeria/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/23.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -312,9 +339,10 @@
         <p class="desc">Grupo de personas usuarias de R en Almería: análisis de datos y estadística con software libre.</p>
         
         
+        
         <div class="links"><a href="https://almeriarusers.wordpress.com/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/24.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -325,9 +353,10 @@
         <p class="desc">Comunidad almeriense de JavaScript: desarrollo web, Node y el ecosistema que hay alrededor.</p>
         
         
+        
         <div class="links"><a href="https://x.com/AlmeriaJs" rel="noopener">Web</a><a href="https://www.meetup.com/es-es/almeriajs/" rel="noopener">Eventos</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/127.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -338,9 +367,10 @@
         <p class="desc">Charlas cortas sobre datos alrededor de unas cervezas. Formato Databeers, capítulo de Almería.</p>
         
         
+        
         <div class="links"><a href="https://www.meetup.com/es-ES/databeers-almeria/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <div class="avatar" aria-hidden="true">DA</div>
           <div>
@@ -351,9 +381,10 @@
         <p class="desc">Grupo local de Drupal en Almería. Solo se conserva una copia archivada de su web.</p>
         
         
+        
         <div class="links"><a href="http://web.archive.org/web/20250531043545/https://groups.drupal.org/almeria" rel="noopener">Copia archivada</a></div>
       </li>
-      <li class="card" data-type="collaborative-group">
+      <li class="card" data-type="collaborative-group" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/244.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -364,9 +395,10 @@
         <p class="desc">Laboratorio ciudadano de tecnología libre en Almería: software y hardware abierto, cacharreo y activismo digital.</p>
         
         
+        
         <div class="links"><a href="https://hacklabalmeria.net/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <div class="avatar" aria-hidden="true">IA</div>
           <div>
@@ -377,9 +409,10 @@
         <p class="desc">Capítulo almeriense de Iniciador: encuentros de emprendimiento donde quien ha montado algo cuenta cómo le fue.</p>
         
         
+        
         <div class="links"><a href="https://iniciador.com/Almeria" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/623.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -390,9 +423,10 @@
         <p class="desc">Capítulo almeriense de Betabeers: quedadas informales donde se presentan proyectos tech y se hace networking entre quienes desarrollan y emprenden.</p>
         
         
+        
         <div class="links"><a href="https://betabeers.com/community/betabeers-almeria-25/" rel="noopener">Web</a></div>
       </li>
-      <li class="card" data-type="tech-meetup">
+      <li class="card" data-type="tech-meetup" data-opento="">
         <div class="card-top">
           <img class="avatar" src="../assets/img/logos/624.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
           <div>
@@ -401,6 +435,7 @@
           </div>
         </div>
         <p class="desc">Grupo almeriense de Geoinquietos: comunidad en torno a la geomática libre, los datos abiertos y OpenStreetMap.</p>
+        
         
         <ul class="tags"><li>#geospatial</li><li>#data-visualization</li><li>#data-engineering</li><li data-overflow="4">#data-science</li><li class="more"><span class="at-sm">+2</span><span class="at-md">+1</span></li></ul>
         <div class="links"><a href="https://wiki.osgeo.org/wiki/Geoinquietos_Almer%C3%ADa" rel="noopener">Web</a></div>
@@ -434,5 +469,6 @@
 
 <script type="module" src="../assets/js/communities.js"></script>
 <script type="module" src="../assets/js/filtros.js"></script>
+<script type="module" src="../assets/js/pestanas.js"></script>
 </body>
 </html>

@@ -9,6 +9,10 @@
 // Los textos de respuesta ya están en el HTML (bloque RESP:dolores, generado
 // desde content/dolores/*.md): este módulo solo decide cuáles se ven.
 //
+// Cada necesidad lleva su propio destino en el HTML (la cabecera `destino:` de
+// su fichero), así que aquí no se compone ninguna URL: solo se decide qué
+// respuestas se ven.
+//
 // La selección se refleja en la URL (?d=…) para que se pueda compartir o
 // recargar sin perderla. No se guarda nada en el navegador.
 
@@ -28,24 +32,6 @@ if (lista && respuesta) {
     item.tabIndex = 0;
   }
 
-  /** Enlaces del bloque de respuesta: llevan los filtros de lo elegido. */
-  function hrefDirectorio() {
-    const join = (attr) =>
-      [
-        ...new Set(
-          items
-            .filter((i) => elegidos.has(i.dataset.dolor))
-            .flatMap((i) => (i.dataset[attr] ?? "").split(/\s+/).filter(Boolean))
-        ),
-      ].join(",");
-    const q = new URLSearchParams();
-    const i = join("interests");
-    const m = join("motivations");
-    if (i) q.set("i", i);
-    if (m) q.set("m", m);
-    return `directorio/${q.toString() ? `?${q}` : ""}#personas`;
-  }
-
   function apply({ updateUrl = true } = {}) {
     for (const item of items) {
       item.setAttribute("aria-pressed", String(elegidos.has(item.dataset.dolor)));
@@ -54,9 +40,6 @@ if (lista && respuesta) {
       texto.hidden = !elegidos.has(texto.dataset.dolor);
     }
     respuesta.hidden = elegidos.size === 0;
-
-    const ver = respuesta.querySelector(".btn-primary");
-    if (ver) ver.href = hrefDirectorio();
 
     if (!updateUrl) return;
     const url = new URL(location.href);
