@@ -2,7 +2,7 @@
   "_readme": "Guion del grafo de la portada. Los textos se editan aquí y el build los mete en index.html (bloque GRAFO:escenas). El motor está en assets/js/grafo.js y los `id` de cada escena los usa ese código: si cambias uno, hay que cambiarlo también allí.",
   "_aviso": "El grafo ILUSTRA situaciones, no datos. Ningún punto es una persona ni una comunidad real.",
 
-  "_idea": "El arco es: problema (01-02) → qué aporta AlmeriHub (03) → consecuencias (04-07). AlmeriHub NO es un nodo del grafo: es el barrido que devuelve el color. Dibujarlo como un círculo central al que todo se conecta sería el esquema de una organización paraguas, justo lo que este proyecto dice no ser.",
+  "_idea": "El arco es: problema (01-02) → qué aporta AlmeriHub (03) → consecuencias (04-07). AlmeriHub NO es un nodo del grafo: es la aparición. En su escena salen más comunidades y más gente, que estaban ahí desde el primer fotograma sin verse. Dibujarlo como un círculo central al que todo se conecta sería el esquema de una organización paraguas, justo lo que este proyecto dice no ser.",
 
   "escenas": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "id": "revelado",
-      "texto": "**Esto es AlmeriHub:** el tablón donde se ve el resto. Quién hay en cada comunidad, quién anda suelto y qué se está montando.",
+      "texto": "**Esto es AlmeriHub:** el tablón donde se ve el resto. Aparece lo que ya estaba: más comunidades, más gente suelta. *Pulsa en el dibujo para verlo otra vez.*",
       "dur": 5200
     },
     {

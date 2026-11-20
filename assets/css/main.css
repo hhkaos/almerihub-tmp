@@ -1,27 +1,27 @@
 /* AlmeriHub — mobile-first. El CSS base ES el layout móvil.
    Los @media solo usan min-width: nunca quitan, solo añaden.
 
-   Paleta: cal, índigo y ocre. Blanco de fachada, azul profundo de mar de
-   invierno y el ocre del indalo para lo que pide atención. Sin fuentes ni
-   recursos de terceros: la tipografía sale de pilas del sistema, con una serif
-   para los titulares, que es lo que le da carácter. */
+   Paleta: gris frío, índigo y almagra. Fondo neutro tirando a azul, índigo de
+   mar de invierno y el rojo terroso del almagra para lo que pide atención. Sin fuentes
+   ni recursos de terceros: la tipografía sale de pilas del sistema, con una
+   geométrica para los titulares, que es lo que le da carácter. */
 
 :root {
   color-scheme: light dark;
 
-  --cal: #f7f4ee;
-  --cal-hondo: #efe9df;
+  --cal: #f4f6f8;
+  --cal-hondo: #e9edf2;
   --superficie: #ffffff;
   --indigo: #16375f;
   --indigo-claro: #27558b;
   --texto: #15212e;
   --texto-suave: #4a5a6b;
   --texto-tenue: #74828f;
-  --borde: #ddd6c9;
-  --borde-fuerte: #bfb5a3;
-  --ocre: #b9641b;
-  --ocre-claro: #d98824;
-  --focus: #b9641b;
+  --borde: #d9e0e8;
+  --borde-fuerte: #aeb9c6;
+  --almagra: #9e2f2f;
+  --almagra-claro: #c24a4a;
+  --focus: #9e2f2f;
 
   --acento: var(--indigo);
   --acento-texto: var(--indigo);
@@ -35,8 +35,11 @@
   --t-persona: #9c3272;
   --t-default: #74828f;
 
-  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
-    Georgia, "Times New Roman", serif;
+  /* Geométrica del sistema para los titulares. En Mac sale Avenir Next; en
+     Windows cae a Segoe UI y en Android a la sans del sistema, así que el
+     carácter varía según el equipo. Es el precio de no servir fuentes. */
+  --display: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system,
+    Roboto, sans-serif;
   --texto-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     sans-serif;
 
@@ -60,9 +63,9 @@
     --texto-tenue: #8795a3;
     --borde: #2b3848;
     --borde-fuerte: #42536a;
-    --ocre: #e09a4a;
-    --ocre-claro: #f0b062;
-    --focus: #f0b062;
+    --almagra: #ef8a8a;
+    --almagra-claro: #f6a9a9;
+    --focus: #f6a9a9;
 
     --t-conference: #ef9b63;
     --t-tech-meetup: #8fc0ea;
@@ -111,7 +114,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   margin: 0 0 0.5em;
 }
-h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); letter-spacing: -0.025em; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.75rem); letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.55rem, 5vw, 2.3rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1em; }
@@ -162,7 +165,7 @@ a:hover { text-decoration-thickness: 2px; }
    único portador de información: siempre aria-hidden. */
 
 .indalo { display: block; fill: none; stroke: currentColor; stroke-width: 7; }
-.indalo-mark { width: 1.35rem; height: 1.35rem; color: var(--ocre); }
+.indalo-mark { width: 1.35rem; height: 1.35rem; color: var(--almagra); }
 
 .regla {
   display: flex;
@@ -178,7 +181,7 @@ a:hover { text-decoration-thickness: 2px; }
   height: 1px;
   background: var(--borde);
 }
-.regla .indalo { width: 1.1rem; height: 1.1rem; color: var(--ocre); }
+.regla .indalo { width: 1.1rem; height: 1.1rem; color: var(--almagra); }
 
 /* ---------- cabecera ---------- */
 
@@ -211,7 +214,7 @@ a:hover { text-decoration-thickness: 2px; }
   margin-inline-end: auto;
 }
 .brand .wordmark { white-space: nowrap; }
-.brand b { font-weight: inherit; color: var(--ocre); }
+.brand b { font-weight: inherit; color: var(--almagra); }
 
 /* Con seis enlaces no caben en una línea en un móvil estrecho y sin esto la
    cabecera desborda a lo ancho. */
@@ -231,7 +234,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a[aria-current="page"] {
   color: var(--texto);
   text-decoration: underline;
-  text-decoration-color: var(--ocre);
+  text-decoration-color: var(--almagra);
   text-decoration-thickness: 2px;
 }
 
@@ -245,12 +248,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* El titular nombra el problema; la segunda línea, en ocre, es el giro. */
 .hero-title em {
   font-style: normal;
-  color: var(--ocre);
+  color: var(--almagra);
 }
+/* A todo lo ancho: es la frase que explica qué es esto y no se gana nada
+   recortándola a media columna. */
 .hero .lede {
   font-size: 1.15rem;
   color: var(--texto-suave);
-  max-width: 36rem;
 }
 
 .btn {
@@ -304,6 +308,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .grafo { position: relative; height: 14rem; }
 .grafo canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+/* Se puede arrastrar cualquier nodo, y un click repite la aparición. */
+.grafo canvas { cursor: pointer; }
+.grafo canvas.agarrando { cursor: grabbing; }
 
 .play {
   position: absolute;
@@ -350,7 +357,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--borde);
 }
 .barra-escenas button:hover::after { background: var(--borde-fuerte); }
-.barra-escenas button[aria-current="true"]::after { background: var(--ocre); }
+.barra-escenas button[aria-current="true"]::after { background: var(--almagra); }
 
 .leyenda {
   display: flex;
@@ -405,7 +412,7 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: var(--radio);
   cursor: pointer;
 }
-.dolor:hover { border-color: var(--ocre); }
+.dolor:hover { border-color: var(--almagra); }
 .dolor .marca {
   flex: none;
   width: 1.4rem;
@@ -438,7 +445,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 1.25rem 1.3rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
-  border-left: 4px solid var(--ocre);
+  border-left: 4px solid var(--almagra);
   border-radius: var(--radio);
 }
 .respuesta h3 {
@@ -447,7 +454,7 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: center;
   gap: 0.5rem;
 }
-.respuesta .indalo { width: 1.1rem; height: 1.1rem; color: var(--ocre); }
+.respuesta .indalo { width: 1.1rem; height: 1.1rem; color: var(--almagra); }
 .respuesta p { color: var(--texto-suave); }
 .respuesta .dolor-texto + .dolor-texto {
   margin-top: 1.1rem;
@@ -500,7 +507,7 @@ section { padding-block: 1.75rem; }
 
 .is-what { display: grid; gap: 1rem; padding-block: 1.5rem; }
 .panel-yes { border-left: 4px solid var(--t-collaborative-group); }
-.panel-no { border-left: 4px solid var(--ocre); }
+.panel-no { border-left: 4px solid var(--almagra); }
 
 /* ---------- tarjetas ---------- */
 
@@ -688,17 +695,17 @@ img.avatar {
    las comunidades pero se distingue: no es una comunidad, es una invitación. */
 .card-cta {
   border-style: dashed;
-  border-left: 3px solid var(--ocre);
-  background: color-mix(in srgb, var(--ocre) 5%, var(--superficie));
+  border-left: 3px solid var(--almagra);
+  background: color-mix(in srgb, var(--almagra) 5%, var(--superficie));
   box-shadow: none;
 }
 .card-cta .avatar {
-  background: color-mix(in srgb, var(--ocre) 14%, transparent);
-  color: var(--ocre);
+  background: color-mix(in srgb, var(--almagra) 14%, transparent);
+  color: var(--almagra);
   font-size: 1.4rem;
   font-weight: 400;
 }
-.card-cta .meta .type { color: var(--ocre); }
+.card-cta .meta .type { color: var(--almagra); }
 /* Enlace interno: flecha "seguir aquí", no "↗ sitio externo". */
 .card-cta .links a::after { content: "→"; }
 
@@ -728,7 +735,7 @@ img.avatar {
   color: var(--texto);
   text-decoration: none;
 }
-.muro a:hover { border-color: var(--ocre); }
+.muro a:hover { border-color: var(--almagra); }
 .muro img, .muro .ini {
   width: 1.5rem;
   height: 1.5rem;
@@ -783,7 +790,7 @@ img.avatar {
 .tabs a:hover { color: var(--texto); }
 .tabs a[aria-selected="true"] {
   color: var(--texto);
-  border-bottom-color: var(--ocre);
+  border-bottom-color: var(--almagra);
 }
 
 .tab-panel { padding-top: 0; }
@@ -792,9 +799,9 @@ img.avatar {
 /* Aviso de dato que falta upstream, no de prototipo: otro color para que no se
    confunda con el aviso de "esto es ficticio". */
 .notice-dato {
-  border-color: var(--ocre);
-  border-left-color: var(--ocre);
-  background: color-mix(in srgb, var(--ocre) 7%, var(--superficie));
+  border-color: var(--almagra);
+  border-left-color: var(--almagra);
+  background: color-mix(in srgb, var(--almagra) 7%, var(--superficie));
 }
 
 /* ---------- filtros ----------
@@ -896,7 +903,7 @@ img.avatar {
 
 /* ---------- iniciativas ---------- */
 
-.initiative { border-left: 4px solid var(--ocre); }
+.initiative { border-left: 4px solid var(--almagra); }
 .initiative + .initiative { margin-top: 0.9rem; }
 .initiative h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.35rem; }
 .initiative > p { color: var(--texto-suave); max-width: 46rem; }
@@ -915,8 +922,8 @@ img.avatar {
 }
 .badge-archived { background: transparent; border: 1px dashed var(--borde-fuerte); }
 .badge-seeking {
-  background: color-mix(in srgb, var(--ocre) 15%, transparent);
-  color: var(--ocre);
+  background: color-mix(in srgb, var(--almagra) 15%, transparent);
+  color: var(--almagra);
   text-transform: none;
   letter-spacing: 0;
   font-size: 0.78rem;
@@ -949,8 +956,8 @@ img.avatar {
   height: 2.1rem;
   border-radius: 999px;
   object-fit: cover;
-  background: color-mix(in srgb, var(--ocre) 14%, transparent);
-  color: var(--ocre);
+  background: color-mix(in srgb, var(--almagra) 14%, transparent);
+  color: var(--almagra);
   display: grid;
   place-items: center;
   font-size: 0.75rem;
@@ -1015,7 +1022,7 @@ img.avatar {
 .prose blockquote {
   margin: 1.25rem 0;
   padding: 0.75rem 1rem;
-  border-left: 4px solid var(--ocre);
+  border-left: 4px solid var(--almagra);
   background: var(--cal-hondo);
   border-radius: 0 var(--radio) var(--radio) 0;
   color: var(--texto-suave);

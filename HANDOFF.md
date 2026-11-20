@@ -109,24 +109,36 @@ vez de enseñar un filtro que no devuelve nada.
 La representación obvia —un círculo en el centro con líneas hacia todo lo demás— es
 el esquema de una organización paraguas, justo lo que el proyecto dice no ser.
 
-Lo que se dibuja: antes de su escena todo está **en gris**, y AlmeriHub es **un
-barrido de luz que devuelve el color**. Es el tablón: no participa, hace que se vea
-el resto. **Nada apunta hacia él, y debe seguir siendo así.**
+Lo que se dibuja: en su escena **aparecen más comunidades y más gente**, nodos que
+llevaban ahí desde el primer fotograma sin verse (`latente` en el código). No se
+añade nada al grafo: a partir de ahí se ve lo que ya había. Es el tablón: no
+participa, hace que se vea el resto. **Nada apunta hacia él, y debe seguir siendo
+así.**
 
-### 5. Los textos del grafo se escriben en data/grafo.json
+Hubo una versión anterior en la que todo empezaba en gris y AlmeriHub era un barrido
+de luz que devolvía el color. Contaba lo mismo, pero dejaba las dos primeras escenas
+apagadas y eso se lee como "no ha cargado".
+
+### 5. Ir a una escena es reproducirla
+
+La barra de escenas y un click en el lienzo pasan los dos por `reproducir()`: se
+salta a la escena **y se reanuda** si estaba en pausa. Una escena a la que llegas y
+ves congelada no explica nada.
+
+### 6. Los textos del grafo se escriben en data/grafo.json
 
 Y el motor (`assets/js/grafo.js`) usa los `id` de cada escena para saber qué dibujar.
 Si renombras un `id`, hay que cambiarlo también en el JS. El guion es un arco:
 problema (01-02) → AlmeriHub (03) → consecuencias (04-07).
 
-### 6. Esta web no sobrescribe el directorio nacional
+### 7. Esta web no sobrescribe el directorio nacional
 
 Los datos de una comunidad se corrigen allí y se reflejan aquí solos. Lo único
 nuestro son las descripciones (`data/descriptions.json`).
 
 ---
 
-## Dos trampas que ya nos han mordido
+## Tres trampas que ya nos han mordido
 
 **El directorio nacional movió su dataset.** La URL vieja devolvía 404 **en
 silencio**: la web seguía viéndose perfecta porque manda el HTML generado, pero los
@@ -144,6 +156,12 @@ de entradas nuevas **no traen `kind`** (se deduce del dominio). Eso lo resuelve
 **`[hidden]` no gana a `display`.** `.card` y `.btn` traen `display` propio en el
 CSS, que pisa al atributo `hidden`. Hay un `[hidden] { display: none !important }`
 global en `main.css` por eso. Si lo quitas, los filtros dejan de ocultar nada.
+
+**Medir un lienzo que todavía está `hidden`.** Da 0x0, el canvas se queda con un mapa
+de bits de 0x0 y nada vuelve a tocarlo salvo un `resize`: el grafo se ve como un
+recuadro en blanco y no hay ningún error en consola que lo delate. Por eso
+`grafo.js` destapa `.grafo-caja` **antes** de medir. Si añades otro dibujo que llegue
+oculto, hazlo en ese orden.
 
 ---
 

@@ -6,10 +6,10 @@
 // en el HTML y aquí solo se lee.
 //
 // LA IDEA QUE LO ORDENA TODO: AlmeriHub no es un nodo de este grafo. Nada apunta
-// hacia él. Es el barrido que devuelve el color — el tablón donde se ve el
-// resto. Pintarlo como un círculo central al que todo se conecta sería el
-// esquema de una organización paraguas, que es justo lo que el proyecto dice no
-// ser (ver SPEC.md §5.5).
+// hacia él. Lo que hace es que aparezca lo que ya estaba ahí: en su escena
+// salen más comunidades y más gente, escalonadas. Pintarlo como un círculo
+// central al que todo se conecta sería el esquema de una organización paraguas,
+// que es justo lo que el proyecto dice no ser (ver SPEC.md §5.5).
 //
 // Es decorativo: el canvas va aria-hidden y lo que cuenta la historia es el
 // texto, que vive en el DOM. Sin JavaScript no se pinta nada y la portada
@@ -30,16 +30,25 @@ const SIN_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
 
 // La escena bisagra: la que explica qué hace AlmeriHub.
 const REVELADO = ESCENAS.findIndex((e) => e.id === "revelado");
-// Lo que tarda el barrido en cruzar el lienzo, dentro de esa escena.
-const BARRIDO_MS = 2600;
+// Lo que tarda cada nodo latente en salir detrás del anterior. Escalonar la
+// aparición es lo que la hace legible: todo a la vez es un parpadeo.
+const RETARDO_MS = 115;
+// Cuánta gente se ve antes del tablón. El resto está dibujada desde el primer
+// fotograma, esperando a que haya dónde verla.
+const VISIBLES = 34;
 
 // Los tonos son las variables CSS del sitio: el grafo usa exactamente los mismos
 // colores que las tarjetas de comunidad, y cambia con el tema.
+// `latente`: existe desde el principio, pero no se ve hasta la escena del
+// tablón. No es que nazca entonces — es que hasta entonces no había dónde verla.
+// `emergente`: esa sí se funda, y pasa en la última escena.
 const BASE_COMUNIDADES = [
   { x: 0.2, y: 0.32, r: 15, tono: "--t-tech-meetup" },
   { x: 0.55, y: 0.17, r: 12.5, tono: "--t-hacklab" },
   { x: 0.82, y: 0.52, r: 13.5, tono: "--t-conference" },
   { x: 0.26, y: 0.82, r: 0, rFinal: 13, tono: "--t-persona", emergente: true },
+  { x: 0.42, y: 0.63, r: 11, tono: "--t-hacklab", latente: true },
+  { x: 0.71, y: 0.81, r: 11.5, tono: "--t-tech-meetup", latente: true },
 ];
 
 // Generador con semilla: el grafo tiene que salir igual en cada carga; si no,
@@ -57,16 +66,16 @@ class Grafo {
     this.tiempo = 0;
     this.pausado = false;
     this.arrastrando = null;
-    this.barrido = -0.3; // posición del frente que devuelve el color
 
     const r = azar(20261120);
 
     this.comunidades = BASE_COMUNIDADES.map((c) => ({
       ...c,
-      rActual: c.emergente ? 0 : c.r,
+      esComunidad: true,
+      rActual: c.emergente || c.latente ? 0 : c.r,
       velo: 0,
       objVelo: 0,
-      objR: c.emergente ? 0 : c.r,
+      objR: c.emergente || c.latente ? 0 : c.r,
     }));
 
     this.proyecto = { x: 0.5, y: 0.5, r: 0, objR: 0, tono: "--t-collaborative-group", rFinal: 9 };
@@ -90,12 +99,29 @@ class Grafo {
 
     // Reparto: ~55% pertenece a una comunidad; el resto, a ninguna. Que la gente
     // suelta se vea es parte del mensaje, no un hueco del dibujo.
-    this.gente.forEach((p, i) => { p.grupo = i % 9 < 5 ? i % 3 : null; });
+    //
+    // Y de toda la gente, la última tanda es `latente`: está desde el primer
+    // fotograma y no se ve hasta la escena del tablón. Es lo que dice la escena
+    // 01 —"hay más gente de la que parece"— y lo que la 03 cumple.
+    this.gente.forEach((p, i) => {
+      p.latente = i >= VISIBLES;
+      if (p.latente) {
+        // Las latentes reparten entre las dos comunidades que también salen
+        // entonces y la gente suelta: si todas cayeran en comunidades, la
+        // aparición contaría solo media historia.
+        const n = i - VISIBLES;
+        p.grupo = n % 3 === 2 ? null : 4 + (n % 2);
+      } else {
+        p.grupo = i % 9 < 5 ? i % 3 : null;
+      }
+    });
 
-    this.puentes = this.gente.filter((p) => p.grupo !== null).slice(0, 6);
+    this.puentes = this.gente.filter((p) => p.grupo !== null && !p.latente).slice(0, 6);
     this.puentes.forEach((p, k) => { p.grupo2 = (p.grupo + 1 + (k % 2)) % 3; });
 
-    const sueltas = this.gente.filter((p) => p.grupo === null);
+    // Quien protagoniza una escena tiene que estar en pantalla antes del
+    // tablón: la tímida se asoma en la 02, mucho antes de la aparición.
+    const sueltas = this.gente.filter((p) => p.grupo === null && !p.latente);
     this.timida = sueltas[0];
     this.fundadora = sueltas[1];
     this.secuaces = sueltas.slice(2, 6);
@@ -103,6 +129,17 @@ class Grafo {
     this.pareja = [sueltas[6], sueltas[7]];
     this.trio = [sueltas[8], sueltas[9], sueltas[10]].filter(Boolean);
     this.equipo = [this.gente[2], this.gente[5], this.gente[8]];
+
+    // La cola de la aparición: comunidades primero —son el marco— y detrás la
+    // gente. Cada una con su retardo, para que salgan escalonadas.
+    this.latentes = [
+      ...this.comunidades.filter((c) => c.latente),
+      ...this.gente.filter((p) => p.latente),
+    ];
+    this.latentes.forEach((n, k) => { n.retardo = k * RETARDO_MS; });
+    // Cuándo se da por terminada: lo usa el arranque sin movimiento, que
+    // compone la escena ya resuelta en vez de animarla.
+    this.aparicionFin = this.latentes.length * RETARDO_MS + 700;
 
     this.aplicarEscena(0, true);
     this.escuchar();
@@ -126,7 +163,7 @@ class Grafo {
       linea: v("--borde-fuerte"),
       apagado: v("--borde-fuerte"),
       persona: v("--texto-tenue"),
-      ocre: v("--ocre"),
+      almagra: v("--almagra"),
       rosa: v("--t-persona"),
     };
     this.comunidades.forEach((c) => { c.color = v(c.tono); });
@@ -143,17 +180,22 @@ class Grafo {
 
   aplicarEscena(n, instantaneo = false) {
     const id = ESCENAS[n].id;
-    const cuenta = [0, 0, 0, 0];
+    const cuenta = [0, 0, 0, 0, 0, 0];
+
+    // Lo latente se ve a partir del tablón. EN su escena no: ahí sale
+    // escalonado desde `paso()`, que es lo que se ve como aparición. Por eso
+    // aquí es `>` y no `>=`.
+    const yaSalio = n > REVELADO;
 
     for (const p of this.gente) {
       p.com = null; p.com2 = null; p.liga = null;
       p.objFuerza = 0; p.objFuerza2 = 0; p.objFuerzaLiga = 0;
-      p.objDestaca = 0; p.objVisible = 1;
+      p.objDestaca = 0; p.objVisible = p.latente && !yaSalio ? 0 : 1;
       p.modo = "libre";
     }
     for (const c of this.comunidades) {
       c.objVelo = 0;
-      c.objR = c.emergente ? 0 : c.r;
+      c.objR = c.emergente || (c.latente && !yaSalio) ? 0 : c.r;
     }
     this.proyecto.objR = 0;
 
@@ -180,11 +222,13 @@ class Grafo {
         p.objVisible = 0;
         p.objFuerza = 0;
       }
+      // La gente latente sigue sin verse, pero por otro motivo: no está dentro
+      // de nada, es que todavía no hay dónde mirarla.
       this.timida.modo = "asomada";
       this.timida.objDestaca = 1;
     }
 
-    // A partir del barrido, la persona que se asomaba entra.
+    // A partir del tablón, la persona que se asomaba entra.
     if (n > REVELADO) {
       this.timida.com = this.comunidades[0];
       this.timida.k = 6;
@@ -240,10 +284,6 @@ class Grafo {
       this.equipo.forEach((p) => { p.objDestaca = Math.max(p.objDestaca, 0.8); });
     }
 
-    // El barrido solo avanza en su escena; antes está a la izquierda del todo y
-    // después, pasado el borde derecho.
-    this.barrido = n < REVELADO ? -0.3 : n > REVELADO ? 1.4 : -0.3;
-
     if (instantaneo) {
       this.paso(0, true);
       for (const p of this.gente) {
@@ -272,9 +312,15 @@ class Grafo {
       if (this.tiempo > ESCENAS[this.escena].dur) this.irA(this.escena + 1);
     }
 
-    // El frente de color cruza el lienzo durante su escena y ahí se queda.
+    // La aparición: en la escena del tablón, cada nodo latente sale cuando le
+    // toca. Es AlmeriHub, y por eso no se dibuja como nodo: no es algo que se
+    // añada al grafo, es que a partir de aquí se ve lo que ya había.
     if (this.escena === REVELADO) {
-      this.barrido = -0.3 + Math.min(this.tiempo / BARRIDO_MS, 1) * 1.7;
+      for (const n of this.latentes) {
+        const fuera = this.tiempo > n.retardo;
+        if (n.esComunidad) n.objR = fuera ? n.r : 0;
+        else n.objVisible = fuera ? 1 : 0;
+      }
     }
 
     const pulso = this.tiempo / 1000;
@@ -348,11 +394,6 @@ class Grafo {
 
   /* ---------- pintado ---------- */
 
-  // Cuánto color le ha llegado ya a este punto del lienzo: 0 gris, 1 a todo color.
-  revelado(x) {
-    return Math.min(Math.max((this.barrido - x) * 3.5, 0), 1);
-  }
-
   pintar() {
     const { ctx, w, h } = this;
     ctx.clearRect(0, 0, w, h);
@@ -362,11 +403,10 @@ class Grafo {
     // Vínculos con comunidades.
     ctx.lineWidth = 1;
     for (const p of this.gente) {
-      const rev = this.revelado(p.x);
       for (const [com, f] of [[p.com, p.fuerza], [p.com2, p.fuerza2]]) {
         if (!com || f < 0.02 || com.rActual < 0.5) continue;
         ctx.globalAlpha = f * 0.4 * Math.max(p.visible, 0.15);
-        ctx.strokeStyle = p.destaca > 0.45 && rev > 0.6 ? this.tonos.ocre : this.tonos.linea;
+        ctx.strokeStyle = p.destaca > 0.45 ? this.tonos.almagra : this.tonos.linea;
         ctx.beginPath();
         ctx.moveTo(X(p), Y(p));
         ctx.lineTo(X(com), Y(com));
@@ -378,7 +418,7 @@ class Grafo {
     // color de persona, para que se distinga de pertenecer a algo.
     for (const p of this.gente) {
       if (!p.liga || p.fuerzaLiga < 0.02) continue;
-      ctx.globalAlpha = p.fuerzaLiga * 0.75 * this.revelado(p.x);
+      ctx.globalAlpha = p.fuerzaLiga * 0.75 * Math.min(p.visible, p.liga.visible);
       ctx.strokeStyle = this.tonos.rosa;
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -403,26 +443,21 @@ class Grafo {
     }
     ctx.globalAlpha = 1;
 
-    // Comunidades. Cerradas se rellenan y no se distingue nada dentro; el color
-    // solo llega donde ya ha pasado el barrido.
+    // Comunidades. Siempre en su color: el dibujo tiene que leerse desde el
+    // primer fotograma. Cerradas (escena 02) se rellenan y no se distingue nada
+    // dentro, que es justo lo que cuenta esa escena.
     for (const com of this.comunidades) {
       if (com.rActual < 0.5) continue;
-      const rev = this.revelado(com.x);
-      const relleno = (0.1 + com.velo * 0.55) * (0.55 + rev * 0.45);
+      // Lo que acaba de salir entra creciendo: el radio ya viene suavizado.
       ctx.lineWidth = 2.5;
-      // Dos pasadas: apagada debajo, en color encima con la opacidad que le
-      // haya llegado. Así el color entra fundido y no da un salto.
-      for (const [tono, alfa] of [[this.tonos.apagado, 1 - rev], [com.color, rev]]) {
-        if (alfa < 0.01) continue;
-        ctx.beginPath();
-        ctx.arc(X(com), Y(com), com.rActual, 0, Math.PI * 2);
-        ctx.globalAlpha = relleno * alfa;
-        ctx.fillStyle = tono;
-        ctx.fill();
-        ctx.globalAlpha = (0.55 + rev * 0.4) * alfa;
-        ctx.strokeStyle = tono;
-        ctx.stroke();
-      }
+      ctx.beginPath();
+      ctx.arc(X(com), Y(com), com.rActual, 0, Math.PI * 2);
+      ctx.globalAlpha = 0.1 + com.velo * 0.55;
+      ctx.fillStyle = com.color;
+      ctx.fill();
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = com.color;
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
@@ -443,32 +478,13 @@ class Grafo {
     }
     ctx.globalAlpha = 1;
 
-    // El frente del barrido: una línea de luz, no un nodo. Es AlmeriHub.
-    if (this.barrido > -0.25 && this.barrido < 1.35) {
-      const x = this.barrido * w;
-      const grad = ctx.createLinearGradient(x - 60, 0, x + 10, 0);
-      grad.addColorStop(0, "transparent");
-      grad.addColorStop(1, this.tonos.ocre);
-      ctx.globalAlpha = 0.5;
-      ctx.fillStyle = grad;
-      ctx.fillRect(x - 60, 0, 60, h);
-      ctx.globalAlpha = 0.9;
-      ctx.strokeStyle = this.tonos.ocre;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-
     // Personas.
     for (const p of this.gente) {
       if (p.visible < 0.04) continue;
-      const rev = this.revelado(p.x);
       const destacada = p.destaca > 0.3;
-      const r = 3.2 + p.destaca * 1.8 * rev;
-      // El ocre de quien protagoniza solo tiene sentido una vez hay color.
+      // Quien acaba de aparecer entra creciendo, no solo fundiéndose: con
+      // puntos de 3 px un fundido solo no se nota.
+      const r = (3.2 + p.destaca * 1.8) * (0.45 + p.visible * 0.55);
 
       if (p.modo === "asomada") {
         const t = (this.tiempo % 1500) / 1500;
@@ -480,16 +496,11 @@ class Grafo {
         ctx.stroke();
       }
 
-      const base = p.visible * (0.6 + rev * 0.4);
-      const encima = destacada ? this.tonos.ocre : this.tonos.persona;
-      for (const [tono, alfa] of [[this.tonos.apagado, 1 - rev], [encima, rev]]) {
-        if (alfa < 0.01) continue;
-        ctx.globalAlpha = base * alfa;
-        ctx.fillStyle = tono;
-        ctx.beginPath();
-        ctx.arc(X(p), Y(p), r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.globalAlpha = p.visible;
+      ctx.fillStyle = destacada ? this.tonos.almagra : this.tonos.persona;
+      ctx.beginPath();
+      ctx.arc(X(p), Y(p), r, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -518,8 +529,13 @@ class Grafo {
       return { x: e.clientX - caja.left, y: e.clientY - caja.top };
     };
 
+    // Un click en el lienzo (no un arrastre) repite la aparición: es la escena
+    // que explica el proyecto y la única que gana algo con poder repetirse.
+    let pulsado = null;
+
     c.addEventListener("pointerdown", (e) => {
       const { x, y } = pos(e);
+      pulsado = { x, y, t: performance.now() };
       const nodo = this.nodoEn(x, y);
       if (!nodo) return;
       this.arrastrando = nodo;
@@ -541,6 +557,12 @@ class Grafo {
     });
 
     const soltar = (e) => {
+      if (pulsado && !this.arrastrando) {
+        const { x, y } = pos(e);
+        const quieto = Math.hypot(x - pulsado.x, y - pulsado.y) < 8;
+        if (quieto && performance.now() - pulsado.t < 500) this.alPulsar?.();
+      }
+      pulsado = null;
       if (!this.arrastrando) return;
       this.arrastrando = null;
       c.classList.remove("agarrando");
@@ -555,15 +577,27 @@ class Grafo {
 
 /* ---------- arranque ---------- */
 
-const g = new Grafo(lienzo, { gente: 38 });
+const g = new Grafo(lienzo, { gente: 52 });
 
 ESCENAS.forEach((esc, i) => {
   const b = document.createElement("button");
   b.type = "button";
   b.setAttribute("aria-label", `Escena ${i + 1} de ${ESCENAS.length}`);
-  b.addEventListener("click", () => g.irA(i));
+  b.addEventListener("click", () => reproducir(i));
   barra.append(b);
 });
+
+// Ir a una escena es siempre reproducirla: `irA` pone su reloj a cero, así que
+// la escena se monta de nuevo delante de quien mira. Si estaba en pausa se
+// reanuda — llegar a una escena y verla congelada no explica nada, que es justo
+// lo que la barra tiene que conseguir.
+function reproducir(n) {
+  g.irA(n);
+  if (g.pausado) { g.pausado = false; pintarBoton(); }
+}
+
+// Pulsar en el dibujo repite la escena que se está viendo.
+g.alPulsar = () => reproducir(g.escena);
 
 g.onEscena = (n) => {
   historia.innerHTML = ESCENAS[n].html;
@@ -616,12 +650,11 @@ if (SIN_MOVIMIENTO.matches) {
   // de AlmeriHub. La barra sigue funcionando para verlas una a una.
   g.pausado = true;
   g.irA(REVELADO);
-  // El barrido se deriva del reloj de la escena, y en pausa ese reloj no corre:
-  // asignar `barrido` aquí no serviría de nada porque el primer fotograma lo
-  // recalcularía a -0.3 y el grafo se quedaría gris —justo en la escena que
-  // explica que AlmeriHub devuelve el color—. Se adelanta el reloj al final del
-  // barrido y la escena queda compuesta, quieta y a todo color.
-  g.tiempo = BARRIDO_MS;
+  // La aparición se deriva del reloj de la escena, y en pausa ese reloj no
+  // corre: sin esto se quedaría a medias, con la mitad del grafo sin salir
+  // —justo en la escena que explica qué hace AlmeriHub—. Se adelanta el reloj
+  // al final y la escena queda compuesta, quieta y completa.
+  g.tiempo = g.aparicionFin;
 }
 pintarBoton();
 
@@ -634,7 +667,11 @@ if ("IntersectionObserver" in window) {
 
 let antes = performance.now();
 const bucle = (ahora) => {
-  const dt = Math.min(ahora - antes, 50);
+  // Acotado por los dos lados. El tope de arriba es para que una pestaña que
+  // vuelve del fondo no dé un salto; el de abajo, porque un dt negativo
+  // invierte la interpolación y manda los radios a números negativos, de los
+  // que el dibujo ya no vuelve.
+  const dt = Math.min(Math.max(ahora - antes, 0), 50);
   antes = ahora;
   if (visible) { g.paso(dt); g.pintar(); }
   requestAnimationFrame(bucle);
