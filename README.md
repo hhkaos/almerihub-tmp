@@ -67,25 +67,74 @@ Se abre `index.html` en el navegador y ya.
   copia del directorio en `localStorage` para que cargue rápido.
 
 ```text
-index.html                    portada (hero → personas → iniciativas → comunidades)
-proyecto/                     por qué existe, quién es bienvenido, gobernanza, qué no es
-faq/                          preguntas frecuentes
-contribuir/                   cómo añadir o corregir una comunidad, y tocar la web
-assets/css/main.css           estilos (mobile-first)
-assets/js/communities.js      barajado + revalidación del directorio en segundo plano
-assets/js/people-prototype.js filtros del prototipo de personas
-assets/img/logos/             copias locales de los logos del directorio
-data/config.json              URLs externas (repo, formularios). Ver abajo
-data/people-prototype.json    perfiles FICTICIOS del prototipo
-data/initiatives.json         iniciativas que buscan gente
-data/community-filter.json    afina el filtro de comunidades, normalmente vacío
-data/descriptions.json        descripciones de las tarjetas de comunidad
-data/pending-upstream.json    fichas provisionales, alta en el directorio en curso
-data/communities.seed.json    snapshot generado, no editar a mano
-tools/build-seed.mjs          regenera el seed y los bloques generados del HTML
-tools/fetch-logos.mjs         descarga y reescala los logos
-SPEC.md                       por qué está hecho así
+index.html                   portada: el dolor primero, luego por dónde tirar
+directorio/                  personas (prototipo) + comunidades, con filtros
+iniciativas/                 ideas que buscan gente
+proyecto/                    por qué existe, quién es bienvenido, gobernanza
+faq/                         preguntas frecuentes
+contribuir/                  cómo añadir o corregir una comunidad, y tocar la web
+
+content/*.md                 LOS TEXTOS DE LA WEB. Ver abajo
+content/dolores/*.md         los dolores de la portada, uno por fichero
+
+assets/css/main.css          estilos (mobile-first)
+assets/js/communities.js     barajado + revalidación del directorio
+assets/js/dolores.js         selector de dolores de la portada
+assets/js/filtros.js         filtros del prototipo de personas
+assets/img/logos/            copias locales de los logos del directorio
+assets/img/personas/         fotos de quien propone una iniciativa, si las cede
+
+data/config.json             URLs externas (repo, formularios). Ver abajo
+data/people-prototype.json   perfiles FICTICIOS del prototipo
+data/initiatives.json        iniciativas que buscan gente
+data/community-filter.json   afina el filtro de comunidades, normalmente vacío
+data/descriptions.json       descripciones de las tarjetas de comunidad
+data/pending-upstream.json   fichas provisionales, alta en el directorio en curso
+data/communities.seed.json   snapshot generado, no editar a mano
+
+tools/build-seed.mjs         regenera el seed y los bloques generados del HTML
+tools/markdown.mjs           conversor de Markdown mínimo que usa el build
+tools/fetch-logos.mjs        descarga y reescala los logos
+SPEC.md                      por qué está hecho así
 ```
+
+## Cambiar los textos
+
+**Los textos de la web están en `content/*.md`, no en el HTML.** Se editan como
+texto normal (negritas con `**`, enlaces con `[texto](url)`, listas con `-`) desde la
+web de GitHub, sin instalar nada. El nombre del fichero dice dónde sale:
+
+| Fichero | Dónde aparece |
+|---|---|
+| `home-hero.md` | el titular de la portada |
+| `home-selector.md` | la pregunta "¿con cuál te identificas?" |
+| `home-personas.md`, `home-iniciativas.md`, `home-comunidades.md` | los bloques de la portada |
+| `home-que-es.md`, `home-que-no-es.md` | los dos paneles |
+| `home-participar.md` | la sección de participación |
+| `directorio-personas.md`, `directorio-comunidades.md` | las cabeceras del directorio |
+| `iniciativas-intro.md` | la entradilla de iniciativas |
+| `proyecto.md` | la página del proyecto entera |
+
+Hay dos marcas propias al final de una línea: `{.clase}` para darle un estilo al
+bloque y `{#ancla}` para fijar el id de un encabezado (así un enlace no se rompe
+si el título cambia).
+
+**Los dolores de la portada** son un fichero cada uno en `content/dolores/`. La
+cabecera dice en qué orden sale, qué texto lleva el botón y qué filtros del
+directorio activa:
+
+```markdown
+---
+orden: 1
+etiqueta: Estoy aprendiendo y no conozco a nadie
+intereses: programacion
+motivaciones: aprender, conocer-gente
+---
+
+El texto que se enseña al marcarlo.
+```
+
+Añadir o quitar un dolor es añadir o borrar un fichero. Después, `node tools/build-seed.mjs`.
 
 ## Configuración
 

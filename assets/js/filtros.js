@@ -1,13 +1,17 @@
 // AlmeriHub — filtros del prototipo de directorio de personas.
 //
-// Los perfiles ya vienen pintados en el HTML (ver index.html, bloque
-// CARDS:personas, generado desde data/people-prototype.json). Sin JavaScript se
-// ven todos, que es el comportamiento correcto: lo único que falta son los
-// filtros, y por eso el panel llega con `hidden` en el HTML y se destapa aquí.
-// Un control que no filtra nada es peor que no tener control.
+// Los perfiles ya vienen pintados en el HTML (bloque CARDS:personas, generado
+// desde data/people-prototype.json). Sin JavaScript se ven todos, que es el
+// comportamiento correcto: lo único que falta son los filtros, y por eso el
+// panel llega con `hidden` en el HTML y se destapa aquí. Un control que no
+// filtra nada es peor que no tener control.
 //
-// Esto NO es el directorio real: son perfiles inventados. Aquí no hay fetch, ni
-// caché, ni nada que se guarde en el navegador.
+// Los filtros también se pueden traer puestos en la URL: /directorio/?i=…&m=…
+// Es lo que enlaza el selector de dolores de la portada (assets/js/dolores.js)
+// cuando alguien llega sin JavaScript o pulsa un enlace.
+//
+// Esto NO es el directorio real: son perfiles inventados. Sin fetch, sin caché
+// y sin nada que se guarde en el navegador.
 
 const panel = document.getElementById("filtros-personas");
 const grid = document.getElementById("grid-personas");
@@ -38,7 +42,7 @@ if (panel && grid) {
   const empty = document.createElement("p");
   empty.className = "no-results";
   empty.textContent =
-    "Ningún perfil de ejemplo encaja con esa combinación. En un directorio real habría más variedad: quita algún filtro para seguir viendo cómo funcionaría.";
+    "Ningún perfil de ejemplo encaja con esa combinación. En un directorio real habría más variedad: quita algún filtro.";
   empty.hidden = true;
   grid.after(empty);
 
@@ -60,25 +64,37 @@ if (panel && grid) {
     }
   }
 
+  function toggle(chip, on) {
+    const chosen = selected.get(chip.dataset.filter);
+    if (on) chosen.add(chip.dataset.value);
+    else chosen.delete(chip.dataset.value);
+    chip.setAttribute("aria-pressed", String(on));
+  }
+
   for (const chip of chips) {
     chip.addEventListener("click", () => {
-      const chosen = selected.get(chip.dataset.filter);
-      const on = chip.getAttribute("aria-pressed") === "true";
-      if (on) chosen.delete(chip.dataset.value);
-      else chosen.add(chip.dataset.value);
-      chip.setAttribute("aria-pressed", String(!on));
+      toggle(chip, chip.getAttribute("aria-pressed") !== "true");
       apply();
     });
   }
 
   clearBtn?.addEventListener("click", () => {
-    for (const set of selected.values()) set.clear();
-    for (const chip of chips) chip.setAttribute("aria-pressed", "false");
+    for (const chip of chips) toggle(chip, false);
     apply();
     // Devolver el foco a los filtros: si no, se queda en un botón que acaba
     // de desaparecer.
     panel.querySelector(".chip")?.focus();
   });
+
+  // Filtros que vienen en la URL (?i=intereses&m=motivaciones).
+  const params = new URLSearchParams(location.search);
+  const fromUrl = {
+    interests: (params.get("i") ?? "").split(",").filter(Boolean),
+    motivations: (params.get("m") ?? "").split(",").filter(Boolean),
+  };
+  for (const chip of chips) {
+    if (fromUrl[chip.dataset.filter]?.includes(chip.dataset.value)) toggle(chip, true);
+  }
 
   panel.hidden = false;
   apply();

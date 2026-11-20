@@ -117,9 +117,17 @@ una, se copia un objeto de `initiatives` y se rellena:
   "date": null,
   "place": null,
   "helpNeeded": ["Qué hace falta", "Y qué más"],
-  "notes": "Avisos. Por ejemplo: que no hay nada confirmado."
+  "notes": "Avisos. Por ejemplo: que no hay nada confirmado.",
+  "proposers": [
+    { "name": "Nombre", "photo": "nombre.jpg", "contactUrl": "https://…" }
+  ]
 }
 ```
+
+`proposers` es opcional y solo se rellena **con permiso de quien aparece**. La foto
+va en `assets/img/personas/` y `contactUrl` puede ser un perfil, un correo
+(`mailto:`) o lo que esa persona prefiera. Sin `proposers`, la web pone
+"por definir": nunca una foto ni un contacto inventados.
 
 **La regla que no se salta: no se inventan datos.** Si no hay fecha, sitio, persona de
 contacto o enlace, se deja en `null` y la web escribe "por definir" en su lugar. Los
@@ -290,6 +298,47 @@ allí.
 
 ---
 
+<a id="textos"></a>
+
+## Cambiar un texto de la web
+
+**Los textos están en `content/*.md`.** No hay que tocar HTML: se abre el fichero
+en GitHub, se pulsa el lápiz y se escribe. El nombre dice dónde sale (`home-hero.md`
+es el titular de la portada, `proyecto.md` es la página del proyecto entera…).
+
+Se escribe Markdown normal: `**negrita**`, `*cursiva*`, `[texto](enlace)`, listas
+con `-` y encabezados con `#`. Dos marcas propias al final de una línea:
+
+- `{.clase}` da un estilo al bloque. Lo usa el titular (`{.hero-title}`) y las
+  entradillas (`{.lede}`).
+- `{#ancla}` fija el id de un encabezado, para que un enlace no se rompa si el
+  título cambia.
+
+Lo que **no** se puede meter ahí: HTML, imágenes ni tablas. Si un texto necesita
+eso, el sitio es el HTML.
+
+**Los dolores de la portada** son un fichero por dolor en `content/dolores/`:
+
+```markdown
+---
+orden: 1
+etiqueta: Estoy aprendiendo y no conozco a nadie
+intereses: programacion
+motivaciones: aprender, conocer-gente
+---
+
+El texto que se enseña cuando alguien lo marca.
+```
+
+`intereses` y `motivaciones` son slugs de los vocabularios de
+`data/people-prototype.json`: son los filtros que se activan en el directorio al
+pulsar ese dolor. Añadir uno nuevo es añadir un fichero.
+
+Después de cualquier cambio en `content/`, hay que ejecutar
+`node tools/build-seed.mjs`. Si no puedes, abre el PR igual y lo regeneramos.
+
+---
+
 <a id="config"></a>
 
 ## Configurar los enlaces externos
@@ -333,9 +382,12 @@ Descarga el directorio, filtra por ubicación (Almería) aplicando los ajustes d
 
 | Bloque | Sale de |
 |---|---|
+| `<!-- MD:nombre -->` | `content/nombre.md` |
+| `<!-- CARDS:dolores -->`, `<!-- RESP:dolores -->` | `content/dolores/*.md` |
 | `<!-- CARDS:activas -->`, `<!-- CARDS:standby -->` | el directorio nacional |
-| `<!-- CARDS:personas -->` | `data/people-prototype.json` |
-| `<!-- CARDS:iniciativas -->` | `data/initiatives.json` |
+| `<!-- MURO:comunidades -->` | ídem, resumido para la portada |
+| `<!-- CARDS:personas -->`, `<!-- CARDS:personas-teaser -->` | `data/people-prototype.json` |
+| `<!-- CARDS:iniciativas -->`, `<!-- INI:teaser -->` | `data/initiatives.json` |
 | `<!-- CTA:… -->` | `data/config.json` |
 
 Eso es lo que hace que la web funcione con JavaScript desactivado. También normaliza

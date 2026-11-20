@@ -24,8 +24,9 @@
 // pinta assets/js/communities.js. Si tocas uno, toca el otro. Los perfiles y
 // las iniciativas NO se pintan en cliente: son solo estáticos.
 
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { markdown, frontMatter } from "./markdown.mjs";
 
 const root = new URL("../", import.meta.url);
 const UPSTREAM =
@@ -201,11 +202,38 @@ function cardHtml(c) {
       </li>`;
 }
 
+
+/* ---------- el indalo ----------
+   Grafismo de la casa. Siempre decorativo: aria-hidden y nunca como único
+   portador de información. */
+
+const INDALO = (cls = "indalo") =>
+  `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v40"/><path d="M50 80 36 97M50 80l14 17"/><path d="M50 46 18 52M50 46l32 6"/><path d="M18 52C18 14 82 14 82 52"/></svg>`;
+
+/* ---------- muro de comunidades (portada) ----------
+   16 fichas en la home eran 16 fichas de scroll. Aquí van como un muro de
+   nombres con su logo, que cabe de un vistazo y lleva al directorio. */
+
+function muroHtml(list) {
+  const item = (c) => {
+    const marca = c.logo
+      ? `<img src="assets/img/logos/${esc(c.logo)}" alt="" width="24" height="24" loading="lazy" decoding="async">`
+      : `<span class="ini" aria-hidden="true">${esc(initials(c.name))}</span>`;
+    const off = isActive(c) ? "" : ' class="off"';
+    const nota = isActive(c) ? "" : '<span class="sr-only"> (en stand-by)</span>';
+    return `        <li${off}><a href="directorio/#comunidades">${marca}${esc(c.name)}${nota}</a></li>`;
+  };
+  return `      <ul class="muro">\n${list.map(item).join("\n")}\n      </ul>`;
+}
+
 /* ---------- prototipo de directorio de personas ----------
    Perfiles INVENTADOS (data/people-prototype.json). La tarjeta lo dice en su
    propia etiqueta de tipo, no solo en el aviso de la sección: si alguien
    comparte una captura de una tarjeta suelta, el aviso tiene que viajar con
-   ella. Sin enlaces de contacto y sin nada que simule adopción. */
+   ella. Sin enlaces de contacto y sin nada que simule adopción.
+
+   La ficha larga fue el primer problema de usabilidad del prototipo: ahora lo
+   escaneable (quién es y qué le mueve) va visible y el resto, plegado. */
 
 function facetList(label, items) {
   if (!items?.length) return "";
@@ -214,45 +242,42 @@ function facetList(label, items) {
     .join("")}</ul></div>`;
 }
 
-function chipList(label, slugs, vocab, extraClass = "") {
+function chipList(slugs, vocab) {
   const labels = slugs.map((s) => vocab[s]).filter(Boolean);
   if (!labels.length) return "";
-  return `<div class="facet"><span class="facet-label">${esc(
-    label
-  )}</span><ul class="tags${extraClass ? ` ${extraClass}` : ""}">${labels
-    .map((l) => `<li>${esc(l)}</li>`)
-    .join("")}</ul></div>`;
+  return `<ul class="tags">${labels.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
 }
 
-function personCardHtml(p, { interests, motivations }) {
-  // data-* en slugs: es sobre lo que filtra assets/js/people-prototype.js.
-  const data = [
-    `data-interests="${esc(p.interests.join(" "))}"`,
-    `data-motivations="${esc(p.motivations.join(" "))}"`,
-  ].join(" ");
+function personCardHtml(p, { interests, motivations }, { compact = false } = {}) {
+  // data-* en slugs: es sobre lo que filtra assets/js/filtros.js.
+  const data = `data-interests="${esc(p.interests.join(" "))}" data-motivations="${esc(
+    p.motivations.join(" ")
+  )}"`;
+
+  const detalle = compact
+    ? ""
+    : `
+        <details class="card-mas">
+          <summary>Cómo le gustaría aportar</summary>
+          ${facetList("Aportaría", p.contributions)}
+          ${facetList("Comunidades que le encajarían", p.communityInterests)}
+        </details>`;
 
   return `      <li class="card card-person" data-type="persona" ${data}>
         <div class="card-top">
-          <div class="avatar" aria-hidden="true">${esc(
-            p.alias.slice(0, 1).toUpperCase()
-          )}</div>
+          <div class="avatar" aria-hidden="true">${esc(p.alias.slice(0, 1).toUpperCase())}</div>
           <div>
             <h3>${esc(p.alias)}</h3>
             <div class="meta"><span class="type">Perfil ficticio</span></div>
           </div>
         </div>
-        <p class="person-headline">${esc(p.headline)}</p>
-        <p class="desc">${esc(p.bio)}</p>
-        ${chipList("Le interesa", p.interests, interests)}
-        ${chipList("Participaría para", p.motivations, motivations, "tags-motivation")}
-        ${facetList("Cómo le gustaría aportar", p.contributions)}
-        ${facetList("Comunidades que le encajarían", p.communityInterests)}
+        <p class="desc">${esc(p.headline)}</p>
+        ${chipList([...p.interests, ...p.motivations], { ...interests, ...motivations })}${detalle}
       </li>`;
 }
 
-/** Botones de filtro del prototipo. Llegan `hidden`: sin JavaScript no harían
- *  nada y un control muerto es peor que ninguno (assets/js/people-prototype.js
- *  los destapa). */
+/** Botones de filtro. Llegan `hidden`: sin JavaScript no harían nada y un
+ *  control muerto es peor que ninguno (assets/js/filtros.js los destapa). */
 function personFiltersHtml({ interests, motivations }) {
   const group = (legend, vocab, kind) => `
         <div class="filter-group" role="group" aria-label="${esc(legend)}">
@@ -268,7 +293,7 @@ function personFiltersHtml({ interests, motivations }) {
         </div>`;
 
   return `      <div class="filters" id="filtros-personas" hidden>
-        <p class="filters-intro">Filtra para ver cómo se buscaría a alguien con intereses parecidos a los tuyos.</p>${group(
+        <p class="filters-intro">Marca lo que te interese para ver cómo se buscaría a alguien afín.</p>${group(
           "Intereses",
           interests,
           "interests"
@@ -281,44 +306,105 @@ function personFiltersHtml({ interests, motivations }) {
 }
 
 /* ---------- iniciativas ----------
-   Propuestas de gente concreta (data/initiatives.json). Lo que no está
-   decidido se escribe "por definir": nunca se rellena con un dato inventado. */
+   Propuestas de gente concreta. Lo que no está decidido se escribe "por
+   definir": nunca se rellena con un dato inventado. */
 
-const PENDING = '<span class="pending">Por definir</span>';
+const PENDIENTE = '<span class="pending">Por definir</span>';
 
-function initiativeHtml(ini, statuses, config) {
+/** Quién lo propone. Foto solo si existe el fichero en data: no se inventa
+ *  ninguna, igual que no se inventa una fecha. */
+function proposersHtml(list) {
+  if (!list?.length) return PENDIENTE;
+  const one = (p) => {
+    const cara = p.photo
+      ? `<img src="../assets/img/personas/${esc(p.photo)}" alt="" width="34" height="34" loading="lazy" decoding="async">`
+      : `<span class="avatar-xs" aria-hidden="true">${esc(initials(p.name))}</span>`;
+    const nombre = p.contactUrl
+      ? `<a href="${esc(p.contactUrl)}" rel="noopener">${esc(p.name)}</a>`
+      : esc(p.name);
+    return `<span class="proposer">${cara}${nombre}</span>`;
+  };
+  return `<span class="proposers">${list.map(one).join("")}</span>`;
+}
+
+function initiativeHtml(ini, statuses) {
   const status = statuses[ini.status] ?? ini.status;
-  const contact = ini.contactUrl
-    ? `<a href="${esc(ini.contactUrl)}" rel="noopener">${esc(
-        ini.organizer || "Escribir a quien lo propone"
-      )}</a>`
-    : ini.organizer
-    ? esc(ini.organizer)
-    : PENDING;
-
   const row = (label, value) =>
-    `<div class="initiative-row"><span class="facet-label">${esc(
-      label
-    )}</span><p>${value}</p></div>`;
+    `<div class="initiative-row"><span class="facet-label">${esc(label)}</span><p>${value}</p></div>`;
 
-  return `      <article class="panel initiative" aria-labelledby="ini-${esc(ini.id)}">
+  const contacto = ini.contactUrl
+    ? `<a class="btn btn-primary btn-sm" href="${esc(ini.contactUrl)}" rel="noopener">Escribir a quien lo propone</a>`
+    : "";
+
+  return `      <article class="panel initiative" id="${esc(ini.id)}" aria-labelledby="h-${esc(ini.id)}">
         <p class="initiative-status"><span class="badge badge-seeking">${esc(status)}</span></p>
-        <h3 id="ini-${esc(ini.id)}">${esc(ini.title)}</h3>
-        <p class="initiative-summary">${esc(ini.summary)}</p>
-        ${ini.what ? `<p>${esc(ini.what)}</p>` : ""}
-        ${ini.why ? `<p>${esc(ini.why)}</p>` : ""}
-        ${facetList("Qué hace falta", ini.helpNeeded)}
+        <h3 id="h-${esc(ini.id)}">${esc(ini.title)}</h3>
+        <p>${esc(ini.summary)}</p>
+        <details class="card-mas">
+          <summary>En qué consiste y qué hace falta</summary>
+          ${ini.what ? `<p>${esc(ini.what)}</p>` : ""}
+          ${ini.why ? `<p>${esc(ini.why)}</p>` : ""}
+          ${facetList("Qué hace falta", ini.helpNeeded)}
+        </details>
         <div class="initiative-meta">
-          ${row("Quién lo propone", contact)}
-          ${row("Fecha", ini.date ? esc(ini.date) : PENDING)}
-          ${row("Sitio", ini.place ? esc(ini.place) : PENDING)}
+          ${row("Quién lo propone", proposersHtml(ini.proposers))}
+          ${row("Fecha", ini.date ? esc(ini.date) : PENDIENTE)}
+          ${row("Sitio", ini.place ? esc(ini.place) : PENDIENTE)}
         </div>
-        ${
-          ini.notes
-            ? `<p class="initiative-note"><strong>Ojo:</strong> ${esc(ini.notes)}</p>`
-            : ""
-        }
+        ${ini.notes ? `<p class="initiative-note"><strong>Ojo:</strong> ${esc(ini.notes)}</p>` : ""}
+        ${contacto ? `<div class="cta">${contacto}</div>` : ""}
       </article>`;
+}
+
+/** Resumen de una iniciativa para la portada: titular, estado y enlace. */
+function initiativeTeaserHtml(ini, statuses) {
+  return `      <article class="panel initiative">
+        <p class="initiative-status"><span class="badge badge-seeking">${esc(
+          statuses[ini.status] ?? ini.status
+        )}</span></p>
+        <h3>${esc(ini.title)}</h3>
+        <p>${esc(ini.summary)}</p>
+        <div class="cta"><a class="btn btn-ghost btn-sm" href="iniciativas/#${esc(
+          ini.id
+        )}">Qué hace falta</a></div>
+      </article>`;
+}
+
+/* ---------- selector de dolores (portada) ----------
+   Sin JavaScript, cada dolor es un enlace al directorio con su filtro en la
+   URL. Con JavaScript, assets/js/dolores.js los convierte en botones de
+   selección múltiple y enseña la respuesta correspondiente. */
+
+function doloresHtml(dolores) {
+  const item = (d) => {
+    const q = new URLSearchParams();
+    if (d.intereses.length) q.set("i", d.intereses.join(","));
+    if (d.motivaciones.length) q.set("m", d.motivaciones.join(","));
+    const href = `directorio/${q.toString() ? `?${q}` : ""}#personas`;
+    return `        <li><a class="dolor" href="${esc(href)}" data-dolor="${esc(d.id)}"
+            data-interests="${esc(d.intereses.join(" "))}"
+            data-motivations="${esc(d.motivaciones.join(" "))}"><span class="marca" aria-hidden="true">✓</span>${esc(
+              d.etiqueta
+            )}</a></li>`;
+  };
+  return `      <ul class="dolor-list">\n${dolores.map(item).join("\n")}\n      </ul>`;
+}
+
+/** Las respuestas van en el HTML desde el principio para que existan sin
+ *  JavaScript; el JS solo decide cuáles se ven. */
+function respuestasHtml(dolores) {
+  const bloque = (d) =>
+    `        <div class="dolor-texto" data-dolor="${esc(d.id)}">${markdown(d.body, {
+      headingIds: false,
+    })}</div>`;
+  return `      <div class="respuesta" id="respuesta" hidden>
+        <h3>${INDALO()}<span>Por dónde tirar</span></h3>
+${dolores.map(bloque).join("\n")}
+        <div class="cta">
+          <a class="btn btn-primary" href="directorio/">Ver el directorio</a>
+          <a class="btn btn-ghost" href="#participar">Decir que me interesa</a>
+        </div>
+      </div>`;
 }
 
 /* ---------- botones cuyo destino sale de data/config.json ----------
@@ -327,23 +413,56 @@ function initiativeHtml(ini, statuses, config) {
 
 function ctaHtml({ url, label, pendingText, fallbackLabel, fallbackUrl }) {
   if (url) {
-    return `        <a class="btn btn-primary" href="${esc(
-      url
-    )}" rel="noopener">${esc(label)}<span class="sr-only"> (formulario externo)</span></a>`;
+    return `        <a class="btn btn-primary" href="${esc(url)}" rel="noopener">${esc(
+      label
+    )}<span class="sr-only"> (formulario externo)</span></a>`;
   }
-  return `        <p class="cta-pending"><strong>${esc(
-    label
-  )}:</strong> ${esc(pendingText)}</p>
-        <a class="btn btn-ghost" href="${esc(fallbackUrl)}" rel="noopener">${esc(
-    fallbackLabel
-  )}</a>`;
+  return `        <p class="cta-pending"><strong>${esc(label)}:</strong> ${esc(pendingText)}</p>
+        <a class="btn btn-ghost" href="${esc(fallbackUrl)}" rel="noopener">${esc(fallbackLabel)}</a>`;
+}
+
+/* ---------- bloques del HTML ---------- */
+
+/** Sustituye el cuerpo de un bloque generado.
+ *  `name` es el marcador completo: "CARDS:activas", "MD:home-hero"… */
+function replaceBlock(html, name, body) {
+  const re = new RegExp(`(<!-- ${name}[\\s\\S]*?-->)[\\s\\S]*?(<!-- /${name} -->)`);
+  if (!re.test(html)) throw new Error(`No encuentro el bloque ${name}`);
+  return html.replace(re, `$1\n${body}\n        $2`);
+}
+
+const hasBlock = (html, name) => new RegExp(`<!-- ${name}[\\s\\S]*?-->`).test(html);
+
+function replaceCount(html, gridId, n) {
+  const re = new RegExp(`(<span data-count-for="${gridId}">)\\d+(</span>)`);
+  return html.replace(re, `$1${n}$2`);
+}
+
+/** Rellena todos los <!-- MD:nombre --> de una página con content/nombre.md.
+ *  Es lo que permite editar los textos sin tocar HTML. */
+// Páginas de prosa: sus encabezados llevan ancla automática para poder
+// enlazarlos. En los bloques sueltos de la portada no, porque chocarían con los
+// id de las secciones que los contienen.
+const PROSE = new Set(["proyecto"]);
+
+function fillContent(html, content, indent = "      ") {
+  for (const name of [...html.matchAll(/<!-- MD:([a-z0-9-]+)/g)].map((m) => m[1])) {
+    const md = content.get(name);
+    if (md === undefined) throw new Error(`Falta content/${name}.md (lo pide el HTML)`);
+    html = replaceBlock(
+      html,
+      `MD:${name}`,
+      markdown(md, { headingIds: PROSE.has(name), indent })
+    );
+  }
+  return html;
 }
 
 /* ---------- URL del repositorio ----------
    Se normaliza en todas las páginas a partir de `repoUrl` de data/config.json,
    para que renombrar o mover el repo sea cambiar una línea. Solo se toca el
-   tramo `github.com/owner/repo`: lo que va detrás (/issues/new, /blob/main/…)
-   se conserva. Los repos de terceros se dejan en paz. */
+   tramo `github.com/owner/repo`: lo que va detrás se conserva. Los repos de
+   terceros se dejan en paz. */
 
 const FOREIGN_OWNERS = ["ComBuildersES"];
 
@@ -356,23 +475,6 @@ function normalizeRepoUrls(html, repoUrl) {
   return html.replace(re, repoUrl.replace(/\/$/, ""));
 }
 
-/** Sustituye el cuerpo de un bloque generado del HTML.
- *  `name` es el marcador completo: "CARDS:activas", "CTA:iniciativa"… */
-function replaceBlock(html, name, body) {
-  const re = new RegExp(
-    `(<!-- ${name}[\\s\\S]*?-->)[\\s\\S]*?(<!-- /${name} -->)`
-  );
-  if (!re.test(html)) throw new Error(`No encuentro el bloque ${name}`);
-  return html.replace(re, `$1\n${body}\n        $2`);
-}
-
-function replaceCount(html, gridId, n) {
-  const re = new RegExp(
-    `(<span data-count-for="${gridId}">)\\d+(</span>)`
-  );
-  return html.replace(re, `$1${n}$2`);
-}
-
 /* ---------- main ---------- */
 
 const read = async (file) =>
@@ -383,6 +485,34 @@ const people = await read("people-prototype.json");
 const initiativesFile = await read("initiatives.json");
 const repoUrl = (config.repoUrl ?? "").replace(/\/$/, "");
 if (!repoUrl) throw new Error("data/config.json: falta `repoUrl`");
+
+// Textos: content/*.md. El nombre del fichero es el nombre del bloque.
+const contentDir = new URL("content/", root);
+const content = new Map();
+for (const file of await readdir(contentDir)) {
+  if (!file.endsWith(".md")) continue;
+  content.set(file.replace(/\.md$/, ""), await readFile(new URL(file, contentDir), "utf8"));
+}
+
+// Dolores: un .md por dolor, con su cabecera de filtros.
+const doloresDir = new URL("content/dolores/", root);
+const dolores = [];
+for (const file of await readdir(doloresDir)) {
+  if (!file.endsWith(".md")) continue;
+  const { data, body } = frontMatter(await readFile(new URL(file, doloresDir), "utf8"));
+  const lista = (v) => (v ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  dolores.push({
+    orden: Number(data.orden ?? 99),
+    id: file.replace(/\.md$/, ""),
+    etiqueta: data.etiqueta ?? file,
+    intereses: lista(data.intereses),
+    motivaciones: lista(data.motivaciones),
+    body,
+  });
+}
+
+// El orden lo manda la cabecera `orden:` de cada fichero, no el alfabético.
+dolores.sort((a, b) => a.orden - b.orden || a.id.localeCompare(b.id));
 
 let communities;
 
@@ -411,20 +541,13 @@ if (offline) {
   if (!res.ok) throw new Error(`Upstream devolvió HTTP ${res.status}`);
   const all = await res.json();
 
-  // include/exclude son la única curación manual. Avisa si alguno ya no existe
-  // upstream (id renumerado o comunidad borrada), para poder limpiarlo.
-  const fantasma = [...include, ...exclude].filter(
-    (id) => !all.some((c) => c.id === id)
-  );
+  const fantasma = [...include, ...exclude].filter((id) => !all.some((c) => c.id === id));
   if (fantasma.length) {
     console.warn(
       `Aviso: ids en community-filter.json que ya no existen upstream: ${fantasma.join(", ")}`
     );
   }
 
-  // Las fichas provisionales dejan de serlo en cuanto la comunidad aparece en el
-  // directorio: entonces basta con borrarlas de aquí (si su location es de Almería
-  // se muestran solas; si no, se añade su id a `include` en community-filter.json).
   const yaUpstream = pending.filter((p) =>
     all.some((c) => c.communityUrl === p.communityUrl)
   );
@@ -441,11 +564,9 @@ if (offline) {
     .map(normalize);
 }
 
-// Activas primero y, dentro de cada grupo, por id: orden estable para que
-// el diff del seed sea legible. El orden que ve la gente se baraja aparte.
-communities.sort(
-  (a, b) => Number(isActive(b)) - Number(isActive(a)) || a.id - b.id
-);
+// Activas primero y, dentro de cada grupo, por id: orden estable para que el
+// diff del seed sea legible. El orden que ve la gente se baraja aparte.
+communities.sort((a, b) => Number(isActive(b)) - Number(isActive(a)) || a.id - b.id);
 
 const activas = communities.filter(isActive);
 const standby = communities.filter((c) => !isActive(c));
@@ -486,37 +607,8 @@ const seed =
     2
   ) + "\n";
 
-/* ---------- HTML ---------- */
+/* ---------- páginas ---------- */
 
-const indexPath = new URL("index.html", root);
-let html = await readFile(indexPath, "utf8");
-
-html = replaceBlock(html, "CARDS:activas", activas.map(cardHtml).join("\n"));
-html = replaceBlock(html, "CARDS:standby", standby.map(cardHtml).join("\n"));
-html = replaceCount(html, "grid-activas", activas.length);
-html = replaceCount(html, "grid-standby", standby.length);
-
-html = replaceBlock(
-  html,
-  "CARDS:personas",
-  [
-    personFiltersHtml(people),
-    `      <ul class="grid grid-personas" id="grid-personas">`,
-    people.profiles.map((p) => personCardHtml(p, people)).join("\n"),
-    `      </ul>`,
-  ].join("\n")
-);
-
-html = replaceBlock(
-  html,
-  "CARDS:iniciativas",
-  initiativesFile.initiatives
-    .map((i) => initiativeHtml(i, initiativesFile.statuses, config))
-    .join("\n")
-);
-
-// Un bloque por sitio donde aparece el botón: replaceBlock sustituye la primera
-// coincidencia, así que cada uno lleva su nombre.
 const interesCta = (label) =>
   ctaHtml({
     url: config.interestFormUrl,
@@ -527,25 +619,90 @@ const interesCta = (label) =>
     fallbackUrl: `${repoUrl}/issues/new`,
   });
 
-html = replaceBlock(html, "CTA:interes-personas", interesCta("Me gustaría formar parte"));
-html = replaceBlock(html, "CTA:interes-participar", interesCta("Me gustaría formar parte"));
-html = replaceBlock(
-  html,
-  "CTA:iniciativa",
-  ctaHtml({
-    url: config.initiativeFormUrl,
-    label: "Proponer una iniciativa",
-    pendingText:
-      "todavía no hay formulario. De momento se propone en el repositorio, que pide cuenta de GitHub.",
-    fallbackLabel: "Proponerla en el repositorio",
-    fallbackUrl: `${repoUrl}/issues/new`,
-  })
-);
+/** Transformaciones propias de cada página, además de los bloques MD y la
+ *  normalización de la URL del repo, que se aplican a todas. */
+const PAGES = {
+  "index.html": (html) => {
+    html = replaceBlock(html, "CARDS:dolores", doloresHtml(dolores));
+    html = replaceBlock(html, "RESP:dolores", respuestasHtml(dolores));
+    html = replaceBlock(
+      html,
+      "CARDS:personas-teaser",
+      [
+        '      <ul class="grid grid-personas">',
+        people.profiles
+          .slice(0, 3)
+          .map((p) => personCardHtml(p, people, { compact: true }))
+          .join("\n"),
+        "      </ul>",
+      ].join("\n")
+    );
+    html = replaceBlock(
+      html,
+      "INI:teaser",
+      initiativesFile.initiatives
+        .map((i) => initiativeTeaserHtml(i, initiativesFile.statuses))
+        .join("\n")
+    );
+    html = replaceBlock(html, "MURO:comunidades", muroHtml(communities));
+    html = replaceCount(html, "muro-comunidades", communities.length);
+    return replaceBlock(html, "CTA:interes-participar", interesCta("Me gustaría formar parte"));
+  },
 
-// Páginas que solo necesitan la URL del repo normalizada.
-const PAGES = ["faq/index.html", "contribuir/index.html", "proyecto/index.html"];
+  "directorio/index.html": (html) => {
+    html = replaceBlock(
+      html,
+      "CARDS:personas",
+      [
+        personFiltersHtml(people),
+        '      <ul class="grid grid-personas" id="grid-personas">',
+        people.profiles.map((p) => personCardHtml(p, people)).join("\n"),
+        "      </ul>",
+      ].join("\n")
+    );
+    html = replaceBlock(html, "CARDS:activas", activas.map(cardHtml).join("\n"));
+    html = replaceBlock(html, "CARDS:standby", standby.map(cardHtml).join("\n"));
+    html = replaceCount(html, "grid-activas", activas.length);
+    html = replaceCount(html, "grid-standby", standby.length);
+    return replaceBlock(html, "CTA:interes-personas", interesCta("Me gustaría formar parte"));
+  },
+
+  "iniciativas/index.html": (html) => {
+    html = replaceBlock(
+      html,
+      "CARDS:iniciativas",
+      initiativesFile.initiatives
+        .map((i) => initiativeHtml(i, initiativesFile.statuses))
+        .join("\n")
+    );
+    return replaceBlock(
+      html,
+      "CTA:iniciativa",
+      ctaHtml({
+        url: config.initiativeFormUrl,
+        label: "Proponer una iniciativa",
+        pendingText:
+          "todavía no hay formulario. De momento se propone en el repositorio, que pide cuenta de GitHub.",
+        fallbackLabel: "Proponerla en el repositorio",
+        fallbackUrl: `${repoUrl}/issues/new`,
+      })
+    );
+  },
+};
+
+// Las rutas de las comunidades en el HTML son relativas a la página: el muro
+// vive en la portada y las tarjetas, un nivel más abajo.
+const ALL_PAGES = [
+  "index.html",
+  "directorio/index.html",
+  "iniciativas/index.html",
+  "proyecto/index.html",
+  "faq/index.html",
+  "contribuir/index.html",
+];
+
 const pages = [];
-for (const rel of PAGES) {
+for (const rel of ALL_PAGES) {
   const url = new URL(rel, root);
   let current;
   try {
@@ -553,21 +710,22 @@ for (const rel of PAGES) {
   } catch {
     continue; // página que todavía no existe: no es un error.
   }
-  pages.push({ rel, url, current, next: normalizeRepoUrls(current, repoUrl) });
+  let next = fillContent(current, content);
+  if (PAGES[rel]) next = PAGES[rel](next);
+  // Las tarjetas de comunidad llevan rutas de logos relativas a la raíz.
+  if (rel !== "index.html") next = next.replaceAll('src="assets/img/', 'src="../assets/img/');
+  next = normalizeRepoUrls(next, repoUrl);
+  pages.push({ rel, url, current, next });
 }
-
-html = normalizeRepoUrls(html, repoUrl);
 
 const seedPath = new URL("data/communities.seed.json", root);
 
 if (check) {
   const currentSeed = await readFile(seedPath, "utf8");
-  const currentHtml = await readFile(indexPath, "utf8");
   // generatedAt cambia cada día: se ignora al comparar.
   const strip = (s) => s.replace(/"generatedAt": "[^"]*",\n/, "");
   const stale = [];
   if (strip(currentSeed) !== strip(seed)) stale.push("data/communities.seed.json");
-  if (currentHtml !== html) stale.push("index.html");
   for (const p of pages) if (p.current !== p.next) stale.push(p.rel);
   if (stale.length) {
     console.error(
@@ -584,12 +742,10 @@ if (check) {
     await writeFile(seedPath, seed);
     written.push(fileURLToPath(seedPath));
   }
-  await writeFile(indexPath, html);
-  written.push(fileURLToPath(indexPath));
   for (const p of pages) {
     if (p.current === p.next) continue;
     await writeFile(p.url, p.next);
     written.push(fileURLToPath(p.url));
   }
-  console.log(`Escritos:\n  ${written.join("\n  ")}`);
+  console.log(written.length ? `Escritos:\n  ${written.join("\n  ")}` : "Nada que escribir.");
 }
