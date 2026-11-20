@@ -1,5 +1,5 @@
 {
-  "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con los overrides ya aplicados. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders o, si no cabe allí, a data/overrides.json.",
+  "_readme": "Snapshot del directorio de ComBuilders filtrado a Almería, con las descripciones ya aplicadas. Sirve para el primer render (sin caché) y como red de seguridad si el directorio no responde. NO se edita a mano: se regenera con `node tools/build-seed.mjs`. Para cambiar datos ve a ComBuilders; las descripciones están en data/descriptions.json.",
   "generatedAt": "2026-07-31",
   "contentHash": "2wy1v7",
   "source": "https://raw.githubusercontent.com/ComBuildersES/communities-directory/master/public/data/communities.json",
