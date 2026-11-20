@@ -1,0 +1,101 @@
+{
+  "_readme": "Perfiles del PROTOTIPO del directorio de personas. Se pintan en index.html al ejecutar `node tools/build-seed.mjs`. Sirven para enseñar cómo podría funcionar un directorio de personas, no para listar a nadie: el directorio real no existe todavía. Ver README.md § El prototipo de directorio de personas.",
+  "_aviso": "TODOS LOS PERFILES DE AQUÍ SON INVENTADOS. No corresponden a ninguna persona real, no llevan datos de contacto y no deben presentarse como si alguien se hubiera apuntado. Si añades o cambias perfiles, que sigan siendo claramente ficticios y verosímiles: nada de testimonios, cifras de seguidores ni nada que simule adopción.",
+
+  "_interests": "Vocabulario de intereses. slug → etiqueta visible. Los filtros del prototipo se construyen con esto.",
+  "interests": {
+    "programacion": "Programación",
+    "datos-ia": "Datos e IA",
+    "educacion-stem": "Educación y STEM",
+    "diseno": "Diseño de producto",
+    "accesibilidad": "Accesibilidad",
+    "hardware": "Hardware y cacharreo",
+    "software-libre": "Software libre",
+    "videojuegos": "Videojuegos",
+    "ciberseguridad": "Ciberseguridad"
+  },
+
+  "_motivations": "Vocabulario de motivaciones: por qué alguien querría aparecer en el directorio. slug → etiqueta visible.",
+  "motivations": {
+    "aprender": "Aprender",
+    "conocer-gente": "Conocer gente",
+    "compartir": "Compartir lo que sé",
+    "colaborar": "Colaborar en proyectos",
+    "organizar": "Organizar actividades"
+  },
+
+  "profiles": [
+    {
+      "id": "p1",
+      "alias": "Nura",
+      "ficticio": true,
+      "headline": "Estoy aprendiendo a programar por mi cuenta",
+      "bio": "Llevo unos meses con un curso de desarrollo web y he llegado al punto en el que me vendría bien dejar de estudiar sola. Busco gente que esté más o menos donde yo para ir comentando dudas.",
+      "interests": ["programacion", "software-libre"],
+      "motivations": ["aprender", "conocer-gente"],
+      "contributions": [
+        "Quedar a estudiar o a hacer ejercicios con más gente",
+        "Ir a charlas de nivel inicial sin sentirme fuera de sitio"
+      ],
+      "communityInterests": ["Grupos de desarrollo web", "Iniciativas para quien empieza"]
+    },
+    {
+      "id": "p2",
+      "alias": "Chema",
+      "ficticio": true,
+      "headline": "Backend desde hace años, con ganas de contar lo que sé",
+      "bio": "Trabajo en sistemas distribuidos y me he dado cuenta de que casi todo lo que he aprendido me lo contó alguien antes. Me apetece devolver un poco de eso sin montarme una comunidad entera yo.",
+      "interests": ["programacion", "software-libre", "ciberseguridad"],
+      "motivations": ["compartir", "colaborar"],
+      "contributions": [
+        "Dar una charla o un taller cuando a alguna comunidad le encaje",
+        "Resolver dudas técnicas puntuales a quien esté empezando",
+        "Revisar código de proyectos abiertos de la provincia"
+      ],
+      "communityInterests": ["Comunidades técnicas generalistas", "Ciberseguridad"]
+    },
+    {
+      "id": "p3",
+      "alias": "Pau",
+      "ficticio": true,
+      "headline": "Doy clase en secundaria y quiero llevar más tecnología al aula",
+      "bio": "Monto actividades de robótica y pensamiento computacional con mi alumnado, pero voy a ciegas: me gustaría contrastar con gente que trabaja en esto fuera de la enseñanza.",
+      "interests": ["educacion-stem", "hardware", "programacion"],
+      "motivations": ["colaborar", "aprender"],
+      "contributions": [
+        "Abrir el aula para actividades conjuntas con comunidades",
+        "Ayudar a adaptar talleres técnicos a público adolescente"
+      ],
+      "communityInterests": ["Hacklabs", "Divulgación y educación"]
+    },
+    {
+      "id": "p4",
+      "alias": "Irene",
+      "ficticio": true,
+      "headline": "Diseño interfaces y me obsesiona que sean usables por cualquiera",
+      "bio": "Vengo del diseño de producto y acabé metida en accesibilidad por necesidad. Me interesa el punto donde se cruzan diseño, tecnología y quién se queda fuera cuando algo está mal hecho.",
+      "interests": ["diseno", "accesibilidad", "programacion"],
+      "motivations": ["compartir", "conocer-gente"],
+      "contributions": [
+        "Revisar la accesibilidad de proyectos o webs de comunidades",
+        "Contar cómo trabajar accesibilidad sin que cueste el doble"
+      ],
+      "communityInterests": ["Diseño y experiencia de usuario", "Proyectos de tecnología con impacto social"]
+    },
+    {
+      "id": "p5",
+      "alias": "Dani",
+      "ficticio": true,
+      "headline": "Se me da bien organizar cosas y me sobran las ganas",
+      "bio": "No soy perfil técnico —vengo del mundo de los eventos culturales—, pero me muevo bien buscando espacios, cuadrando fechas y peleándome con la logística. Me gustaría echar una mano en lo que se esté montando.",
+      "interests": ["datos-ia", "videojuegos", "educacion-stem"],
+      "motivations": ["organizar", "colaborar"],
+      "contributions": [
+        "Ayudar con la logística de un evento ya existente",
+        "Buscar espacios donde quedar en Almería",
+        "Echar una mano en iniciativas que estén arrancando"
+      ],
+      "communityInterests": ["Cualquiera que esté montando algo", "Eventos y encuentros"]
+    }
+  ]
+}

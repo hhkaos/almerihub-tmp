@@ -1,0 +1,15 @@
+{
+  "_readme": "Configuración de los enlaces externos de la web. Se inyectan en el HTML al ejecutar `node tools/build-seed.mjs`: NO se escriben a mano en index.html. Una cadena vacía (\"\") significa 'todavía no configurado': la web lo dice explícitamente en vez de enlazar a ningún sitio o simular un formulario que no existe. Ver README.md § Configuración.",
+
+  "_repoUrl": "Repositorio del proyecto. Si algún día se renombra o se mueve de organización, se cambia AQUÍ y solo aquí.",
+  "repoUrl": "https://github.com/AlmeriHub/almerihub.github.io",
+
+  "_interestFormUrl": "Formulario externo (previsto: Google Forms) para decir 'me gustaría formar parte' del futuro directorio de personas. Mientras esté vacío, los botones correspondientes se pintan como 'pendiente de configurar' y no enlazan a nada. Qué debería recoger: nombre o alias opcional, email de contacto, intereses, por qué quieres participar, si te gustaría aparecer en un futuro directorio público, sugerencias y un consentimiento aparte para recibir comunicaciones.",
+  "interestFormUrl": "",
+
+  "_initiativeFormUrl": "Formulario externo para proponer una iniciativa. Mientras esté vacío, la vía que se ofrece es el repositorio (issues), que es la opción técnica.",
+  "initiativeFormUrl": "",
+
+  "_contactUrl": "Vía de contacto general que NO requiera GitHub (correo con `mailto:`, formulario…). Vacío: se ofrece el repositorio.",
+  "contactUrl": ""
+}

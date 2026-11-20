@@ -1,0 +1,34 @@
+{
+  "_readme": "Iniciativas que buscan gente. Se pintan en index.html al ejecutar `node tools/build-seed.mjs`. Son propuestas de personas concretas: Almeri Hub no las organiza, no las respalda y no garantiza que salgan adelante. Para añadir una, copia un objeto de `initiatives` y rellénalo. Ver README.md § Iniciativas.",
+  "_reglas": "NO se inventan datos. Si no hay fecha, sitio, persona de contacto o enlace todavía, se deja en null y la web escribe 'por definir' en su lugar. Mejor un hueco honesto que un dato falso.",
+
+  "_statuses": "Vocabulario de estados. slug → etiqueta visible.",
+  "statuses": {
+    "buscando-colaboradores": "Buscando personas interesadas en colaborar",
+    "en-preparacion": "En preparación",
+    "confirmada": "Confirmada",
+    "parada": "Parada"
+  },
+
+  "initiatives": [
+    {
+      "id": "open-space-ia",
+      "title": "Un Open Space sobre inteligencia artificial en Almería",
+      "status": "buscando-colaboradores",
+      "summary": "La idea es juntar en una mañana a gente de Almería con interés en inteligencia artificial —desde quien la usa en su trabajo hasta quien solo tiene curiosidad— y que sean las personas asistentes las que propongan de qué se habla.",
+      "what": "Un Open Space es un formato de encuentro sin programa previo: al empezar, quien quiere propone un tema y lo apunta en una pizarra; los temas se reparten por franjas y salas, y cada persona va a las conversaciones que le interesan. No hay ponencias magistrales ni comité que seleccione nada.",
+      "why": "En la provincia hay bastante gente trabajando o cacharreando con IA, pero muy repartida. Un formato así sirve justo para eso: descubrir quién hay y qué está haciendo, sin necesidad de montar un congreso.",
+      "organizer": null,
+      "contactUrl": null,
+      "date": null,
+      "place": null,
+      "helpNeeded": [
+        "Alguien que haya participado antes en un Open Space y pueda ayudar a dinamizarlo",
+        "Un espacio en Almería con un par de salas o rincones donde poder hablar en paralelo",
+        "Gente con interés en IA dispuesta a proponer y moderar un tema",
+        "Una mano con la difusión y con la logística del día"
+      ],
+      "notes": "no hay fecha, ni sitio, ni nada confirmado. Es una idea que necesita gente antes de poder concretarse, no un evento anunciado."
+    }
+  ]
+}
