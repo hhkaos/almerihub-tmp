@@ -30,6 +30,8 @@ const SIN_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
 
 // La escena bisagra: la que explica qué hace AlmeriHub.
 const REVELADO = ESCENAS.findIndex((e) => e.id === "revelado");
+// Lo que tarda el barrido en cruzar el lienzo, dentro de esa escena.
+const BARRIDO_MS = 2600;
 
 // Los tonos son las variables CSS del sitio: el grafo usa exactamente los mismos
 // colores que las tarjetas de comunidad, y cambia con el tema.
@@ -272,7 +274,7 @@ class Grafo {
 
     // El frente de color cruza el lienzo durante su escena y ahí se queda.
     if (this.escena === REVELADO) {
-      this.barrido = -0.3 + Math.min(this.tiempo / 2600, 1) * 1.7;
+      this.barrido = -0.3 + Math.min(this.tiempo / BARRIDO_MS, 1) * 1.7;
     }
 
     const pulso = this.tiempo / 1000;
@@ -569,10 +571,31 @@ g.onEscena = (n) => {
 };
 g.onEscena(0);
 
+// El grafo y sus controles llegan ocultos desde el HTML: sin JavaScript no se
+// pinta nada, y un recuadro vacío con controles muertos es peor que no tener
+// grafo. Ya hay motor, así que se destapan — y tiene que ser ANTES de medir:
+// un elemento `hidden` mide 0x0, y el canvas se quedaría con un mapa de bits de
+// 0x0 que nada vuelve a tocar salvo un `resize`. Resultado: recuadro en blanco.
+document.querySelector(".grafo-caja")?.removeAttribute("hidden");
+document.getElementById("leyenda-grafo")?.removeAttribute("hidden");
+btnPlay.hidden = false;
+barra.hidden = false;
+
 const remedir = () => { g.medir(); g.leerTonos(); g.pintar(); };
 addEventListener("resize", remedir);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => g.leerTonos());
 remedir();
+
+// Red de seguridad: si el lienzo cambia de tamaño sin que cambie la ventana
+// (fuentes que cargan tarde, el pie que crece al cambiar de escena), se vuelve
+// a medir. Sin esto, cualquier medida a destiempo deja el dibujo deformado.
+if ("ResizeObserver" in window) {
+  let primera = true;
+  new ResizeObserver(() => {
+    if (primera) { primera = false; return; }
+    remedir();
+  }).observe(lienzo);
+}
 
 const PAUSA = "M2 1.5h2.6v9H2zM7.4 1.5H10v9H7.4z";
 const PLAY = "M3 1.5l7 4.5-7 4.5z";
@@ -593,17 +616,14 @@ if (SIN_MOVIMIENTO.matches) {
   // de AlmeriHub. La barra sigue funcionando para verlas una a una.
   g.pausado = true;
   g.irA(REVELADO);
-  g.barrido = 1.4;
+  // El barrido se deriva del reloj de la escena, y en pausa ese reloj no corre:
+  // asignar `barrido` aquí no serviría de nada porque el primer fotograma lo
+  // recalcularía a -0.3 y el grafo se quedaría gris —justo en la escena que
+  // explica que AlmeriHub devuelve el color—. Se adelanta el reloj al final del
+  // barrido y la escena queda compuesta, quieta y a todo color.
+  g.tiempo = BARRIDO_MS;
 }
 pintarBoton();
-
-// El grafo y sus controles llegan ocultos desde el HTML: sin JavaScript no se
-// pinta nada, y un recuadro vacío con controles muertos es peor que no tener
-// grafo. A partir de aquí ya hay dibujo, así que se destapan.
-document.querySelector(".grafo-caja")?.removeAttribute("hidden");
-document.getElementById("leyenda-grafo")?.removeAttribute("hidden");
-btnPlay.hidden = false;
-barra.hidden = false;
 
 // Fuera de pantalla no se anima: es tirar batería.
 let visible = true;
