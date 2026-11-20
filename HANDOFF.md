@@ -109,8 +109,9 @@ vez de enseñar un filtro que no devuelve nada.
 La representación obvia —un círculo en el centro con líneas hacia todo lo demás— es
 el esquema de una organización paraguas, justo lo que el proyecto dice no ser.
 
-Lo que se dibuja: en su escena **aparecen más comunidades y más gente**, nodos que
-llevaban ahí desde el primer fotograma sin verse (`latente` en el código). No se
+Lo que se dibuja: en su escena **aparecen más comunidades, una iniciativa y más
+gente**, nodos que llevaban ahí desde el primer fotograma sin verse (`latente` en el
+código). No se
 añade nada al grafo: a partir de ahí se ve lo que ya había. Es el tablón: no
 participa, hace que se vea el resto. **Nada apunta hacia él, y debe seguir siendo
 así.**

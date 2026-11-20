@@ -1,9 +1,7 @@
 {
   "_readme": "Guion del grafo de la portada. Los textos se editan aquí y el build los mete en index.html (bloque GRAFO:escenas). El motor está en assets/js/grafo.js y los `id` de cada escena los usa ese código: si cambias uno, hay que cambiarlo también allí.",
   "_aviso": "El grafo ILUSTRA situaciones, no datos. Ningún punto es una persona ni una comunidad real.",
-
-  "_idea": "El arco es: problema (01-02) → qué aporta AlmeriHub (03) → consecuencias (04-07). AlmeriHub NO es un nodo del grafo: es la aparición. En su escena salen más comunidades y más gente, que estaban ahí desde el primer fotograma sin verse. Dibujarlo como un círculo central al que todo se conecta sería el esquema de una organización paraguas, justo lo que este proyecto dice no ser.",
-
+  "_idea": "El arco es: problema (01-02) → qué aporta AlmeriHub (03) → consecuencias (04-07). AlmeriHub NO es un nodo del grafo: es la aparición. En su escena salen más comunidades, una iniciativa y más gente, que estaban ahí desde el primer fotograma sin verse. Dibujarlo como un círculo central al que todo se conecta sería el esquema de una organización paraguas, justo lo que este proyecto dice no ser.",
   "escenas": [
     {
       "id": "grupos",
@@ -12,41 +10,52 @@
     },
     {
       "id": "opacas",
-      "texto": "**Pero desde fuera no se ve quién hay dentro.** Ni si vas a encajar. Así que te asomas, y te vuelves.",
-      "dur": 4800
+      "texto": "**Pero desde fuera no se ve quién hay dentro.** Ni si vas a encajar.",
+      "dur": 4200
     },
     {
       "id": "revelado",
-      "texto": "**Esto es AlmeriHub:** el tablón donde se ve el resto. Aparece lo que ya estaba: más comunidades, más gente suelta. *Pulsa en el dibujo para verlo otra vez.*",
+      "texto": "**AlmeriHub pretende ser el tablón donde todo tenga cabida:** comunidades, personas e iniciativas.",
       "dur": 5200
     },
     {
-      "id": "abiertas",
-      "texto": "**Y la puerta pesa mucho menos.** La misma persona, otra decisión.",
+      "id": "puentes",
+      "texto": "**Se ve quién está en varias a la vez.**",
       "dur": 3600
     },
     {
-      "id": "puentes",
-      "texto": "**Se ve quién está en varias a la vez.** Son las que, sin pretenderlo, cosen el ecosistema.",
-      "dur": 4000
+      "id": "abiertas",
+      "texto": "**Y la puerta pesa mucho menos.** Quien no conocía a nadie conoce a alguien de dentro, y entran a la vez.",
+      "dur": 5000
     },
     {
       "id": "directo",
-      "texto": "**Y quien conecta sin pasar por nadie.** Dos personas que se encuentran y ya: ni comunidad de por medio, ni tener que fundar una.",
-      "dur": 4600
+      "texto": "**También permite que personas se encuentren**, sin intermediarios.",
+      "dur": 4200
     },
     {
       "id": "nuevas",
-      "texto": "**De ahí salen cosas:** una comunidad donde no había nada, una iniciativa entre gente de tres sitios.",
+      "texto": "**Incluso a veces puede surgir una nueva iniciativa, o una nueva comunidad.**",
       "dur": 5000
     }
   ],
-
   "_leyenda": "Lo que significa cada forma del dibujo.",
   "leyenda": [
-    { "forma": "comunidad", "texto": "Comunidad" },
-    { "forma": "persona", "texto": "Persona" },
-    { "forma": "directo", "texto": "Entre personas" },
-    { "forma": "iniciativa", "texto": "Iniciativa" }
+    {
+      "forma": "comunidad",
+      "texto": "Comunidad"
+    },
+    {
+      "forma": "persona",
+      "texto": "Persona"
+    },
+    {
+      "forma": "directo",
+      "texto": "Entre personas"
+    },
+    {
+      "forma": "iniciativa",
+      "texto": "Iniciativa"
+    }
   ]
 }

@@ -30,6 +30,9 @@ const SIN_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
 
 // La escena bisagra: la que explica qué hace AlmeriHub.
 const REVELADO = ESCENAS.findIndex((e) => e.id === "revelado");
+// La escena en la que la tímida entra acompañada. A partir de ahí ya está
+// dentro, así que marca el antes y el después de su historia.
+const ABIERTAS = ESCENAS.findIndex((e) => e.id === "abiertas");
 // Lo que tarda cada nodo latente en salir detrás del anterior. Escalonar la
 // aparición es lo que la hace legible: todo a la vez es un parpadeo.
 const RETARDO_MS = 115;
@@ -72,13 +75,23 @@ class Grafo {
     this.comunidades = BASE_COMUNIDADES.map((c) => ({
       ...c,
       esComunidad: true,
+      esForma: true,
       rActual: c.emergente || c.latente ? 0 : c.r,
       velo: 0,
       objVelo: 0,
       objR: c.emergente || c.latente ? 0 : c.r,
     }));
 
-    this.proyecto = { x: 0.5, y: 0.5, r: 0, objR: 0, tono: "--t-collaborative-group", rFinal: 9 };
+    // Dos iniciativas, y no son lo mismo: la primera ya existe y solo se ve
+    // cuando hay tablón (la escena 03 dice "comunidades, personas e
+    // iniciativas", así que las tres tienen que estar ahí). La segunda surge de
+    // verdad, en la última escena, de gente de tres sitios distintos.
+    this.proyectos = [
+      { x: 0.11, y: 0.66, r: 0, objR: 0, rFinal: 8, tono: "--t-collaborative-group",
+        latente: true, esForma: true },
+      { x: 0.5, y: 0.5, r: 0, objR: 0, rFinal: 9, tono: "--t-collaborative-group",
+        sigueEquipo: true, esForma: true },
+    ];
 
     this.gente = Array.from({ length: gente }, (_, i) => {
       const x = 0.06 + r() * 0.88;
@@ -128,15 +141,32 @@ class Grafo {
     // Encuentros directos: gente que no pasa por ninguna comunidad.
     this.pareja = [sueltas[6], sueltas[7]];
     this.trio = [sueltas[8], sueltas[9], sueltas[10]].filter(Boolean);
-    this.equipo = [this.gente[2], this.gente[5], this.gente[8]];
+    this.proyectos[1].equipo = [this.gente[2], this.gente[5], this.gente[8]];
+    // La iniciativa que ya existía se une a la gente suelta que tiene más
+    // cerca. Suelta porque no se va a ninguna órbita: con gente de comunidad,
+    // la línea de puntos acaba cruzando medio lienzo.
+    const pr0 = this.proyectos[0];
+    pr0.equipo = this.gente
+      .filter((p) => p.grupo === null)
+      .sort((a, b) => Math.hypot(a.libreX - pr0.x, a.libreY - pr0.y)
+                    - Math.hypot(b.libreX - pr0.x, b.libreY - pr0.y))
+      .slice(0, 3);
+
+    // Quien recibe a la tímida en la escena 05: alguien que ya está dentro de
+    // la primera comunidad.
+    this.anfitriona = this.gente.find((p) => p.grupo === 0 && !p.latente);
 
     // La cola de la aparición: comunidades primero —son el marco— y detrás la
     // gente. Cada una con su retardo, para que salgan escalonadas.
     this.latentes = [
       ...this.comunidades.filter((c) => c.latente),
+      ...this.proyectos.filter((pr) => pr.latente),
       ...this.gente.filter((p) => p.latente),
     ];
-    this.latentes.forEach((n, k) => { n.retardo = k * RETARDO_MS; });
+    this.latentes.forEach((n, k) => {
+      n.retardo = k * RETARDO_MS;
+      if (n.esForma) n.rObjetivo = n.esComunidad ? n.r : n.rFinal;
+    });
     // Cuándo se da por terminada: lo usa el arranque sin movimiento, que
     // compone la escena ya resuelta en vez de animarla.
     this.aparicionFin = this.latentes.length * RETARDO_MS + 700;
@@ -167,7 +197,7 @@ class Grafo {
       rosa: v("--t-persona"),
     };
     this.comunidades.forEach((c) => { c.color = v(c.tono); });
-    this.proyecto.color = v(this.proyecto.tono);
+    this.proyectos.forEach((pr) => { pr.color = v(pr.tono); });
   }
 
   /* ---------- guion ---------- */
@@ -197,7 +227,10 @@ class Grafo {
       c.objVelo = 0;
       c.objR = c.emergente || (c.latente && !yaSalio) ? 0 : c.r;
     }
-    this.proyecto.objR = 0;
+    // La iniciativa que ya existía se ve a partir del tablón. La que surge,
+    // solo en la última escena, y la pone esa escena.
+    this.proyectos[0].objR = yaSalio ? this.proyectos[0].rFinal : 0;
+    this.proyectos[1].objR = 0;
 
     // Todo el mundo con grupo, en su órbita. Es el estado de base.
     for (const p of this.gente) {
@@ -212,7 +245,9 @@ class Grafo {
     // El nudo: la gente se mete dentro y deja de verse.
     if (id === "opacas") {
       for (const c of this.comunidades) {
-        if (c.emergente) continue;
+        // Lo que todavía no se ve no puede cerrarse: esta escena es anterior
+        // al tablón, así que las latentes siguen sin estar.
+        if (c.emergente || (c.latente && !yaSalio)) continue;
         c.objVelo = 1;
         c.objR = c.r * 2.6;
       }
@@ -228,13 +263,33 @@ class Grafo {
       this.timida.objDestaca = 1;
     }
 
-    // A partir del tablón, la persona que se asomaba entra.
-    if (n > REVELADO) {
+    // La historia de la tímida: se asoma (02), sigue fuera mientras se explica
+    // el tablón y los puentes, y en la 05 entra —pero no sola: conoce a alguien
+    // que ya está dentro y entran a la vez—. A partir de ahí se queda.
+    if (n >= ABIERTAS) {
+      const anf = this.anfitriona;
       this.timida.com = this.comunidades[0];
-      this.timida.k = 6;
       this.timida.modo = "orbita";
       this.timida.objFuerza = 1;
+      // Entra pegada a quien la acompaña, no en un hueco cualquiera: medio
+      // puesto de separación en la misma órbita.
+      this.timida.k = id === "abiertas" ? anf.k + 0.5 : 6;
       this.timida.objDestaca = id === "abiertas" ? 1 : 0.3;
+
+      if (id === "abiertas") {
+        // Quien ya está dentro sale al encuentro y vuelve; quien estaba fuera
+        // hace el camino entero. Sin las dos mitades, la escena es "entra
+        // alguien" en vez de "alguien la acompaña".
+        anf.modo = "recibe";
+        anf.invitada = this.timida;
+        anf.objDestaca = 1;
+        this.timida.modo = "acompanada";
+        this.timida.guia = anf;
+        // El vínculo entre las dos es de persona a persona, no de pertenencia:
+        // por eso se dibuja con la línea de "entre personas".
+        this.timida.liga = anf;
+        this.timida.objFuerzaLiga = 1;
+      }
     }
 
     if (id === "puentes" || id === "directo" || id === "nuevas") {
@@ -280,8 +335,8 @@ class Grafo {
         p.com = nueva; p.k = k + 1; p.total = 5;
         p.modo = "orbita"; p.objFuerza = 1; p.objDestaca = 0.5;
       });
-      this.proyecto.objR = this.proyecto.rFinal;
-      this.equipo.forEach((p) => { p.objDestaca = Math.max(p.objDestaca, 0.8); });
+      this.proyectos[1].objR = this.proyectos[1].rFinal;
+      this.proyectos[1].equipo.forEach((p) => { p.objDestaca = Math.max(p.objDestaca, 0.8); });
     }
 
     if (instantaneo) {
@@ -293,7 +348,7 @@ class Grafo {
         p.destaca = p.objDestaca; p.visible = p.objVisible;
       }
       for (const c of this.comunidades) { c.velo = c.objVelo; c.rActual = c.objR; }
-      this.proyecto.r = this.proyecto.objR;
+      for (const pr of this.proyectos) pr.r = pr.objR;
     }
   }
 
@@ -318,7 +373,7 @@ class Grafo {
     if (this.escena === REVELADO) {
       for (const n of this.latentes) {
         const fuera = this.tiempo > n.retardo;
-        if (n.esComunidad) n.objR = fuera ? n.r : 0;
+        if (n.esForma) n.objR = fuera ? n.rObjetivo : 0;
         else n.objVisible = fuera ? 1 : 0;
       }
     }
@@ -335,6 +390,21 @@ class Grafo {
         const t = 0.5 + Math.sin(pulso * 0.7 + p.fase) * 0.16;
         p.dx = p.com.x + (p.com2.x - p.com.x) * t;
         p.dy = p.com.y + (p.com2.y - p.com.y) * t;
+      } else if (p.modo === "recibe" && p.com && p.invitada) {
+        // Sale de su órbita hacia quien espera fuera, y vuelve. Media escena
+        // de ida y media de vuelta.
+        const t = Math.min(this.tiempo / 2400, 1);
+        const salida = Math.sin(t * Math.PI);
+        const o = this.orbita(p, p.com);
+        p.dx = o.x + (p.invitada.libreX - o.x) * 0.55 * salida;
+        p.dy = o.y + (p.invitada.libreY - o.y) * 0.55 * salida;
+      } else if (p.modo === "acompanada" && p.com) {
+        // Hace el camino entero, y llega algo después de que la otra vuelva:
+        // así se ve que entran a la vez y no que la empujan dentro.
+        const t = Math.min(this.tiempo / 3200, 1);
+        const o = this.orbita(p, p.com);
+        p.dx = p.libreX + (o.x - p.libreX) * t;
+        p.dy = p.libreY + (o.y - p.libreY) * t;
       } else if (p.modo === "dentro" && p.com) {
         p.dx = p.com.x + Math.cos(p.fase) * 0.012;
         p.dy = p.com.y + Math.sin(p.fase) * 0.012;
@@ -383,12 +453,14 @@ class Grafo {
       c.velo = suave(c.velo, c.objVelo, 0.05);
       c.rActual = suave(c.rActual, c.objR, 0.05);
     }
-    this.proyecto.r = suave(this.proyecto.r, this.proyecto.objR, 0.05);
-
-    if (this.proyecto.r > 0.3) {
-      const n = this.equipo.length;
-      this.proyecto.x = this.equipo.reduce((s, p) => s + p.x, 0) / n;
-      this.proyecto.y = this.equipo.reduce((s, p) => s + p.y, 0) / n;
+    for (const pr of this.proyectos) {
+      pr.r = suave(pr.r, pr.objR, 0.05);
+      // La que surge se coloca en el centro de quienes la montan; la que ya
+      // existía tiene su sitio y no se mueve.
+      if (pr.sigueEquipo && pr.r > 0.3) {
+        pr.x = pr.equipo.reduce((s, p) => s + p.x, 0) / pr.equipo.length;
+        pr.y = pr.equipo.reduce((s, p) => s + p.y, 0) / pr.equipo.length;
+      }
     }
   }
 
@@ -428,19 +500,20 @@ class Grafo {
     }
     ctx.lineWidth = 1;
 
-    // Vínculos de la iniciativa.
-    if (this.proyecto.r > 0.3) {
-      ctx.strokeStyle = this.proyecto.color;
-      ctx.globalAlpha = 0.5;
-      ctx.setLineDash([3, 3]);
-      for (const p of this.equipo) {
+    // Vínculos de las iniciativas.
+    ctx.setLineDash([3, 3]);
+    for (const pr of this.proyectos) {
+      if (pr.r < 0.3) continue;
+      ctx.strokeStyle = pr.color;
+      for (const p of pr.equipo) {
+        ctx.globalAlpha = 0.5 * p.visible;
         ctx.beginPath();
         ctx.moveTo(X(p), Y(p));
-        ctx.lineTo(X(this.proyecto), Y(this.proyecto));
+        ctx.lineTo(X(pr), Y(pr));
         ctx.stroke();
       }
-      ctx.setLineDash([]);
     }
+    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
 
     // Comunidades. Siempre en su color: el dibujo tiene que leerse desde el
@@ -461,17 +534,18 @@ class Grafo {
     }
     ctx.globalAlpha = 1;
 
-    // La iniciativa, en rombo: no es una comunidad y no debe parecerlo.
-    if (this.proyecto.r > 0.3) {
-      const r = this.proyecto.r;
+    // Las iniciativas, en rombo: no son comunidades y no deben parecerlo.
+    for (const pr of this.proyectos) {
+      if (pr.r < 0.3) continue;
+      const r = pr.r;
       ctx.save();
-      ctx.translate(X(this.proyecto), Y(this.proyecto));
+      ctx.translate(X(pr), Y(pr));
       ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = this.proyecto.color;
+      ctx.fillStyle = pr.color;
       ctx.globalAlpha = 0.18;
       ctx.fillRect(-r, -r, r * 2, r * 2);
       ctx.globalAlpha = 0.95;
-      ctx.strokeStyle = this.proyecto.color;
+      ctx.strokeStyle = pr.color;
       ctx.lineWidth = 2.5;
       ctx.strokeRect(-r, -r, r * 2, r * 2);
       ctx.restore();
