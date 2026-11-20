@@ -149,8 +149,8 @@ ofrece la vía que sí existe (el repositorio).
 | Clave | Para qué |
 |---|---|
 | `repoUrl` | Repositorio del proyecto. Se normaliza en todas las páginas: renombrarlo es cambiar esta línea. |
-| `interestFormUrl` | Formulario externo de "me gustaría formar parte" (previsto: Google Forms). Vacío de momento. |
-| `initiativeFormUrl` | Formulario externo para proponer una iniciativa. Vacío de momento. |
+| `interestFormUrl` | Formulario de "me gustaría formar parte". **Configurado** (Google Forms). |
+| `initiativeFormUrl` | Formulario para proponer una iniciativa. Vacío: la vía es el repositorio. |
 | `contactUrl` | Contacto que no requiera GitHub. Vacío de momento. |
 
 No se incrustan formularios de terceros: un enlace externo basta y no mete scripts

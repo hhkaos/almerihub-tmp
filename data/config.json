@@ -5,7 +5,7 @@
   "repoUrl": "https://github.com/AlmeriHub/almerihub.github.io",
 
   "_interestFormUrl": "Formulario externo (previsto: Google Forms) para decir 'me gustaría formar parte' del futuro directorio de personas. Mientras esté vacío, los botones correspondientes se pintan como 'pendiente de configurar' y no enlazan a nada. Qué debería recoger: nombre o alias opcional, email de contacto, intereses, por qué quieres participar, si te gustaría aparecer en un futuro directorio público, sugerencias y un consentimiento aparte para recibir comunicaciones.",
-  "interestFormUrl": "",
+  "interestFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSekU7pcYX8kH-RY5wyI8rid4tI36cMNCgSA1Up6u3ZP6VIY0A/viewform",
 
   "_initiativeFormUrl": "Formulario externo para proponer una iniciativa. Mientras esté vacío, la vía que se ofrece es el repositorio (issues), que es la opción técnica.",
   "initiativeFormUrl": "",

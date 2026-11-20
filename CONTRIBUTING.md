@@ -84,10 +84,11 @@ contamos. No hace falta que tu comunidad esté ya listada aquí.
 Esto **no requiere GitHub**. Son dos cosas distintas:
 
 - **El futuro directorio de personas.** Todavía no existe: en la portada hay un
-  prototipo con perfiles inventados. Si te interesaría aparecer, se dice a través de un
-  formulario externo (`interestFormUrl` en [`data/config.json`](data/config.json)).
-  Mientras ese formulario no esté configurado, la web lo dice y la única vía es un
-  issue. **Con lo que envíes no se crea ningún perfil público.**
+  prototipo con perfiles inventados. Si te interesaría aparecer, se dice en un
+  [formulario](https://docs.google.com/forms/d/e/1FAIpQLSekU7pcYX8kH-RY5wyI8rid4tI36cMNCgSA1Up6u3ZP6VIY0A/viewform)
+  (`interestFormUrl` en [`data/config.json`](data/config.json)). **Con lo que envíes no
+  se crea ningún perfil público.** Quien prefiera no usar un formulario de Google puede
+  decirlo por el repositorio.
 - **Proponer una iniciativa.** Una idea que busca gente: una charla, un taller, un grupo
   de estudio, un evento. Se publica en la sección de iniciativas de la portada. La vía
   preferente es un formulario externo (`initiativeFormUrl`); el issue queda como opción
