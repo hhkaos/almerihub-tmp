@@ -25,7 +25,7 @@
     },
     {
       "id": "abiertas",
-      "texto": "**Y la puerta pesa mucho menos.** Quien no conocía a nadie conoce a alguien de dentro, y entran a la vez.",
+      "texto": "**Unirse cuesta menos.** Quien no conocía a nadie puede encontrar a alguien con quien ir, que le presente al resto.",
       "dur": 5000
     },
     {
@@ -35,8 +35,8 @@
     },
     {
       "id": "nuevas",
-      "texto": "**Incluso a veces puede surgir una nueva iniciativa, o una nueva comunidad.**",
-      "dur": 5000
+      "texto": "**Y surgen cosas nuevas.** Iniciativas puntuales que las comunidades apoyan, o comunidades que no existían.",
+      "dur": 5600
     }
   ],
   "_leyenda": "Lo que significa cada forma del dibujo.",

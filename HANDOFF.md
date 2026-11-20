@@ -123,8 +123,9 @@ apagadas y eso se lee como "no ha cargado".
 ### 5. Ir a una escena es reproducirla
 
 La barra de escenas y un click en el lienzo pasan los dos por `reproducir()`: se
-salta a la escena **y se reanuda** si estaba en pausa. Una escena a la que llegas y
-ves congelada no explica nada.
+salta a la escena, se reanuda y, al acabar **esa** escena, el motor se para solo
+(`soloUna`). Quien pulsa un tramo quiere ver ese tramo, no quedarse otra vez dentro
+del bucle. El botón de play devuelve el bucle completo.
 
 ### 6. Los textos del grafo se escriben en data/grafo.json
 

@@ -142,6 +142,10 @@ class Grafo {
     this.pareja = [sueltas[6], sueltas[7]];
     this.trio = [sueltas[8], sueltas[9], sueltas[10]].filter(Boolean);
     this.proyectos[1].equipo = [this.gente[2], this.gente[5], this.gente[8]];
+    // Quien la monta no es "la gente que dinamiza comunidades": son personas
+    // de sitios distintos, dos de ellas sin comunidad. Las comunidades llegan
+    // después, apoyando, que es exactamente lo que cuenta la escena 07.
+    this.proyectos[1].apoyos = [this.comunidades[0], this.comunidades[2]];
     // La iniciativa que ya existía se une a la gente suelta que tiene más
     // cerca. Suelta porque no se va a ninguna órbita: con gente de comunidad,
     // la línea de puntos acaba cruzando medio lienzo.
@@ -153,8 +157,11 @@ class Grafo {
       .slice(0, 3);
 
     // Quien recibe a la tímida en la escena 05: alguien que ya está dentro de
-    // la primera comunidad.
-    this.anfitriona = this.gente.find((p) => p.grupo === 0 && !p.latente);
+    // la primera comunidad. Y dos más de la misma, que son a quienes la
+    // presenta una vez dentro.
+    const dentro = this.gente.filter((p) => p.grupo === 0 && !p.latente);
+    this.anfitriona = dentro[0];
+    this.presentadas = dentro.slice(1, 3);
 
     // La cola de la aparición: comunidades primero —son el marco— y detrás la
     // gente. Cada una con su retardo, para que salgan escalonadas.
@@ -289,6 +296,14 @@ class Grafo {
         // por eso se dibuja con la línea de "entre personas".
         this.timida.liga = anf;
         this.timida.objFuerzaLiga = 1;
+        // Y una vez dentro, la presenta. Los vínculos no se encienden aquí:
+        // los enciende `paso()` cuando ya ha llegado, que es lo que hace que
+        // se lea como una presentación y no como que ya se conocían.
+        for (const p of this.presentadas) {
+          p.liga = this.timida;
+          p.objFuerzaLiga = 0;
+          p.objDestaca = 0.55;
+        }
       }
     }
 
@@ -355,6 +370,7 @@ class Grafo {
   irA(n) {
     this.escena = (n + ESCENAS.length) % ESCENAS.length;
     this.tiempo = 0;
+    this.soloUna = false;
     this.aplicarEscena(this.escena);
     this.onEscena?.(this.escena);
   }
@@ -364,7 +380,19 @@ class Grafo {
   paso(dt, soloDestinos = false) {
     if (!soloDestinos && !this.pausado) {
       this.tiempo += dt;
-      if (this.tiempo > ESCENAS[this.escena].dur) this.irA(this.escena + 1);
+      if (this.tiempo > ESCENAS[this.escena].dur) {
+        if (this.soloUna) {
+          // Se pidió ESTA escena, no el bucle entero: se ve entera y se para
+          // al final, con todo compuesto. El reloj se queda donde acaba para
+          // que lo que depende de él (la aparición de la 03) siga fuera.
+          this.tiempo = ESCENAS[this.escena].dur;
+          this.pausado = true;
+          this.soloUna = false;
+          this.onPausa?.();
+        } else {
+          this.irA(this.escena + 1);
+        }
+      }
     }
 
     // La aparición: en la escena del tablón, cada nodo latente sale cuando le
@@ -376,6 +404,13 @@ class Grafo {
         if (n.esForma) n.objR = fuera ? n.rObjetivo : 0;
         else n.objVisible = fuera ? 1 : 0;
       }
+    }
+
+    // La presentación, en la escena 05: los vínculos salen cuando la pareja ya
+    // ha llegado, no antes.
+    if (ESCENAS[this.escena].id === "abiertas") {
+      const dentro = this.tiempo > 2900 ? 1 : 0;
+      for (const p of this.presentadas) p.objFuerzaLiga = dentro;
     }
 
     const pulso = this.tiempo / 1000;
@@ -509,6 +544,20 @@ class Grafo {
         ctx.globalAlpha = 0.5 * p.visible;
         ctx.beginPath();
         ctx.moveTo(X(p), Y(p));
+        ctx.lineTo(X(pr), Y(pr));
+        ctx.stroke();
+      }
+      // El apoyo de una comunidad: va en el color de la comunidad, no en el de
+      // la iniciativa, porque es la comunidad la que se suma a algo ajeno.
+      // Sale del borde del círculo, no de su centro: apoya, no la contiene.
+      for (const com of pr.apoyos ?? []) {
+        if (com.rActual < 0.5) continue;
+        const dx = X(pr) - X(com), dy = Y(pr) - Y(com);
+        const d = Math.hypot(dx, dy) || 1;
+        ctx.strokeStyle = com.color;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(X(com) + (dx / d) * com.rActual, Y(com) + (dy / d) * com.rActual);
         ctx.lineTo(X(pr), Y(pr));
         ctx.stroke();
       }
@@ -667,11 +716,18 @@ ESCENAS.forEach((esc, i) => {
 // lo que la barra tiene que conseguir.
 function reproducir(n) {
   g.irA(n);
-  if (g.pausado) { g.pausado = false; pintarBoton(); }
+  // Solo esa escena: se reproduce entera y se para al acabar. Quien pulsa un
+  // tramo quiere ver ese tramo, no quedarse enganchado al bucle otra vez.
+  g.soloUna = true;
+  g.pausado = false;
+  pintarBoton();
 }
 
 // Pulsar en el dibujo repite la escena que se está viendo.
 g.alPulsar = () => reproducir(g.escena);
+// Cuando una escena suelta termina, el motor se pausa solo: el botón tiene que
+// enterarse o se queda diciendo "pausar" sobre algo ya parado.
+g.onPausa = () => pintarBoton();
 
 g.onEscena = (n) => {
   historia.innerHTML = ESCENAS[n].html;
@@ -716,6 +772,13 @@ function pintarBoton() {
 
 btnPlay.addEventListener("click", () => {
   g.pausado = !g.pausado;
+  // Darle a play tras una escena suelta devuelve el bucle completo. Y si la
+  // escena había terminado, empieza por la siguiente en vez de quedarse
+  // clavada en un reloj ya agotado.
+  if (!g.pausado) {
+    g.soloUna = false;
+    if (g.tiempo >= ESCENAS[g.escena].dur) g.irA(g.escena + 1);
+  }
   pintarBoton();
 });
 
