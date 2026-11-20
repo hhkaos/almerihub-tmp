@@ -3,7 +3,7 @@
 Lo que queda pendiente **por tu parte**: decisiones que no puedo tomar yo, cosas que
 solo tú puedes crear o confirmar, y textos que conviene que revises.
 
-Estado a 20/11/2026. Rama `personas-first`, 12 commits sin mergear a `main`.
+Estado a 20/11/2026. Rama `personas-first`, 14 commits sin mergear a `main`. El estado completo del proyecto está en [HANDOFF.md](HANDOFF.md).
 
 ---
 
@@ -111,7 +111,7 @@ sea útil de verdad le falta:
 - [ ] **SPEC.md está en `.gitignore`** y por tanto no se versiona ni se publica. Lo he
       mantenido actualizado en local, pero **no entra en ningún commit**. ¿Lo sacamos
       del ignore? Es donde está el porqué de cada decisión.
-- [ ] **Mergear `personas-first` a `main`** cuando lo des por bueno. Son 12 commits.
+- [ ] **Mergear `personas-first` a `main`** cuando lo des por bueno. Son 14 commits.
 
 ---
 

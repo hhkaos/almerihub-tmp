@@ -37,9 +37,33 @@
 
     <section class="hero">
       <!-- MD:home-hero — texto en content/home-hero.md -->
-      <h1 class="hero-title">Descubre a las personas que buscas</h1>
-      <p class="lede">En Almería hay comunidades, encuentros y gente haciendo cosas interesantes. Aquí queremos orientarte y ayudarte a encontrarlas: personas con tus mismas inquietudes e intereses, o con quien colaborar.</p>
+      <h1 class="hero-title">Encuentra a tu gente</h1>
+      <p class="lede">En Almería hay comunidades, encuentros y gente haciendo cosas interesantes. Lo difícil es saber quién anda en cada sitio y si vas a encajar. <strong>AlmeriHub es el tablón donde verlo</strong>: no organiza nada, solo lo pone a la vista.</p>
         <!-- /MD:home-hero -->
+
+      <!-- El grafo es decorativo: cuenta en imágenes lo que el texto cuenta en
+           palabras. Sin JavaScript no se pinta nada, así que el marco entero y su
+           leyenda llegan `hidden` y los destapa assets/js/grafo.js: un recuadro
+           vacío con su leyenda debajo explicaría un dibujo que no existe.
+           Guion en data/grafo.json. -->
+      <div class="grafo-caja" hidden>
+        <div class="grafo">
+          <canvas id="lienzo" aria-hidden="true"></canvas>
+          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Pausar la animación" hidden>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path id="icono-play" d="M2 1.5h2.6v9H2zM7.4 1.5H10v9H7.4z"/></svg>
+          </button>
+        </div>
+        <div class="grafo-pie">
+          <!-- GRAFO:escenas — generado desde data/grafo.json. No editar a mano. -->
+          <p class="historia" id="historia"><strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo.</p>
+          <script type="application/json" id="guion-grafo">{"escenas":[{"id":"grupos","dur":4200,"html":"<strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo."},{"id":"opacas","dur":4800,"html":"<strong>Pero desde fuera no se ve quién hay dentro.</strong> Ni si vas a encajar. Así que te asomas, y te vuelves."},{"id":"revelado","dur":5200,"html":"<strong>Esto es AlmeriHub:</strong> el tablón donde se ve el resto. Quién hay en cada comunidad, quién anda suelto y qué se está montando."},{"id":"abiertas","dur":3600,"html":"<strong>Y la puerta pesa mucho menos.</strong> La misma persona, otra decisión."},{"id":"puentes","dur":4000,"html":"<strong>Se ve quién está en varias a la vez.</strong> Son las que, sin pretenderlo, cosen el ecosistema."},{"id":"directo","dur":4600,"html":"<strong>Y quien conecta sin pasar por nadie.</strong> Dos personas que se encuentran y ya: ni comunidad de por medio, ni tener que fundar una."},{"id":"nuevas","dur":5000,"html":"<strong>De ahí salen cosas:</strong> una comunidad donde no había nada, una iniciativa entre gente de tres sitios."}]}</script>
+        <!-- /GRAFO:escenas -->
+          <div class="barra-escenas" id="barra" hidden></div>
+        </div>
+      </div>
+      <!-- GRAFO:leyenda — generado desde data/grafo.json. No editar a mano. -->
+      <ul class="leyenda" id="leyenda-grafo" hidden><li><span class="marca-forma marca-comunidad"></span>Comunidad</li><li><span class="marca-forma marca-persona"></span>Persona</li><li><span class="marca-forma marca-directo"></span>Entre personas</li><li><span class="marca-forma marca-iniciativa"></span>Iniciativa</li></ul>
+        <!-- /GRAFO:leyenda -->
     </section>
 
     <section class="dolores" id="dolores" aria-labelledby="h-dolores">
@@ -162,7 +186,7 @@
     <section id="iniciativas" aria-labelledby="h-iniciativas">
       <!-- MD:home-iniciativas — texto en content/home-iniciativas.md -->
       <h2>Ideas que buscan gente</h2>
-      <p>Lo que alguien quiere montar y necesita manos para existir. Propuestas, no eventos confirmados: AlmeriHub hace de tablón y poco más.</p>
+      <p>Lo que alguien quiere montar y necesita manos para existir. Propuestas, no eventos confirmados: <strong>son de quien las propone, aquí solo están puestas en el tablón</strong>.</p>
         <!-- /MD:home-iniciativas -->
       <!-- INI:teaser — generado desde data/initiatives.json. No editar a mano. -->
       <article class="panel initiative">
@@ -219,13 +243,13 @@
       <div class="panel panel-yes">
         <!-- MD:home-que-es — texto en content/home-que-es.md -->
       <h3>Qué es</h3>
-      <ul><li>Una forma de encontrar a tu gente aunque no conozcas a nadie.</li><li>El directorio de comunidades tech de la provincia.</li><li>Un tablón para ideas que buscan manos.</li><li>Una iniciativa independiente: no es de ninguna comunidad.</li></ul>
+      <ul><li><strong>Un tablón.</strong> Hace visible lo que otros ponen: personas, comunidades e ideas que buscan gente.</li><li>Una forma de encontrar a tu gente aunque no conozcas a nadie.</li><li>El directorio de comunidades tech de la provincia.</li><li>Una iniciativa independiente: no es de ninguna comunidad.</li></ul>
         <!-- /MD:home-que-es -->
       </div>
       <div class="panel panel-no">
         <!-- MD:home-que-no-es — texto en content/home-que-no-es.md -->
       <h3>Qué no es</h3>
-      <ul><li><strong>Una comunidad nueva.</strong> No compite con las que ya hay.</li><li><strong>Un organizador de eventos.</strong> Cada evento es de quien lo monta.</li><li><strong>Una organización paraguas.</strong> No representa a nadie.</li><li><strong>Una red profesional.</strong> Aquí no hay cargos ni empresas: un puesto de trabajo no dice si te apetecería tomarte un café con alguien.</li></ul>
+      <ul><li><strong>Quien organiza.</strong> Lo que se anuncia en el tablón es de quien lo pone.</li><li><strong>Una comunidad nueva.</strong> No compite con las que ya hay.</li><li><strong>Una organización paraguas.</strong> No representa a nadie.</li><li><strong>Una red profesional.</strong> Aquí no hay cargos ni empresas: un puesto de trabajo no dice si te apetecería tomarte un café con alguien.</li></ul>
         <!-- /MD:home-que-no-es -->
       </div>
     </section>
@@ -289,5 +313,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script type="module" src="assets/js/dolores.js"></script>
+<script type="module" src="assets/js/grafo.js"></script>
 </body>
 </html>

@@ -3,6 +3,12 @@
 Que en Almería sea más fácil encontrar a gente con inquietudes parecidas a las
 tuyas, descubrir las comunidades que ya existen y montar cosas juntos. {.lede}
 
+**La forma más corta de explicarlo: esto es un tablón.** Un sitio donde se ve lo
+que hay — personas, comunidades, ideas que buscan gente — puesto por quien lo
+pone. Un tablón no organiza nada, no es dueño de lo que cuelga en él y no habla
+en nombre de nadie. Solo hace que se vea. Todo lo demás de esta página sale de
+ahí.
+
 ## Por qué existe
 
 Las comunidades de la provincia llevan años haciendo un trabajo que casi nadie ve.

@@ -1,9 +1,11 @@
 # AlmeriHub
 
-**Conecta con personas que comparten tus inquietudes tecnológicas en Almería.**
+**El tablón del Almería tecnológico.**
 
-Una web estática para que sea más fácil encontrar a gente con intereses afines,
-descubrir las comunidades que ya existen y montar cosas juntos.
+Un sitio donde se ve lo que hay — personas, comunidades e ideas que buscan gente —
+para que sea más fácil encontrar a quien comparte tus inquietudes y montar cosas
+juntos. Un tablón no organiza nada ni es dueño de lo que cuelga en él: solo hace
+que se vea. Web estática, sin backend.
 
 AlmeriHub es una iniciativa **independiente, abierta y en construcción**. No es una
 comunidad nueva, no organiza eventos y no representa al ecosistema almeriense:
@@ -37,7 +39,9 @@ Las vías están en [la portada](https://almerihub.github.io/#participar):
 - Añadir o corregir una comunidad (se hace en el directorio nacional).
 - Echar una mano con la web o con el rumbo del proyecto.
 
-Lo técnico está en [CONTRIBUTING.md](CONTRIBUTING.md).
+Lo técnico está en [CONTRIBUTING.md](CONTRIBUTING.md). Si vas a retomar el
+proyecto o quieres entender por qué está hecho así, empieza por
+[HANDOFF.md](HANDOFF.md).
 
 ## ¿Falta tu comunidad?
 

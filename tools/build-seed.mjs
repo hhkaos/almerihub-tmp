@@ -535,6 +535,48 @@ ${dolores.map(bloque).join("\n")}
       </div>`;
 }
 
+/* ---------- el grafo de la portada ----------
+   El guion vive en data/grafo.json para que sus textos se editen como los
+   demás. Se deja en el HTML de dos formas: el texto de la primera escena
+   visible (así hay algo que leer sin JavaScript) y el guion entero en un
+   <script type="application/json">, que es lo que lee assets/js/grafo.js. */
+
+const FORMAS = {
+  comunidad: "marca-comunidad",
+  persona: "marca-persona",
+  directo: "marca-directo",
+  iniciativa: "marca-iniciativa",
+};
+
+function grafoEscenasHtml(guion) {
+  const escenas = guion.escenas.map((e) => ({
+    id: e.id,
+    dur: e.dur,
+    // El texto se escribe en Markdown y se convierte aquí: en cliente no hay
+    // conversor, y meterlo sería cargar un parser para cuatro negritas.
+    html: markdown(e.texto, { headingIds: false })
+      .replace(/^<p>/, "")
+      .replace(/<\/p>$/, ""),
+  }));
+
+  return `          <p class="historia" id="historia">${escenas[0].html}</p>
+          <script type="application/json" id="guion-grafo">${JSON.stringify({
+            escenas,
+          })}</script>`;
+}
+
+function grafoLeyendaHtml(guion) {
+  const items = (guion.leyenda ?? [])
+    .map(
+      (l) =>
+        `<li><span class="marca-forma ${esc(FORMAS[l.forma] ?? "")}"></span>${esc(
+          l.texto
+        )}</li>`
+    )
+    .join("");
+  return `      <ul class="leyenda" id="leyenda-grafo" hidden>${items}</ul>`;
+}
+
 /* ---------- botones cuyo destino sale de data/config.json ----------
    Si la URL no está configurada NO se inventa ni se simula un envío: se dice
    que falta y se ofrece la vía que sí existe. */
@@ -611,6 +653,7 @@ const read = async (file) =>
 const config = await read("config.json");
 const people = await read("people-prototype.json");
 const initiativesFile = await read("initiatives.json");
+const guionGrafo = await read("grafo.json");
 const repoUrl = (config.repoUrl ?? "").replace(/\/$/, "");
 if (!repoUrl) throw new Error("data/config.json: falta `repoUrl`");
 
@@ -760,6 +803,8 @@ const interesCta = (label) =>
  *  normalización de la URL del repo, que se aplican a todas. */
 const PAGES = {
   "index.html": (html) => {
+    html = replaceBlock(html, "GRAFO:escenas", grafoEscenasHtml(guionGrafo));
+    html = replaceBlock(html, "GRAFO:leyenda", grafoLeyendaHtml(guionGrafo));
     html = replaceBlock(html, "CARDS:dolores", doloresHtml(dolores));
     html = replaceBlock(html, "RESP:dolores", respuestasHtml(dolores));
     html = replaceBlock(

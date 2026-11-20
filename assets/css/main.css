@@ -290,6 +290,88 @@ a:hover { text-decoration-thickness: 2px; }
   margin-top: 1.25rem;
 }
 
+/* ---------- el grafo de la portada ----------
+   Decorativo: cuenta en imágenes lo que el texto de debajo cuenta en palabras.
+   Sin JavaScript no se pinta nada y la portada funciona igual, por eso los
+   controles llegan `hidden` desde el HTML. */
+
+.grafo-caja {
+  margin-top: 1.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  overflow: hidden;
+}
+.grafo { position: relative; height: 14rem; }
+.grafo canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.play {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--superficie) 85%, transparent);
+  color: var(--texto-suave);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.play:hover { color: var(--texto); border-color: var(--borde-fuerte); }
+.play svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
+
+.grafo-pie {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--borde);
+  background: var(--cal-hondo);
+}
+.historia { margin: 0; min-height: 3.2em; font-size: 0.93rem; color: var(--texto-suave); }
+.historia strong { color: var(--texto); font-weight: 600; }
+
+/* Cada tramo es un botón: es lo que la gente intenta pulsar de todos modos. */
+.barra-escenas { display: flex; gap: 0.25rem; margin: 0.6rem 0 0; }
+.barra-escenas button {
+  flex: 1;
+  height: 1.1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.barra-escenas button::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--borde);
+}
+.barra-escenas button:hover::after { background: var(--borde-fuerte); }
+.barra-escenas button[aria-current="true"]::after { background: var(--ocre); }
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.76rem;
+  color: var(--texto-tenue);
+}
+.leyenda li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.marca-forma { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; }
+.marca-comunidad { width: 0.7rem; height: 0.7rem; border: 2px solid var(--t-tech-meetup); background: transparent; }
+.marca-persona { background: var(--texto-tenue); }
+.marca-directo { width: 1.1rem; height: 0; border-top: 2px solid var(--t-persona); border-radius: 0; }
+.marca-iniciativa { background: var(--t-collaborative-group); border-radius: 2px; transform: rotate(45deg); }
+
+@media (min-width: 42rem) { .grafo { height: 17rem; } }
+@media (min-width: 64rem) { .grafo { height: 20rem; } }
+
 /* ---------- selector de dolores ----------
    Es la entrada de la portada: en vez de contar qué es esto, pregunta con qué
    te identificas. Sin JavaScript son enlaces al directorio, que es un destino
@@ -1006,6 +1088,10 @@ details > p:last-child { padding-bottom: 0.75rem; }
 
 @media (min-width: 42rem) {
   .dolor-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+  .dolor-list { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (min-width: 48rem) {
