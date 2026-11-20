@@ -19,202 +19,149 @@
   <div class="wrap">
     <a class="brand" href="./">
       <svg class="indalo indalo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v40"/><path d="M50 80 36 97M50 80l14 17"/><path d="M50 46 18 52M50 46l32 6"/><path d="M18 52C18 14 82 14 82 52"/></svg>
-      <span class="wordmark">Almeri<b>Hub</b></span>
+      <span class="lockup">
+        <span class="wordmark">Almeri<b>Hub</b></span>
+        <span class="tagline">Un tablón donde encontrar a tu gente</span>
+      </span>
     </a>
     <nav class="site-nav" aria-label="Principal">
-      <a href="./directorio/">Directorio</a>
-      <a href="./iniciativas/">Iniciativas</a>
-      <a href="./proyecto/">El proyecto</a>
-      <a href="./faq/">FAQ</a>
-      <a href="./contribuir/">Contribuir</a>
+      <a href="./directorio/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Directorio</a>
+      <a href="./iniciativas/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8 13.9 9l6.2 1.9-6.2 1.9L12 19l-1.9-6.2L3.9 10.9 10.1 9z"/><path d="M18.5 16.5 19.2 19l2.5.7-2.5.7-.7 2.5-.7-2.5-2.5-.7 2.5-.7z"/></svg>Iniciativas</a>
+      <a href="./proyecto/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M8 3v16"/></svg>El proyecto</a>
+      <a href="./faq/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.5 2.6c-.6.2-.9.8-.9 1.4v.5"/><path d="M12 17h.01"/></svg>FAQ</a>
+      <a href="./contribuir/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8.3v7.4M8.3 12h7.4"/></svg>Contribuir</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <div class="wrap">
-
-    <section class="hero">
-      <!-- MD:home-hero — texto en content/home-hero.md -->
-      <h1 class="hero-title">Encuentra a tu gente</h1>
-      <p class="lede">En Almería hay comunidades, encuentros y gente haciendo cosas interesantes. Cuesta saber quién hay en cada sitio y no siempre es fácil saber con quién vas a encajar. <strong>AlmeriHub es un &quot;tablón&quot;</strong>: no organiza nada, solo ayuda a visibilizar lo que hay y quién hay.</p>
+  <!-- La banda nocturna: es el único plano oscuro del sitio y lo que saca
+       al grafo de la página. Va a sangre, así que vive fuera del .wrap y
+       lleva el suyo dentro. -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-intro">
+        <div>
+        <!-- MD:home-hero — texto en content/home-hero.md -->
+      <h1 class="hero-title">Encuentra a <em>tu gente</em></h1>
+      <p class="lede">Cuesta saber quién hay en cada sitio, y aún más saber con quién vas a encajar. Esto no organiza nada: hace visible lo que ya existe.</p>
         <!-- /MD:home-hero -->
 
-      <!-- El grafo es decorativo: cuenta en imágenes lo que el texto cuenta en
-           palabras. Sin JavaScript no se pinta nada, así que el marco entero y su
-           leyenda llegan `hidden` y los destapa assets/js/grafo.js: un recuadro
-           vacío con su leyenda debajo explicaría un dibujo que no existe.
-           Guion en data/grafo.json. -->
-      <div class="grafo-caja" hidden>
-        <div class="grafo">
-          <canvas id="lienzo" aria-hidden="true"></canvas>
-          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Pausar la animación" hidden>
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path id="icono-play" d="M2 1.5h2.6v9H2zM7.4 1.5H10v9H7.4z"/></svg>
-          </button>
         </div>
-        <div class="grafo-pie">
-          <!-- GRAFO:escenas — generado desde data/grafo.json. No editar a mano. -->
-          <p class="historia" id="historia"><strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo.</p>
-          <script type="application/json" id="guion-grafo">{"escenas":[{"id":"grupos","dur":4200,"html":"<strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo."},{"id":"opacas","dur":4200,"html":"<strong>Pero desde fuera no se ve quién hay dentro.</strong> Ni si vas a encajar."},{"id":"revelado","dur":5200,"html":"<strong>AlmeriHub pretende ser el tablón donde todo tenga cabida:</strong> comunidades, personas e iniciativas."},{"id":"puentes","dur":4200,"html":"<strong>Ofrece transparencia.</strong> Se ve quién está dónde, y quién está en varias a la vez."},{"id":"abiertas","dur":5000,"html":"<strong>Unirse cuesta menos.</strong> Quien no conocía a nadie puede encontrar a alguien con quien ir, que le presente al resto."},{"id":"directo","dur":4200,"html":"<strong>También permite que personas se encuentren</strong>, sin intermediarios."},{"id":"nuevas","dur":5600,"html":"<strong>Y que puedan surgir cosas nuevas.</strong> Iniciativas puntuales que las comunidades apoyan, o comunidades que no existían."}]}</script>
-        <!-- /GRAFO:escenas -->
-          <div class="barra-escenas" id="barra" hidden></div>
-        </div>
-      </div>
-      <!-- GRAFO:leyenda — generado desde data/grafo.json. No editar a mano. -->
-      <ul class="leyenda" id="leyenda-grafo" hidden><li><span class="marca-forma marca-comunidad"></span>Comunidad</li><li><span class="marca-forma marca-persona"></span>Persona</li><li><span class="marca-forma marca-directo"></span>Entre personas</li><li><span class="marca-forma marca-iniciativa"></span>Iniciativa</li></ul>
-        <!-- /GRAFO:leyenda -->
-    </section>
-
-    <section class="dolores" id="dolores" aria-labelledby="h-dolores">
-      <!-- MD:home-selector — texto en content/home-selector.md -->
-      <h2>¿Tienes alguna de estas necesidades?</h2>
-      <p>Marca cuales para leer algunos consejos.</p>
+        <div class="buscador">
+          <button class="buscador-abrir" type="button" aria-haspopup="dialog">¿Y tú, qué buscas?</button>
+          <dialog class="buscador-modal" aria-label="¿Y tú, qué buscas?">
+            <button class="buscador-cerrar" type="button" aria-label="Cerrar">×</button>
+          <section class="dolores" id="dolores" aria-label="Encuentra orientación">
+            <!-- MD:home-selector — texto en content/home-selector.md -->
+      <h2>¿Qué buscas?</h2>
+      <p>Elige lo que más se acerque a ti.</p>
         <!-- /MD:home-selector -->
       <!-- CARDS:dolores — generado desde content/dolores/*.md. No editar a mano. -->
       <ul class="dolor-list">
-        <li><a class="dolor" href="directorio/#comunidades" data-dolor="que-hay"><span class="marca" aria-hidden="true">✓</span>No sé qué comunidades o eventos hay</a></li>
-        <li><a class="dolor" href="directorio/#personas" data-dolor="empiezo"><span class="marca" aria-hidden="true">✓</span>Estoy aprendiendo y no conozco a nadie</a></li>
-        <li><a class="dolor" href="directorio/?m=acompanar#personas" data-dolor="solo"><span class="marca" aria-hidden="true">✓</span>Me da palo ir a algo donde no conozco a nadie</a></li>
-        <li><a class="dolor" href="directorio/?ot=speakers#comunidades" data-dolor="comparto"><span class="marca" aria-hidden="true">✓</span>Sé cosas y me encantaría compartirlas</a></li>
-        <li><a class="dolor" href="directorio/?ot=collaborations,co-organisers#comunidades" data-dolor="monto"><span class="marca" aria-hidden="true">✓</span>Quiero montar algo y busco sinergias</a></li>
-        <li><a class="dolor" href="directorio/?ot=volunteers#comunidades" data-dolor="manos"><span class="marca" aria-hidden="true">✓</span>Quiero echar una mano en lo que ya existe</a></li>
-        <li><a class="dolor" href="proyecto/#quien-es-bienvenido" data-dolor="fuera"><span class="marca" aria-hidden="true">✓</span>No soy perfil técnico y me da que esto no es para mí</a></li>
+        <li><a class="dolor" href="directorio/#comunidades" data-dolor="que-hay"><span class="marca" aria-hidden="true">⌕</span>No sé qué comunidades o eventos hay</a></li>
+        <li><a class="dolor" href="directorio/?m=acompanar#personas" data-dolor="solo"><span class="marca" aria-hidden="true">♡</span>Me da palo ir a algo donde no conozco a nadie</a></li>
+        <li><a class="dolor" href="directorio/#personas" data-dolor="empiezo"><span class="marca" aria-hidden="true">✦</span>Estoy aprendiendo y no conozco a nadie</a></li>
+        <li><a class="dolor" href="directorio/?ot=speakers#comunidades" data-dolor="comparto"><span class="marca" aria-hidden="true">✳</span>Sé cosas y me encantaría compartirlas</a></li>
+        <li><a class="dolor" href="directorio/?ot=collaborations,co-organisers#comunidades" data-dolor="monto"><span class="marca" aria-hidden="true">◇</span>Quiero montar algo y busco sinergias</a></li>
+        <li><a class="dolor" href="directorio/?ot=volunteers#comunidades" data-dolor="manos"><span class="marca" aria-hidden="true">✋</span>Quiero echar una mano en lo que ya existe</a></li>
+        <li><a class="dolor" href="proyecto/#quien-es-bienvenido" data-dolor="fuera"><span class="marca" aria-hidden="true">☼</span>No soy perfil técnico y me da que esto no es para mí</a></li>
       </ul>
         <!-- /CARDS:dolores -->
+      <p class="respuesta-pie selector-pie">¿Nada de esto encaja? <a href="contribuir/">Cuéntanos qué necesitas</a>.</p>
       <!-- RESP:dolores — generado desde content/dolores/*.md. No editar a mano. -->
       <div class="respuesta" id="respuesta" hidden>
-        <h3><svg class="indalo" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v40"/><path d="M50 80 36 97M50 80l14 17"/><path d="M50 46 18 52M50 46l32 6"/><path d="M18 52C18 14 82 14 82 52"/></svg><span>Por dónde seguir</span></h3>
         <div class="dolor-texto" data-dolor="que-hay">
-          <h4>No sé qué comunidades o eventos hay</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">⌕</span><span>No sé qué comunidades o eventos hay</span></h3>
           <p>Hay más de lo que parece: meetups, hacklabs, congresos y grupos que quedan a cacharrear. El directorio de comunidades de la provincia está hecho y actualizado; <strong>el de eventos todavía no existe</strong>, es de lo siguiente que queremos montar.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/#comunidades">Ver el directorio</a></p>
-        </div>
-        <div class="dolor-texto" data-dolor="empiezo">
-          <h4>Estoy aprendiendo y no conozco a nadie</h4>
-          <p>Varias comunidades de aquí están pensadas para quien empieza, y la ficha de cada una dice a qué público se dirige. Lo que falta es poder encontrar a la gente, no solo al grupo: eso es lo que estamos probando con el directorio de personas.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/#personas">Ver quién hay</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/#comunidades">Ver el directorio</a>
+          </div>
         </div>
         <div class="dolor-texto" data-dolor="solo">
-          <h4>Me da palo ir a algo donde no conozco a nadie</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">♡</span><span>Me da palo ir a algo donde no conozco a nadie</span></h3>
           <p>Es lo más normal del mundo, y es justo donde se cae la gente: encontrar el sitio es fácil, cruzar la puerta sin conocer a nadie no tanto. Lo que mejor funciona es <strong>escribir antes por el canal de la comunidad y decir que vas por primera vez</strong>: se recibe bien y se agradece. La idea del directorio, el día que exista, es que además puedas ver quién se ofrece a estar pendiente de quien llega.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/?m=acompanar#personas">Gente que se ofrece a acompañar</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/?m=acompanar#personas">Gente que se ofrece a acompañar</a>
+          </div>
+        </div>
+        <div class="dolor-texto" data-dolor="empiezo">
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">✦</span><span>Estoy aprendiendo y no conozco a nadie</span></h3>
+          <p>Varias comunidades de aquí están pensadas para quien empieza, y la ficha de cada una dice a qué público se dirige. Lo que falta es poder encontrar a la gente, no solo al grupo: eso es lo que estamos probando con el directorio de personas.</p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/#personas">Ver quién hay</a>
+          </div>
         </div>
         <div class="dolor-texto" data-dolor="comparto">
-          <h4>Sé cosas y me encantaría compartirlas</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">✳</span><span>Sé cosas y me encantaría compartirlas</span></h3>
           <p>Dar una charla no debería exigir montarte una comunidad entera. En el directorio puedes filtrar por las que han dicho que <strong>aceptan propuestas de ponentes</strong>. Ojo al dato: que una comunidad no lo tenga marcado no significa que diga que no, significa que no lo ha indicado. Pregúntale por su canal.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/?ot=speakers#comunidades">Comunidades abiertas a ponentes</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/?ot=speakers#comunidades">Comunidades abiertas a ponentes</a>
+          </div>
         </div>
         <div class="dolor-texto" data-dolor="monto">
-          <h4>Quiero montar algo y busco sinergias</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">◇</span><span>Quiero montar algo y busco sinergias</span></h3>
           <p>Un evento, un encuentro o una comunidad nueva. Dos vías, y no son excluyentes: filtrar las comunidades que están <strong>abiertas a colaboraciones</strong> para no empezar de cero, y publicar tu idea en <a href="iniciativas/">iniciativas</a> diciendo qué te hace falta, para que te encuentre quien quiera arrimar el hombro.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/?ot=collaborations,co-organisers#comunidades">Comunidades abiertas a colaborar</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/?ot=collaborations,co-organisers#comunidades">Comunidades abiertas a colaborar</a>
+          </div>
         </div>
         <div class="dolor-texto" data-dolor="manos">
-          <h4>Quiero echar una mano en lo que ya existe</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">✋</span><span>Quiero echar una mano en lo que ya existe</span></h3>
           <p>Montar cosas se sostiene con gente que aparece. No hace falta ser perfil técnico ni comprometerse a nada largo: logística, difusión, acompañar a quien llega por primera vez. Puedes filtrar las comunidades abiertas a voluntariado.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="directorio/?ot=volunteers#comunidades">Comunidades que buscan manos</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="directorio/?ot=volunteers#comunidades">Comunidades que buscan manos</a>
+          </div>
         </div>
         <div class="dolor-texto" data-dolor="fuera">
-          <h4>No soy perfil técnico y me da que esto no es para mí</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">☼</span><span>No soy perfil técnico y me da que esto no es para mí</span></h3>
           <p>La tecnología es el interés común, no el requisito de entrada. Docencia, ciencia, diseño, gestión cultural, emprendimiento: si te interesa lo que se hace aquí, encajas, y además hace falta gente que no piense como la de siempre.</p>
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="proyecto/#quien-es-bienvenido">Quién encaja aquí</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="proyecto/#quien-es-bienvenido">Quién encaja aquí</a>
+          </div>
         </div>
-        <p class="respuesta-pie">¿Nada de esto encaja? <a href="#participar">Cuéntanos qué necesitas</a>.</p>
       </div>
         <!-- /RESP:dolores -->
-    </section>
+          </section>
+        </dialog>
+        </div>
+      </div>
 
-  </div>
-
-  <section class="band" id="personas" aria-labelledby="h-personas">
-    <div class="wrap">
-      <!-- MD:home-personas — texto en content/home-personas.md -->
-      <h2>Encuentra a tu gente</h2>
-      <p>Una comunidad se busca en Google. Una persona, no. La idea es poder buscar por intereses y ver con quién te apetecería hablar.</p>
-        <!-- /MD:home-personas -->
-      <p class="notice">
-        <strong>Prototipo:</strong> perfiles ficticios para enseñar cómo podría
-        funcionar. No hay directorio de personas todavía y nadie está dado de alta.
-      </p>
-      <!-- CARDS:personas-teaser — generado desde data/people-prototype.json. No editar a mano. -->
-      <ul class="grid grid-personas">
-      <li class="card card-person" data-type="persona" data-interests="programacion software-libre" data-motivations="aprender conocer-gente">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">N</div>
-          <div>
-            <h3>Nura</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
+        <!-- El grafo es decorativo: cuenta en imágenes lo que el texto cuenta en
+             palabras. Sin JavaScript no se pinta nada, así que el marco entero y su
+             leyenda llegan `hidden` y los destapa assets/js/grafo.js: un recuadro
+             vacío con su leyenda debajo explicaría un dibujo que no existe.
+             Guion en data/grafo.json. -->
+        <div class="grafo-caja" hidden>
+          <div class="grafo">
+            <canvas id="lienzo" aria-hidden="true"></canvas>
+            <button type="button" class="play" id="play" aria-pressed="false" aria-label="Pausar la animación" hidden>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path id="icono-play" d="M2 1.5h2.6v9H2zM7.4 1.5H10v9H7.4z"/></svg>
+            </button>
+          </div>
+          <div class="grafo-pie">
+            <!-- GRAFO:escenas — generado desde data/grafo.json. No editar a mano. -->
+          <p class="historia" id="historia"><strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo.</p>
+          <script type="application/json" id="guion-grafo">{"escenas":[{"id":"grupos","dur":4200,"html":"<strong>Hay más gente de la que parece.</strong> Unas han encontrado su sitio; otras muchas siguen fuera de todo."},{"id":"opacas","dur":4200,"html":"<strong>Pero desde fuera no se ve quién hay dentro.</strong> Ni si vas a encajar."},{"id":"revelado","dur":5200,"html":"<strong>AlmeriHub pretende ser el tablón donde todo tenga cabida:</strong> comunidades, personas e iniciativas."},{"id":"puentes","dur":4200,"html":"<strong>Ofrece transparencia.</strong> Se ve quién está dónde, y quién está en varias a la vez."},{"id":"abiertas","dur":5000,"html":"<strong>Unirse cuesta menos.</strong> Quien no conocía a nadie puede encontrar a alguien con quien ir, que le presente al resto."},{"id":"directo","dur":4200,"html":"<strong>También permite que personas se encuentren</strong>, sin intermediarios."},{"id":"nuevas","dur":5600,"html":"<strong>Y que puedan surgir cosas nuevas.</strong> Iniciativas puntuales que las comunidades apoyan, o comunidades que no existían."}]}</script>
+        <!-- /GRAFO:escenas -->
+            <div class="barra-escenas" id="barra" hidden></div>
           </div>
         </div>
-        <p class="desc">Estoy aprendiendo a programar por mi cuenta</p>
-        <ul class="tags"><li>Programación</li><li>Software libre</li><li>Aprender</li><li>Conocer gente</li></ul>
-      </li>
-      <li class="card card-person" data-type="persona" data-interests="programacion software-libre ciberseguridad" data-motivations="compartir colaborar acompanar">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">C</div>
-          <div>
-            <h3>Chema</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Backend desde hace años, con ganas de contar lo que sé</p>
-        <ul class="tags"><li>Programación</li><li>Software libre</li><li>Ciberseguridad</li><li>Compartir lo que sé</li><li>Colaborar en proyectos</li><li>Acompañar a quien llega</li></ul>
-      </li>
-      <li class="card card-person" data-type="persona" data-interests="educacion-stem hardware programacion" data-motivations="colaborar aprender">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">P</div>
-          <div>
-            <h3>Pau</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Doy clase en secundaria y quiero llevar más tecnología al aula</p>
-        <ul class="tags"><li>Educación y STEM</li><li>Hardware y cacharreo</li><li>Programación</li><li>Colaborar en proyectos</li><li>Aprender</li></ul>
-      </li>
-      </ul>
-        <!-- /CARDS:personas-teaser -->
-      <div class="cta">
-        <a class="btn btn-primary" href="directorio/#personas">Ver el prototipo entero</a>
-        <a class="btn btn-ghost" href="#participar">Me gustaría formar parte</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-
-    <section id="iniciativas" aria-labelledby="h-iniciativas">
-      <!-- MD:home-iniciativas — texto en content/home-iniciativas.md -->
-      <h2>Ideas que buscan gente</h2>
-      <p>Lo que alguien quiere montar y necesita manos para existir. Propuestas, no eventos confirmados: <strong>son de quien las propone, aquí solo están puestas en el tablón</strong>.</p>
-        <!-- /MD:home-iniciativas -->
-      <!-- INI:teaser — generado desde data/initiatives.json. No editar a mano. -->
-      <article class="panel initiative">
-        <p class="initiative-status"><span class="badge badge-seeking">Buscando personas interesadas en colaborar</span></p>
-        <h3>Un Open Space sobre inteligencia artificial en Almería</h3>
-        <p>La idea es juntar en una mañana a gente de Almería con interés en inteligencia artificial —desde quien la usa en su trabajo hasta quien solo tiene curiosidad— y que sean las personas asistentes las que propongan de qué se habla.</p>
-        <div class="cta"><a class="btn btn-ghost btn-sm" href="iniciativas/#open-space-ia">Qué hace falta</a></div>
-      </article>
-        <!-- /INI:teaser -->
-      <div class="cta">
-        <a class="btn btn-ghost" href="iniciativas/">Todas las iniciativas</a>
-      </div>
-    </section>
-
-    <div class="regla" role="presentation">
-      <svg class="indalo" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v40"/><path d="M50 80 36 97M50 80l14 17"/><path d="M50 46 18 52M50 46l32 6"/><path d="M18 52C18 14 82 14 82 52"/></svg>
-    </div>
-
-    <section id="comunidades" aria-labelledby="h-comunidades">
-      <div class="grid-head">
-        <!-- MD:home-comunidades — texto en content/home-comunidades.md -->
-      <h2>Las comunidades de la provincia</h2>
-      <p>Meetups, hacklabs, congresos y grupos que se juntan a hacer cosas. En orden aleatorio: aquí no hay ranking.</p>
-        <!-- /MD:home-comunidades -->
-      </div>
-      <p class="section-intro"><span data-count-for="muro-comunidades">16</span> en el directorio.</p>
+        <!-- GRAFO:leyenda — generado desde data/grafo.json. No editar a mano. -->
+      <ul class="leyenda" id="leyenda-grafo" hidden><li><span class="marca-forma marca-comunidad"></span>Comunidad</li><li><span class="marca-forma marca-persona"></span>Persona</li><li><span class="marca-forma marca-directo"></span>Entre personas</li><li><span class="marca-forma marca-iniciativa"></span>Iniciativa</li></ul>
+        <!-- /GRAFO:leyenda -->
+    <section class="comunidades-tira" aria-label="Comunidades techies activas">
+      <h2>Comunidades techies activas</h2>
       <!-- MURO:comunidades — generado. No editar a mano. -->
-      <ul class="muro">
+      <div class="comunidades-fila"><div class="muro-ventana"><ul class="muro">
         <li><a href="directorio/#comunidades"><span class="ini" aria-hidden="true">IX</span>IxDF Almería</a></li>
         <li><a href="directorio/#comunidades"><img src="assets/img/logos/25.webp" alt="" width="24" height="24" loading="lazy" decoding="async">AlmeriaTech</a></li>
         <li><a href="directorio/#comunidades"><img src="assets/img/logos/309.webp" alt="" width="24" height="24" loading="lazy" decoding="async">La Jaquería</a></li>
@@ -222,77 +169,16 @@
         <li><a href="directorio/#comunidades"><img src="assets/img/logos/563.webp" alt="" width="24" height="24" loading="lazy" decoding="async">CanallaCon</a></li>
         <li><a href="directorio/#comunidades"><img src="assets/img/logos/589.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Jam Attack</a></li>
         <li><a href="directorio/#comunidades"><img src="assets/img/logos/603.webp" alt="" width="24" height="24" loading="lazy" decoding="async">AlmerIA SUMMIT</a></li>
-        <li class="off"><a href="directorio/#comunidades"><span class="ini" aria-hidden="true">GD</span>GDG Almería<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/23.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Almería R users<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/24.webp" alt="" width="24" height="24" loading="lazy" decoding="async">AlmeríaJS<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/127.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Databeers Almería<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><span class="ini" aria-hidden="true">DA</span>Drupal Almería<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/244.webp" alt="" width="24" height="24" loading="lazy" decoding="async">HackLab<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><span class="ini" aria-hidden="true">IA</span>Iniciador Almería<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/623.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Betabeers Almería<span class="sr-only"> (en stand-by)</span></a></li>
-        <li class="off"><a href="directorio/#comunidades"><img src="assets/img/logos/624.webp" alt="" width="24" height="24" loading="lazy" decoding="async">Geoinquietos Almería<span class="sr-only"> (en stand-by)</span></a></li>
-      </ul>
+      </ul></div><a class="comunidad-falta" href="contribuir/"><span class="ini" aria-hidden="true">?</span>¿Cuál echas en falta?</a></div>
         <!-- /MURO:comunidades -->
-      <div class="cta">
-        <a class="btn btn-primary" href="directorio/#comunidades">Explorar comunidades</a>
-        <a class="btn btn-ghost" href="contribuir/">Falta la mía</a>
-      </div>
     </section>
+    </div>
+  </section>
 
-    <section class="is-what" aria-label="Qué es y qué no es AlmeriHub">
-      <div class="panel panel-yes">
-        <!-- MD:home-que-es — texto en content/home-que-es.md -->
-      <h3>Qué es</h3>
-      <ul><li><strong>Un tablón.</strong> Hace visible lo que otros ponen: personas, comunidades e ideas que buscan gente.</li><li>Una forma de encontrar a tu gente aunque no conozcas a nadie.</li><li>El directorio de comunidades tech de la provincia.</li><li>Una iniciativa independiente: no es de ninguna comunidad.</li></ul>
-        <!-- /MD:home-que-es -->
-      </div>
-      <div class="panel panel-no">
-        <!-- MD:home-que-no-es — texto en content/home-que-no-es.md -->
-      <h3>Qué no es</h3>
-      <ul><li><strong>Quien organiza.</strong> Lo que se anuncia en el tablón es de quien lo pone.</li><li><strong>Una comunidad nueva.</strong> No compite con las que ya hay.</li><li><strong>Una organización paraguas.</strong> No representa a nadie.</li><li><strong>Una red profesional.</strong> Aquí no hay cargos ni empresas: un puesto de trabajo no dice si te apetecería tomarte un café con alguien.</li></ul>
-        <!-- /MD:home-que-no-es -->
-      </div>
-    </section>
-
-    <section id="participar" aria-labelledby="h-participar">
-      <!-- MD:home-participar — texto en content/home-participar.md -->
-      <h2>Cómo participar</h2>
-      <p>Sin compromisos y sin cuenta de GitHub.</p>
-        <!-- /MD:home-participar -->
-
-      <ul class="grid link-cards">
-        <li class="card" data-type="persona">
-          <h3>Te interesa el directorio de personas</h3>
-          <p class="desc">Cuéntanos tus intereses. No se publica ningún perfil con lo que envíes.</p>
-          <div class="cta">
-          <!-- CTA:interes-participar — generado desde data/config.json. No editar a mano. -->
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSekU7pcYX8kH-RY5wyI8rid4tI36cMNCgSA1Up6u3ZP6VIY0A/viewform" rel="noopener">Me gustaría formar parte<span class="sr-only"> (formulario externo)</span></a>
-        <!-- /CTA:interes-participar -->
-          </div>
-        </li>
-        <li class="card" data-type="conference">
-          <h3>Tienes una idea y buscas gente</h3>
-          <p class="desc">Se publica en iniciativas para que llegue a más personas.</p>
-          <div class="cta"><a class="btn btn-ghost btn-sm" href="iniciativas/">Cómo proponerla</a></div>
-        </li>
-        <li class="card" data-type="collaborative-group">
-          <h3>Organizas una comunidad</h3>
-          <p class="desc">Se da de alta en el directorio nacional y aparece aquí sola.</p>
-          <div class="cta"><a class="btn btn-ghost btn-sm" href="contribuir/">Cómo añadirla</a></div>
-        </li>
-        <li class="card" data-type="hacklab">
-          <h3>Quieres echar una mano con la web</h3>
-          <p class="desc">Textos, diseño, código o decidir hacia dónde va esto.</p>
-          <div class="cta"><a class="btn btn-ghost btn-sm" href="https://github.com/AlmeriHub/almerihub.github.io" rel="noopener">Ir al repositorio</a></div>
-        </li>
-      </ul>
-    </section>
-
-  </div>
 
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot site-foot-home">
   <div class="wrap">
     <ul>
       <li><a href="./">Inicio</a></li>
@@ -303,8 +189,6 @@
       <li><a href="https://github.com/AlmeriHub/almerihub.github.io" rel="noopener">Repositorio</a></li>
     </ul>
     <p>
-      Datos de las comunidades tomados del
-      <a href="https://github.com/ComBuildersES/communities-directory" rel="noopener">directorio nacional de comunidades tech</a>.
       Iniciativa independiente y sin ánimo de lucro. Sin cookies, sin analítica, sin rastreo.
     </p>
   </div>

@@ -43,12 +43,24 @@
   --texto-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     sans-serif;
 
+  /* La banda de portada y la cabecera son siempre oscuras, en los dos temas:
+     es el suelo sobre el que el grafo brilla. Por eso estos tonos no se
+     redefinen en el bloque de tema oscuro — no cambian nunca. */
+  --noche: #0a1c30;
+  --noche-alto: #12395e;
+  --noche-texto: #eef3f8;
+  --noche-suave: #93aec7;
+  --noche-filete: rgb(255 255 255 / 11%);
+  /* El ámbar solo vive sobre la noche: es la única voz alta de la banda. Sobre
+     fondo claro no se usa, que ahí manda el almagra. */
+  --ambar: #e8a33e;
+
   --radio: 10px;
   --sombra: 0 1px 2px rgb(21 33 46 / 6%), 0 6px 18px rgb(21 33 46 / 5%);
   /* Alto real de la cabecera sticky. En móvil la navegación envuelve a dos
      líneas, así que el ancla tiene que dejar más hueco o el título aterriza
      debajo de ella. */
-  --cabecera: 6.25rem;
+  --cabecera: 8.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -183,78 +195,177 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .regla .indalo { width: 1.1rem; height: 1.1rem; color: var(--almagra); }
 
-/* ---------- cabecera ---------- */
+/* ---------- cabecera ----------
+   Siempre oscura, en los dos temas. Encadena con la banda de portada: en la
+   home no se ve dónde acaba una y empieza la otra, y en el resto de páginas
+   funciona como barra de marca. */
 
 .site-head {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid var(--borde);
-  background: color-mix(in srgb, var(--cal) 88%, transparent);
+  border-bottom: 1px solid var(--noche-filete);
+  background: color-mix(in srgb, var(--noche) 92%, transparent);
   backdrop-filter: blur(10px);
+  color: var(--noche-texto);
 }
 .site-head .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 1.1rem;
-  min-height: 3.5rem;
-  padding-block: 0.5rem;
+  gap: 0.5rem 1.5rem;
+  min-height: 3.75rem;
+  padding-block: 0.6rem;
 }
+
+/* El lockup: indalo a la izquierda, y a su derecha la marca con el subtítulo
+   debajo. El subtítulo dice qué es esto, así que el texto de portada ya no
+   tiene que gastarse una frase en explicarlo. */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
-  color: var(--texto);
+  gap: 0.6rem;
+  color: var(--noche-texto);
   text-decoration: none;
   margin-inline-end: auto;
 }
-.brand .wordmark { white-space: nowrap; }
-.brand b { font-weight: inherit; color: var(--almagra); }
+.brand .indalo-mark { width: 1.9rem; height: 1.9rem; color: var(--ambar); }
+.brand .lockup { display: flex; flex-direction: column; }
+.brand .wordmark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.brand b { font-weight: inherit; color: var(--ambar); }
+.brand .tagline {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--noche-suave);
+}
+/* En pantallas estrechas el subtítulo se come la cabecera entera: la marca
+   sola ya identifica el sitio y el subtítulo vuelve a salir en el hero. */
+@media (max-width: 29.99rem) {
+  .brand .tagline { display: none; }
+}
 
-/* Con seis enlaces no caben en una línea en un móvil estrecho y sin esto la
-   cabecera desborda a lo ancho. */
+/* Cada enlace es una pastilla con icono: más aire entre ellos y una forma
+   reconocible por sección. El icono nunca va solo — el texto siempre está. */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.9rem;
-  font-size: 0.93rem;
+  gap: 0.15rem;
+  font-size: 0.9rem;
   min-width: 0;
 }
 .site-nav a {
-  color: var(--texto-suave);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  color: var(--noche-suave);
   text-decoration: none;
-  padding-block: 0.2rem;
 }
-.site-nav a:hover,
+.site-nav .ico {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-nav a:hover {
+  color: var(--noche-texto);
+  background: rgb(255 255 255 / 8%);
+}
 .site-nav a[aria-current="page"] {
-  color: var(--texto);
-  text-decoration: underline;
-  text-decoration-color: var(--almagra);
-  text-decoration-thickness: 2px;
+  color: var(--noche-texto);
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 -2px 0 var(--ambar);
 }
+.site-head :focus-visible { outline-color: var(--ambar); }
 
-/* ---------- hero ---------- */
+/* ---------- hero ----------
+   Banda nocturna a sangre: es el único plano oscuro del sitio y es lo que
+   saca al grafo de la página. Dentro de ella se redefinen los tonos que lee
+   el grafo (los mismos nombres de variable, otros valores), así que el canvas
+   sigue sin saber nada de temas: pregunta por --t-* y le contesta la banda. */
 
 .hero {
-  padding-block: 2.5rem 1.75rem;
   position: relative;
+  padding-block: 2.5rem 2rem;
+  background:
+    radial-gradient(115% 85% at 15% 0%, var(--noche-alto) 0%, transparent 62%),
+    var(--noche);
+  color: var(--noche-texto);
+  /* En tema oscuro el fondo de la página también es oscuro: sin este filete
+     no se vería dónde acaba la banda. */
+  border-bottom: 1px solid var(--noche-filete);
+
+  --t-tech-meetup: #6fb0ea;
+  --t-hacklab: #b49ef0;
+  --t-conference: #f0a06a;
+  --t-persona: #f08ac0;
+  --t-collaborative-group: #5fcfa0;
+  --borde-fuerte: #3f5c7a;
+  --texto-tenue: #7f9bb8;
+  --texto-suave: var(--noche-suave);
+  --texto: var(--noche-texto);
+  --almagra: var(--ambar);
+  --borde: var(--noche-filete);
+  /* Lo lee grafo.js: el halo de los nodos solo tiene sentido sobre la noche. */
+  --grafo-brillo: 1;
 }
-.hero-title { margin-bottom: 0.7rem; }
-/* El titular nombra el problema; la segunda línea, en ocre, es el giro. */
+
+.hero-title {
+  margin-bottom: 0.7rem;
+  font-size: clamp(2.4rem, 7vw, 4.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  max-width: 15ch;
+}
+/* El titular nombra lo que buscas; la parte en ámbar es el giro. */
 .hero-title em {
   font-style: normal;
-  color: var(--almagra);
+  color: var(--ambar);
 }
-/* A todo lo ancho: es la frase que explica qué es esto y no se gana nada
-   recortándola a media columna. */
 .hero .lede {
   font-size: 1.15rem;
-  color: var(--texto-suave);
+  color: var(--noche-suave);
+  /* Medida de lectura: a todo el ancho de la banda salían líneas de 110
+     caracteres. */
+  max-width: 38rem;
+}
+
+/* Lo que hay dentro del tablón, en números. Salen del build: si mañana hay
+   veinte comunidades, el dato cambia solo. */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2.4rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cifras li { display: flex; flex-direction: column; }
+.cifras b {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.cifras span {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--noche-suave);
 }
 
 .btn {
@@ -297,16 +408,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- el grafo de la portada ----------
    Decorativo: cuenta en imágenes lo que el texto de debajo cuenta en palabras.
    Sin JavaScript no se pinta nada y la portada funciona igual, por eso los
-   controles llegan `hidden` desde el HTML. */
+   controles llegan `hidden` desde el HTML.
 
-.grafo-caja {
-  margin-top: 1.75rem;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--superficie);
-  overflow: hidden;
-}
-.grafo { position: relative; height: 14rem; }
+   Va sin recuadro: vive directamente sobre la banda nocturna. Un marco con
+   borde lo devolvía a la categoría de "ilustración adjunta". */
+
+.grafo-caja { margin-top: 1.5rem; }
+.grafo { position: relative; height: 15rem; }
 .grafo canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 /* Se puede arrastrar cualquier nodo, y un click repite la aparición. */
 .grafo canvas { cursor: pointer; }
@@ -314,33 +422,33 @@ a:hover { text-decoration-thickness: 2px; }
 
 .play {
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  top: 0;
+  right: 0;
   width: 2.1rem;
   height: 2.1rem;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--noche-filete);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--superficie) 85%, transparent);
-  color: var(--texto-suave);
+  background: rgb(255 255 255 / 6%);
+  color: var(--noche-suave);
   cursor: pointer;
   backdrop-filter: blur(4px);
 }
-.play:hover { color: var(--texto); border-color: var(--borde-fuerte); }
+.play:hover { color: var(--noche-texto); background: rgb(255 255 255 / 12%); }
 .play svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
 
 .grafo-pie {
-  padding: 0.7rem 0.9rem;
-  border-top: 1px solid var(--borde);
-  background: var(--cal-hondo);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--noche-filete);
 }
-.historia { margin: 0; min-height: 3.2em; font-size: 0.93rem; color: var(--texto-suave); }
-.historia strong { color: var(--texto); font-weight: 600; }
+.historia { margin: 0; min-height: 3.2em; font-size: 0.95rem; color: var(--noche-suave); }
+.historia strong { color: var(--noche-texto); font-weight: 600; }
 
-/* Cada tramo es un botón: es lo que la gente intenta pulsar de todos modos. */
-.barra-escenas { display: flex; gap: 0.25rem; margin: 0.6rem 0 0; }
+/* Cada tramo es un botón: es lo que la gente intenta pulsar de todos modos.
+   Pulsar uno lleva a esa escena, la reproduce y para. */
+.barra-escenas { display: flex; gap: 0.3rem; margin: 0.7rem 0 0; }
 .barra-escenas button {
   flex: 1;
   height: 1.1rem;
@@ -354,20 +462,20 @@ a:hover { text-decoration-thickness: 2px; }
   display: block;
   height: 3px;
   border-radius: 2px;
-  background: var(--borde);
+  background: rgb(255 255 255 / 16%);
 }
-.barra-escenas button:hover::after { background: var(--borde-fuerte); }
-.barra-escenas button[aria-current="true"]::after { background: var(--almagra); }
+.barra-escenas button:hover::after { background: rgb(255 255 255 / 34%); }
+.barra-escenas button[aria-current="true"]::after { background: var(--ambar); }
 
 .leyenda {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 0.9rem;
-  margin: 0.7rem 0 0;
+  margin: 0.9rem 0 0;
   padding: 0;
   list-style: none;
   font-size: 0.76rem;
-  color: var(--texto-tenue);
+  color: var(--noche-suave);
 }
 .leyenda li { display: inline-flex; align-items: center; gap: 0.35rem; }
 .marca-forma { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; }
@@ -376,8 +484,8 @@ a:hover { text-decoration-thickness: 2px; }
 .marca-directo { width: 1.1rem; height: 0; border-top: 2px solid var(--t-persona); border-radius: 0; }
 .marca-iniciativa { background: var(--t-collaborative-group); border-radius: 2px; transform: rotate(45deg); }
 
-@media (min-width: 42rem) { .grafo { height: 17rem; } }
-@media (min-width: 64rem) { .grafo { height: 20rem; } }
+@media (min-width: 42rem) { .grafo { height: 19rem; } }
+@media (min-width: 64rem) { .grafo { height: 23rem; } }
 
 /* ---------- selector de dolores ----------
    Es la entrada de la portada: en vez de contar qué es esto, pregunta con qué
@@ -456,11 +564,6 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .respuesta .indalo { width: 1.1rem; height: 1.1rem; color: var(--almagra); }
 .respuesta p { color: var(--texto-suave); }
-.respuesta .dolor-texto + .dolor-texto {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--borde);
-}
 .respuesta h4 {
   margin: 0 0 0.35rem;
   font-family: var(--texto-font);
@@ -1102,7 +1205,7 @@ details > p:last-child { padding-bottom: 0.75rem; }
 }
 
 @media (min-width: 48rem) {
-  :root { --cabecera: 3.5rem; }
+  :root { --cabecera: 4rem; }
   .wrap { padding-inline: 1.75rem; }
   .hero { padding-block: 4rem 2rem; }
   .hero .lede { font-size: 1.3rem; }
@@ -1129,3 +1232,86 @@ details > p:last-child { padding-bottom: 0.75rem; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Orientación integrada en la portada. */
+.hero-intro { display: grid; gap: 1.5rem; align-items: start; }
+.buscador { min-width: 0; }
+.buscador summary { cursor: pointer; list-style: none; padding: 1rem 1.3rem; border: 1px solid var(--ambar); border-radius: var(--radio); color: var(--noche); background: var(--ambar); font-weight: 700; text-align: center; }
+.buscador summary::-webkit-details-marker { display: none; }
+.buscador summary:hover { filter: brightness(1.1); }
+.buscador .dolores { padding: 1.25rem 0 0; }
+.buscador .dolores > p { color: var(--noche-suave); }
+.buscador .dolor-list { grid-template-columns: 1fr; }
+.buscador .dolor, .buscador .respuesta { background: var(--noche-alto); color: var(--noche-texto); border-color: var(--noche-filete); }
+.buscador .dolor:hover { border-color: var(--ambar); }
+.buscador .marca { border: 0; border-radius: 50%; background: var(--noche); color: var(--ambar); width: 2rem; height: 2rem; font-size: 1.15rem; }
+.buscador .respuesta { margin-top: 0; }
+.buscador .respuesta p { color: var(--noche-suave); }
+.volver { border: 0; background: none; padding: 0; margin-bottom: 1rem; color: var(--ambar); font: inherit; text-decoration: underline; cursor: pointer; }
+.comunidades-tira { padding-block: 2rem; }
+.comunidades-tira h2 { font-size: 1rem; margin-bottom: .8rem; }
+.comunidades-tira .muro { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; }
+.comunidades-tira .muro li { flex: none; }
+.comunidades-tira .muro a { font-size: .95rem; }
+[hidden] { display: none !important; }
+@media (min-width: 800px) {
+  .hero-intro { grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem); gap: 3rem; }
+}
+
+/* El selector se abre sobre el hero sin cambiar su altura. */
+.hero-intro { align-items: center; }
+.buscador { display: flex; justify-content: center; }
+.buscador-abrir { cursor: pointer; padding: 1rem 1.8rem; border: 1px solid var(--ambar); border-radius: var(--radio); color: var(--noche); background: var(--ambar); font: inherit; font-weight: 700; text-align: center; }
+.buscador-abrir:hover { filter: brightness(1.1); }
+.buscador-modal { position: fixed; width: min(38rem, calc(100% - 2rem)); max-height: min(90vh, 52rem); overflow-y: auto; padding: 1.5rem; border: 1px solid var(--noche-filete); border-radius: var(--radio); color: var(--noche-texto); background: var(--noche); }
+.buscador-modal::backdrop { background: rgb(0 0 0 / 70%); }
+.buscador-cerrar { float: right; border: 0; background: transparent; color: var(--noche-texto); font-size: 2rem; line-height: 1; cursor: pointer; }
+
+/* La llamada para añadir una comunidad permanece al final de la tira. */
+.comunidades-fila { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.muro-ventana { flex: 1; min-width: 0; display: flex; overflow: hidden; }
+.comunidades-tira .muro { flex: none; width: max-content; overflow: visible; margin: 0; padding: 0 .5rem 0 0; }
+.muro-ventana.animada .muro { animation: comunidades-avanzar 35s linear infinite; }
+.muro-ventana:hover .muro, .muro-ventana:focus-within .muro { animation-play-state: paused; }
+@keyframes comunidades-avanzar { to { transform: translateX(-100%); } }
+.comunidad-falta { display: inline-flex; flex: none; align-items: center; gap: .5rem; padding: .4rem .7rem .4rem .45rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--texto); font-size: .95rem; font-weight: 600; text-decoration: none; }
+.comunidad-falta:hover { border-color: var(--almagra); }
+.comunidad-falta .ini { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--cal-hondo); color: var(--texto-tenue); }
+@media (max-width: 600px) { .comunidades-fila { flex-wrap: wrap; } .muro-ventana { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .muro-ventana { overflow: visible; }
+  .comunidades-tira .muro { width: auto; flex-wrap: wrap; }
+  .muro-ventana.animada .muro { animation: none; }
+  .muro-ventana .muro[aria-hidden="true"] { display: none; }
+}
+
+/* Acciones del consejo sobre el fondo oscuro del modal. */
+.buscador .dolor-cta .btn-primary { background: var(--ambar); color: #102238; }
+.buscador .respuesta-pie a { color: var(--ambar); text-decoration: underline; text-underline-offset: .15em; }
+.buscador .respuesta-pie a:hover { color: #fff; }
+.buscador .volver { display: inline-flex; align-items: center; margin: 1.1rem 0 0; padding: .65rem .9rem; border: 1px solid var(--noche-filete); border-radius: var(--radio); color: var(--noche-texto); text-decoration: none; }
+.buscador .volver:hover { border-color: var(--ambar); color: var(--ambar); }
+.buscador .respuesta h3:focus { outline: none; }
+
+.buscador .respuesta h3 { align-items: center; font-size: 1.05rem; margin-bottom: 1rem; }
+.buscador .respuesta h3 .marca { flex: none; display: grid; place-items: center; }
+.buscador .respuesta-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
+.buscador .respuesta-acciones .volver { margin: 0; }
+.buscador .respuesta-acciones .btn-primary { background: var(--ambar); color: #102238; }
+.buscador .selector-pie a { color: var(--ambar); text-decoration: underline; text-underline-offset: .15em; }
+.buscador .selector-pie a:hover { color: #fff; }
+
+.hero .comunidades-tira .muro a,
+.hero .comunidad-falta { background: var(--noche-alto); border-color: var(--noche-filete); color: var(--noche-texto); }
+.hero .comunidades-tira .muro a:hover,
+.hero .comunidad-falta:hover { border-color: var(--ambar); }
+.hero .comunidades-tira .ini,
+.hero .comunidad-falta .ini { background: var(--noche); color: var(--noche-suave); }
+
+.hero .grafo-pie { text-align: center; }
+.hero .historia { max-width: 55rem; margin-inline: auto; }
+.hero .leyenda { justify-content: center; }
+.hero .comunidades-tira h2 { text-align: center; }
+
+.site-foot-home { margin-top: 0; text-align: center; }
+.site-foot-home ul { justify-content: center; }

@@ -1,5 +1,5 @@
 ---
-orden: 3
+orden: 2
 etiqueta: Me da palo ir a algo donde no conozco a nadie
 motivaciones: acompanar, conocer-gente
 destino: directorio/?m=acompanar#personas

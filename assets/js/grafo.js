@@ -192,10 +192,15 @@ class Grafo {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  // Los colores salen de las variables CSS: así el grafo cambia con el tema.
+  // Los colores salen de las variables CSS, leídas desde el propio canvas y no
+  // desde la raíz: la banda nocturna del hero redefine esos mismos nombres con
+  // otros valores, y así el grafo se adapta a dónde está sin saber nada de él.
   leerTonos() {
-    const cs = getComputedStyle(document.documentElement);
+    const cs = getComputedStyle(this.canvas);
     const v = (n) => cs.getPropertyValue(n).trim();
+    // Halo de los nodos. Solo lo enciende un fondo oscuro (--grafo-brillo: 1):
+    // sobre fondo claro un glow no se ve y solo emborrona el trazo.
+    this.brillo = parseFloat(v("--grafo-brillo")) || 0;
     this.tonos = {
       linea: v("--borde-fuerte"),
       apagado: v("--borde-fuerte"),
@@ -579,7 +584,10 @@ class Grafo {
       ctx.fill();
       ctx.globalAlpha = 0.9;
       ctx.strokeStyle = com.color;
+      ctx.shadowColor = com.color;
+      ctx.shadowBlur = 15 * this.brillo;
       ctx.stroke();
+      ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = 1;
 
@@ -596,7 +604,10 @@ class Grafo {
       ctx.globalAlpha = 0.95;
       ctx.strokeStyle = pr.color;
       ctx.lineWidth = 2.5;
+      ctx.shadowColor = pr.color;
+      ctx.shadowBlur = 12 * this.brillo;
       ctx.strokeRect(-r, -r, r * 2, r * 2);
+      ctx.shadowBlur = 0;
       ctx.restore();
     }
     ctx.globalAlpha = 1;
@@ -621,9 +632,14 @@ class Grafo {
 
       ctx.globalAlpha = p.visible;
       ctx.fillStyle = destacada ? this.tonos.almagra : this.tonos.persona;
+      // Solo brilla quien la escena está señalando: si brillan todas, no
+      // destaca ninguna.
+      ctx.shadowColor = this.tonos.almagra;
+      ctx.shadowBlur = 10 * this.brillo * p.destaca;
       ctx.beginPath();
       ctx.arc(X(p), Y(p), r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = 1;
   }

@@ -356,7 +356,7 @@ function muroHtml(list) {
     const nota = isActive(c) ? "" : '<span class="sr-only"> (en stand-by)</span>';
     return `        <li${off}><a href="directorio/#comunidades">${marca}${esc(c.name)}${nota}</a></li>`;
   };
-  return `      <ul class="muro">\n${list.map(item).join("\n")}\n      </ul>`;
+  return `      <div class="comunidades-fila"><div class="muro-ventana"><ul class="muro">\n${list.filter(isActive).map(item).join("\n")}\n      </ul></div><a class="comunidad-falta" href="contribuir/"><span class="ini" aria-hidden="true">?</span>¿Cuál echas en falta?</a></div>`;
 }
 
 /* ---------- prototipo de directorio de personas ----------
@@ -509,11 +509,13 @@ function initiativeTeaserHtml(ini, statuses) {
    URL. Con JavaScript, assets/js/dolores.js los convierte en botones de
    selección múltiple y enseña la respuesta correspondiente. */
 
+const iconosDolores = {"que-hay":"⌕", "empiezo":"✦", "solo":"♡", "comparto":"✳", "monto":"◇", "manos":"✋", "fuera":"☼"};
+
 function doloresHtml(dolores) {
   const item = (d) =>
     `        <li><a class="dolor" href="${esc(d.destino)}" data-dolor="${esc(
       d.id
-    )}"><span class="marca" aria-hidden="true">✓</span>${esc(d.etiqueta)}</a></li>`;
+    )}"><span class="marca" aria-hidden="true">${iconosDolores[d.id] || "✦"}</span>${esc(d.etiqueta)}</a></li>`;
   return `      <ul class="dolor-list">\n${dolores.map(item).join("\n")}\n      </ul>`;
 }
 
@@ -522,16 +524,15 @@ function doloresHtml(dolores) {
 function respuestasHtml(dolores) {
   const bloque = (d) =>
     `        <div class="dolor-texto" data-dolor="${esc(d.id)}">
-          <h4>${esc(d.etiqueta)}</h4>
+          <h3 tabindex="-1"><span class="marca" aria-hidden="true">${iconosDolores[d.id] || "✦"}</span><span>${esc(d.etiqueta)}</span></h3>
           ${markdown(d.body, { headingIds: false })}
-          <p class="dolor-cta"><a class="btn btn-primary btn-sm" href="${esc(
-            d.destino
-          )}">${esc(d.cta)}</a></p>
+          <div class="respuesta-acciones">
+            <button class="volver" type="button">Volver a las opciones</button>
+            <a class="btn btn-primary btn-sm" href="${esc(d.destino)}">${esc(d.cta)}</a>
+          </div>
         </div>`;
   return `      <div class="respuesta" id="respuesta" hidden>
-        <h3>${INDALO()}<span>Por dónde seguir</span></h3>
 ${dolores.map(bloque).join("\n")}
-        <p class="respuesta-pie">¿Nada de esto encaja? <a href="#participar">Cuéntanos qué necesitas</a>.</p>
       </div>`;
 }
 
@@ -589,6 +590,19 @@ function ctaHtml({ url, label, pendingText, fallbackLabel, fallbackUrl }) {
   }
   return `        <p class="cta-pending"><strong>${esc(label)}:</strong> ${esc(pendingText)}</p>
         <a class="btn btn-ghost" href="${esc(fallbackUrl)}" rel="noopener">${esc(fallbackLabel)}</a>`;
+}
+
+/** Las cifras del hero. Solo cuenta lo que hay de verdad: comunidades del
+ *  directorio e iniciativas que siguen buscando gente. Nada de inventar un
+ *  número redondo para que la portada parezca más llena. */
+function cifrasHtml(nComunidades, nIniciativas) {
+  const ini = nIniciativas === 1 ? "iniciativa buscando gente" : "iniciativas buscando gente";
+  return [
+    '      <ul class="cifras">',
+    `        <li><b>${nComunidades}</b><span>comunidades</span></li>`,
+    `        <li><b>${nIniciativas}</b><span>${ini}</span></li>`,
+    "      </ul>",
+  ].join("\n");
 }
 
 /* ---------- bloques del HTML ---------- */
@@ -807,28 +821,8 @@ const PAGES = {
     html = replaceBlock(html, "GRAFO:leyenda", grafoLeyendaHtml(guionGrafo));
     html = replaceBlock(html, "CARDS:dolores", doloresHtml(dolores));
     html = replaceBlock(html, "RESP:dolores", respuestasHtml(dolores));
-    html = replaceBlock(
-      html,
-      "CARDS:personas-teaser",
-      [
-        '      <ul class="grid grid-personas">',
-        people.profiles
-          .slice(0, 3)
-          .map((p) => personCardHtml(p, people, { compact: true }))
-          .join("\n"),
-        "      </ul>",
-      ].join("\n")
-    );
-    html = replaceBlock(
-      html,
-      "INI:teaser",
-      initiativesFile.initiatives
-        .map((i) => initiativeTeaserHtml(i, initiativesFile.statuses))
-        .join("\n")
-    );
     html = replaceBlock(html, "MURO:comunidades", muroHtml(communities));
-    html = replaceCount(html, "muro-comunidades", communities.length);
-    return replaceBlock(html, "CTA:interes-participar", interesCta("Me gustaría formar parte"));
+    return html;
   },
 
   "directorio/index.html": (html) => {

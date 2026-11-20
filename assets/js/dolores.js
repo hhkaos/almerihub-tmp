@@ -1,89 +1,58 @@
-// AlmeriHub — selector de dolores de la portada.
-//
-// La portada no empieza explicando qué es esto, sino preguntando con qué te
-// identificas. Sin JavaScript cada dolor es un enlace normal al directorio con
-// sus filtros en la URL, que es un destino razonable. Aquí se convierten en
-// botones de selección múltiple que enseñan la respuesta correspondiente sin
-// salir de la página.
-//
-// Los textos de respuesta ya están en el HTML (bloque RESP:dolores, generado
-// desde content/dolores/*.md): este módulo solo decide cuáles se ven.
-//
-// Cada necesidad lleva su propio destino en el HTML (la cabecera `destino:` de
-// su fichero), así que aquí no se compone ninguna URL: solo se decide qué
-// respuestas se ven.
-//
-// La selección se refleja en la URL (?d=…) para que se pueda compartir o
-// recargar sin perderla. No se guarda nada en el navegador.
-
-const lista = document.querySelector(".dolor-list");
-const respuesta = document.getElementById("respuesta");
-
-if (lista && respuesta) {
-  const items = [...lista.querySelectorAll(".dolor")];
-  const textos = [...respuesta.querySelectorAll(".dolor-texto")];
-  const elegidos = new Set();
-
-  // Los enlaces pasan a ser botones: con JS ya no navegan, actúan en la página.
-  for (const item of items) {
-    item.setAttribute("role", "button");
-    item.setAttribute("aria-pressed", "false");
-    item.removeAttribute("href");
-    item.tabIndex = 0;
-  }
-
-  function apply({ updateUrl = true } = {}) {
-    for (const item of items) {
-      item.setAttribute("aria-pressed", String(elegidos.has(item.dataset.dolor)));
-    }
-    for (const texto of textos) {
-      texto.hidden = !elegidos.has(texto.dataset.dolor);
-    }
-    respuesta.hidden = elegidos.size === 0;
-
-    if (!updateUrl) return;
-    const url = new URL(location.href);
-    if (elegidos.size) url.searchParams.set("d", [...elegidos].join(","));
-    else url.searchParams.delete("d");
-    history.replaceState(null, "", url);
-  }
-
-  function alternar(item) {
-    const id = item.dataset.dolor;
-    if (elegidos.has(id)) elegidos.delete(id);
-    else elegidos.add(id);
-    apply();
-  }
-
-  for (const item of items) {
-    item.addEventListener("click", (e) => {
-      e.preventDefault();
-      alternar(item);
-    });
-    // Sin href ya no es un enlace: hay que reponer el teclado a mano.
-    item.addEventListener("keydown", (e) => {
-      if (e.key !== " " && e.key !== "Enter") return;
-      e.preventDefault();
-      alternar(item);
-    });
-  }
-
-  // Selección que viene en la URL (?d=…): enlace compartido o recarga.
-  for (const id of (new URLSearchParams(location.search).get("d") ?? "")
-    .split(",")
-    .filter(Boolean)) {
-    if (items.some((i) => i.dataset.dolor === id)) elegidos.add(id);
-  }
-  apply({ updateUrl: false });
+// Cada opción conserva su enlace como alternativa cuando no hay JavaScript.
+const lista = document.querySelector('.dolor-list');
+const respuesta = document.getElementById('respuesta');
+const modal = document.querySelector('.buscador-modal');
+const abrir = document.querySelector('.buscador-abrir');
+const cerrar = document.querySelector('.buscador-cerrar');
+if (modal && abrir && cerrar) {
+  abrir.addEventListener('click', () => modal.showModal());
+  cerrar.addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
 }
 
-/* ---------- muro de comunidades ----------
-   El HTML las trae en un orden estable (para que el diff del build sea
-   legible), pero la web promete que aquí no hay ranking: se barajan en cada
-   carga, igual que el grid del directorio. Sin JavaScript el orden es el del
-   documento y el aviso sigue siendo cierto. */
+if (lista && respuesta) {
+  const items = [...lista.querySelectorAll('.dolor')];
+  const textos = [...respuesta.querySelectorAll('.dolor-texto')];
+  const volver = respuesta.querySelectorAll('.volver');
+  const pie = document.querySelector('.selector-pie');
+  let ultimaOpcion = null;
+  function mostrar(id, actualizar = true) {
+    const item = items.find((opcion) => opcion.dataset.dolor === id);
+    if (item) ultimaOpcion = item;
+    lista.hidden = Boolean(item);
+    respuesta.hidden = !item;
+    pie.hidden = Boolean(item);
+    textos.forEach((texto) => { texto.hidden = texto.dataset.dolor !== id; });
+    if (actualizar) {
+      const url = new URL(location.href);
+      if (item) url.searchParams.set('d', id);
+      else url.searchParams.delete('d');
+      history.replaceState(null, '', url);
+    }
+    if (actualizar) {
+      const destino = item ? respuesta : lista;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        destino.animate(
+          [{ opacity: 0, transform: `translateX(${item ? '12px' : '-12px'})` }, { opacity: 1, transform: 'translateX(0)' }],
+          { duration: 220, easing: 'ease-out' }
+        );
+      }
+      (item ? respuesta.querySelector(`.dolor-texto[data-dolor="${id}"] h3`) : ultimaOpcion || items[0]).focus({ preventScroll: true });
+    }
+  }
+  items.forEach((item) => item.addEventListener('click', (event) => {
+    event.preventDefault();
+    mostrar(item.dataset.dolor);
+  }));
+  volver.forEach((boton) => boton.addEventListener('click', () => mostrar(null)));
+  const inicial = new URLSearchParams(location.search).get('d')?.split(',')[0];
+  if (items.some((item) => item.dataset.dolor === inicial)) {
+    modal.showModal();
+    mostrar(inicial, false);
+  }
+}
 
-const muro = document.querySelector(".muro");
+const muro = document.querySelector('.muro');
 if (muro) {
   const items = [...muro.children];
   for (let i = items.length - 1; i > 0; i--) {
@@ -91,4 +60,9 @@ if (muro) {
     [items[i], items[j]] = [items[j], items[i]];
   }
   muro.replaceChildren(...items);
+  const copia = muro.cloneNode(true);
+  copia.setAttribute("aria-hidden", "true");
+  copia.inert = true;
+  muro.parentElement.append(copia);
+  muro.parentElement.classList.add("animada");
 }

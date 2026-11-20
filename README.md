@@ -32,7 +32,7 @@ Para no vender humo, lo que hay ahora mismo:
 ## Cómo participar
 
 **Para decir que algo te interesa no hace falta cuenta de GitHub ni saber programar.**
-Las vías están en [la portada](https://almerihub.github.io/#participar):
+Las vías están en [Contribuir](https://almerihub.github.io/contribuir/) y en el [directorio de personas](https://almerihub.github.io/directorio/#personas):
 
 - Decir que te interesaría aparecer en el futuro directorio de personas.
 - Proponer una iniciativa que busque gente.

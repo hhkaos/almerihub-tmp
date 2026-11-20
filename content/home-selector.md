@@ -1,3 +1,3 @@
-## ¿Tienes alguna de estas necesidades?
+## ¿Qué buscas?
 
-Marca cuales para leer algunos consejos.
+Elige lo que más se acerque a ti.

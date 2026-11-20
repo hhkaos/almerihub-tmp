@@ -8,8 +8,8 @@ Es un repo de GitHub. Todo lo que ves se cambia con un *pull request*, y no hace
 saber programar para la mayoría de cosas.
 
 > **Si solo quieres decir que te interesa participar, no necesitas nada de esto.**
-> Ni cuenta de GitHub, ni saber programar: las vías están en la portada, en
-> [cómo participar](https://almerihub.github.io/#participar). Este documento es para
+> Ni cuenta de GitHub, ni saber programar: puedes expresarlo desde el
+> [directorio de personas](https://almerihub.github.io/directorio/#personas). Este documento es para
 > quien quiere cambiar el contenido o el código.
 
 Si algo de aquí no se entiende, [abre un issue](https://github.com/AlmeriHub/almerihub.github.io/issues/new)
