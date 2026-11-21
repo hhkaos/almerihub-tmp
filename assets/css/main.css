@@ -747,6 +747,8 @@ img.avatar {
    pantallas ahora está a un clic. El resumen cerrado es lo que se escanea. */
 /* `display:flex` en summary se come el marcador nativo en varios navegadores,
    así que el indicador de abierto/cerrado se dibuja a mano. */
+.person-group { margin: 0.7rem 0; }
+.person-group .facet-label { display: block; margin-bottom: 0.35rem; }
 .card-mas { position: relative; z-index: 1; margin-top: 0.1rem; border: 0; padding: 0; }
 .card-mas > summary {
   min-height: 2.25rem;
@@ -864,7 +866,6 @@ img.avatar {
   background: color-mix(in srgb, var(--t-persona) 7%, var(--superficie));
   color: var(--texto-suave);
   font-size: 0.93rem;
-  max-width: 48rem;
 }
 .notice strong { color: var(--texto); }
 
@@ -872,7 +873,7 @@ img.avatar {
    Sin JavaScript son dos enlaces a dos secciones visibles; con JavaScript, un
    tablist de verdad. */
 
-.dir-title { margin-bottom: 0.75rem; padding-top: 1.75rem; }
+.dir-title { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.75rem; padding-top: 1.75rem; }
 
 .tabs {
   display: flex;
@@ -882,6 +883,9 @@ img.avatar {
   border-bottom: 1px solid var(--borde);
 }
 .tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radio) var(--radio) 0 0;
   color: var(--texto-suave);
@@ -890,6 +894,16 @@ img.avatar {
   border-bottom: 3px solid transparent;
   margin-bottom: -0.3rem;
 }
+.tabs .ico {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .tabs a:hover { color: var(--texto); }
 .tabs a[aria-selected="true"] {
   color: var(--texto);
@@ -897,7 +911,12 @@ img.avatar {
 }
 
 .tab-panel { padding-top: 0; }
-.standby-head { margin-top: 2.5rem; }
+.directory-note { color: var(--texto-suave); font-size: 0.875rem; }
+.directory-note p { margin: 0 0 1rem; }
+.tab-count { flex: none; background: var(--cal-hondo); border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8rem; }
+.standby { margin-top: 2.5rem; }
+.standby > summary { cursor: pointer; color: var(--texto); font-weight: 600; }
+.standby > summary:hover { color: var(--almagra); }
 
 /* Aviso de dato que falta upstream, no de prototipo: otro color para que no se
    confunda con el aviso de "esto es ficticio". */
@@ -1315,3 +1334,74 @@ details > p:last-child { padding-bottom: 0.75rem; }
 
 .site-foot-home { margin-top: 0; text-align: center; }
 .site-foot-home ul { justify-content: center; }
+
+/* Fichas compactas de personas y detalle ampliado. */
+.person-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.person-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-person:focus-within { outline: 2px solid var(--t-persona); outline-offset: 3px; }
+.person-details > summary { cursor: pointer; color: var(--acento-texto); font-weight: 600; font-size: 0.85rem; }
+.person-modal { width: min(42rem, calc(100% - 2rem)); max-height: min(85vh, 48rem); overflow-y: auto; padding: 1.5rem; border: 1px solid var(--borde); border-radius: var(--radio); color: var(--texto); background: var(--superficie); }
+.person-modal::backdrop { background: rgb(0 0 0 / 65%); }
+.person-modal h2 { margin: 0 2.5rem 0 0; }
+.person-modal h3 { margin: 1.5rem 0 0.5rem; }
+.person-modal-close { position: sticky; top: 0; float: right; width: 2.5rem; height: 2.5rem; border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--texto); font-size: 1.5rem; cursor: pointer; }
+.person-profile-kind { margin: 0.2rem 0 1.25rem; color: var(--texto-suave); font-size: 0.875rem; }
+.person-detail-content .person-group { padding-block: 0; }
+.person-modal .person-group { margin: 1.25rem 0; }
+.person-modal .person-group h3 { margin: 0 0 0.5rem; line-height: 1.3; }
+.person-modal .person-group p { margin: 0; }
+
+/* Colores por tipo de etiqueta; la leyenda y los textos también explican su significado. */
+.person-tags .tag-topic, .legend-dot.tag-topic { background: #e8efff; border-color: #b4c8f4; color: #173c83; }
+.person-tags .tag-open, .legend-dot.tag-open { background: #e1f3ec; border-color: #a2d5c0; color: #145a44; }
+.person-tags .tag-contribution, .legend-dot.tag-contribution { background: #fff0df; border-color: #e9c49b; color: #78410b; }
+.person-tags .tag-community { background: #eee8f9; border-color: #c8b8e4; color: #513579; }
+.person-legend, .interest-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; list-style: none; padding: 0; color: var(--texto-suave); font-size: 0.8rem; }
+.person-legend { margin: 0 0 1rem; }
+.interest-legend { margin: 0 0 0.8rem; }
+.person-legend li, .interest-legend li, .interest-tags li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend-dot { width: 0.7rem; height: 0.7rem; border: 1px solid; border-radius: 50%; }
+.interest-bars { display: inline-flex; align-items: end; gap: 2px; height: 0.9rem; flex: none; }
+.interest-bars i { width: 3px; border-radius: 1px; background: #a9b5cb; }
+.interest-bars i:nth-child(1) { height: 35%; background: #2453aa; }
+.interest-bars i:nth-child(2) { height: 65%; }
+.interest-bars i:nth-child(3) { height: 100%; }
+.interest-bars.level-2 i:nth-child(2), .interest-bars.level-3 i { background: #2453aa; }
+.person-photo { object-fit: cover; padding: 0; }
+
+/* Cabecera y secciones del perfil: contacto visible y detalle bajo demanda. */
+.person-profile-header { display: flex; align-items: center; gap: 1rem; padding: 0; }
+.person-profile-header .person-photo { width: 4rem; height: 4rem; border-radius: 50%; flex: none; }
+.person-profile-header .person-profile-kind { margin: 0.2rem 0 0; }
+.person-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 1.25rem 0 1.5rem; font-size: 0.9rem; }
+.person-contact .btn { min-height: 2.5rem; }
+.person-modal .person-group { margin: 1.4rem 0; }
+.person-interests { border-block: 1px solid var(--borde); padding: 0.9rem 0; margin: 1.4rem 0; }
+.person-interests > summary { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--texto); font-weight: 700; list-style: none; }
+.person-interests > summary::-webkit-details-marker { display: none; }
+.person-interests > summary::before { content: "▸"; color: var(--acento-texto); }
+.person-interests[open] > summary::before { content: "▾"; }
+.person-interests > summary span { color: var(--texto-tenue); font-size: 0.8rem; font-weight: 400; }
+.person-interests-intro { color: var(--texto-suave); font-size: 0.85rem; margin: 0.8rem 0 0.5rem; }
+.person-modal .person-interests .person-group { margin: 1rem 0; }
+
+.person-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding-right: 2.5rem; }
+.person-modal .person-name-row h2 { margin: 0; }
+.person-kind-chip { border-radius: 999px; padding: 0.15rem 0.55rem; background: var(--cal-hondo); color: var(--texto-suave); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.person-socials { display: flex; gap: 0.4rem; margin-top: 0.45rem; }
+.person-socials a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--borde); border-radius: 50%; color: var(--texto); text-decoration: none; font-size: 0.75rem; font-weight: 700; }
+.person-socials a:hover { background: var(--cal-hondo); }
+.profile-tabs { display: flex; gap: 0.25rem; overflow-x: auto; border-bottom: 1px solid var(--borde); margin-top: 1.4rem; }
+.profile-tabs button { flex: none; padding: 0.65rem 0.7rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--texto-suave); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.profile-tabs button[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--almagra); }
+.profile-tabs button:focus-visible, .person-socials a:focus-visible { outline: 2px solid var(--almagra); outline-offset: -2px; }
+
+.person-socials svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+
+/* La pestaña identifica su contenido y el desplazamiento queda en el modal. */
+.person-modal .profile-tab-panel {
+  min-height: 8rem;
+  margin: 0;
+  padding: 1rem 0 0;
+}
+.person-modal .profile-tab-panel > h3 { display: none; }

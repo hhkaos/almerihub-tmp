@@ -63,6 +63,7 @@ if (nav && panels.length) {
     const hash = location.hash.slice(1);
     if (!hash) return tabs[0].dataset.tab;
     const panel = document.getElementById(hash)?.closest(".tab-panel");
+    if (panel && hash === "standby") document.getElementById("standby").open = true;
     return panel ? panel.id : hash;
   };
 

@@ -41,23 +41,21 @@
          página; con JavaScript (assets/js/pestanas.js) se comportan como
          pestañas y solo se ve una. -->
     <nav class="tabs" id="tabs-directorio" aria-label="Secciones del directorio">
-      <a href="#personas" data-tab="personas">Personas</a>
-      <a href="#comunidades" data-tab="comunidades">Comunidades</a>
+      <a href="#comunidades" data-tab="comunidades"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg>Comunidades y Conferencias <span class="tab-count"><span data-count-for="grid-activas">7</span><span class="sr-only"> comunidades activas</span></span></a>
+      <a href="#personas" data-tab="personas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Personas</a>
     </nav>
 
-    <section id="personas" class="tab-panel" aria-labelledby="h-personas">
+    <section id="personas" class="tab-panel" aria-label="Personas">
       <!-- MD:directorio-personas — texto en content/directorio-personas.md -->
-      <h2>Personas</h2>
-      <p>Filtra por intereses y motivaciones para ver cómo se buscaría a alguien afín.</p>
+
         <!-- /MD:directorio-personas -->
       <p class="notice">
-        <strong>Prototipo:</strong> perfiles ficticios para mostrar cómo podría
-        funcionar el directorio. No existe todavía y nadie está dado de alta: esto
-        está inventado para que puedas opinar sobre la idea.
+        <strong>Prototipo:</strong> la ficha de Raúl es real y se ha incluido con su autorización.
+        Las demás son perfiles ficticios para explorar cómo podría funcionar el directorio.
       </p>
       <!-- CARDS:personas — generado desde data/people-prototype.json. No editar a mano. -->
       <details class="filters filters-compact" id="filtros-personas" hidden>
-        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
+        <summary><span>Filtra para ver cómo se buscaría a alguien afín.</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
         <div class="filters-body">
         <div class="filter-group" role="group" aria-label="Intereses">
           <span class="facet-label">Intereses</span>
@@ -72,86 +70,67 @@
           </div>
         </div>
       </details>
+      <ul class="person-legend" aria-label="Leyenda de etiquetas"><li><span class="legend-dot tag-topic" aria-hidden="true"></span>Temáticas y hobbies</li><li><span class="legend-dot tag-open" aria-hidden="true"></span>Estoy abierto a</li><li><span class="legend-dot tag-contribution" aria-hidden="true"></span>Puedo aportar</li></ul>
       <ul class="grid grid-personas" id="grid-personas">
-      <li class="card card-person" data-type="persona" data-interests="programacion software-libre" data-motivations="aprender conocer-gente">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">N</div>
-          <div>
-            <h3>Nura</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
+      <li class="card card-person card-person-real" data-type="persona" data-interests="programacion datos-ia software-libre ciberseguridad" data-motivations="organizar compartir conocer-gente acompanar">
+        <div class="card-top"><img class="avatar person-photo" src="https://links.rauljimenez.info/images/avatar@2x.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><h3>Raúl Jiménez</h3><div class="meta"><span class="type">Perfil real</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">IA y aprendizaje automático</li><li class="tag-topic">APIs y diseño de APIs</li><li class="tag-topic">Visualización de datos</li><li class="tag-topic">Documentación y comunicación técnica</li><li class="more">Ver 17 más</li></ul>
+        <details class="person-details"><summary>Ver perfil de Raúl Jiménez</summary><div class="person-detail-content">
+          <header class="person-profile-header"><img class="avatar person-photo" src="https://links.rauljimenez.info/images/avatar@2x.png" alt="" width="128" height="128" loading="lazy" decoding="async"><div><div class="person-name-row"><h2>Raúl Jiménez</h2><span class="person-kind-chip">Perfil real</span></div><nav class="person-socials" aria-label="Perfiles sociales"><a href="https://github.com/hhkaos" rel="noopener" aria-label="GitHub (sitio externo)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.18c-3.14.68-3.8-1.33-3.8-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.72-1.5-2.5-.28-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.11 2.99.73.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1v3.12c0 .3.21.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg></a><a href="https://www.linkedin.com/in/jimenezortegaraul/" rel="noopener" aria-label="LinkedIn (sitio externo)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.3 9H6.7V21H3.3ZM9 9h3.3v1.64h.05A3.62 3.62 0 0 1 15.6 8.7c3.48 0 4.1 2.29 4.1 5.26V21h-3.4v-6.24c0-1.49-.03-3.4-2.08-3.4-2.08 0-2.4 1.62-2.4 3.29V21H9Z"/></svg></a><a href="https://bsky.app/profile/rauljimenez.info" rel="noopener" aria-label="Bluesky (sitio externo)" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.4C10.9 8.3 7.9 4.3 5.1 2.4 2.5.6 1.5.9.9 1.2.3 1.5.2 2.5.2 3.1c0 .6.3 5  .5 5.7.6 2.3 3 3 5.2 2.7-3.8.6-7.2 2-2.8 6.8 4.8 5 6.5-1.1 7.4-4.2.2-.6.3-.9.5-.9s.3.3.5.9c.9 3.1 2.6 9.2 7.4 4.2 4.4-4.8 1-6.2-2.8-6.8 2.2.3 4.6-.4 5.2-2.7.2-.7.5-5.1.5-5.7 0-.6-.1-1.6-.7-1.9-.6-.3-1.6-.6-4.2 1.2-2.8 1.9-5.8 5.9-6.9 8Z"/></svg></a></nav></div></header>
+          <div class="profile-tabs-content">
+            <section class="person-group profile-tab-panel" data-tab-label="Estoy abierto a"><h3>Estoy abierto a</h3><ul class="tags person-tags"><li class="tag-open">Organizar eventos</li><li class="tag-open">Conocer y conectar con personas</li><li class="tag-open">Participar en eventos y comunidades</li><li class="tag-open">Acompañar a quien llega</li></ul></section>
+            <section class="person-group profile-tab-panel" data-tab-label="Puedo aportar"><h3>Puedo aportar</h3><ul class="tags person-tags"><li class="tag-contribution">Mentorizar</li><li class="tag-contribution">Organizar eventos</li><li class="tag-contribution">Conectar personas</li><li class="tag-contribution">Compartir conocimientos y recursos</li><li class="tag-contribution">Dar charlas o talleres</li><li class="tag-contribution">Ayudar a crear y dinamizar comunidades</li></ul></section>
+            <section class="person-group profile-tab-panel" data-tab-label="Temas"><h3>Temas</h3><ul class="interest-legend" aria-label="Intensidad del interés"><li><span class="interest-bars level-1" aria-hidden="true"><i></i><i></i><i></i></span> Me llama la atención</li><li><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span> Me interesa</li><li><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span> Me interesa mucho</li></ul><ul class="tags person-tags interest-tags"><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>IA y aprendizaje automático</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>APIs y diseño de APIs</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Visualización de datos</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Documentación y comunicación técnica</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>IA generativa y modelos de lenguaje</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Contribuidores individuales</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>JavaScript y TypeScript</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Código abierto</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Comunidades de código abierto</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Rendimiento</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Español</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Web</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Crianza</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span><span>Inglés</span><span class="sr-only">: Me interesa</span></li><li class="tag-topic"><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span><span>Europa</span><span class="sr-only">: Me interesa</span></li><li class="tag-topic"><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span><span>Tecnología geoespacial y SIG</span><span class="sr-only">: Me interesa</span></li><li class="tag-topic"><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span><span>Seguridad</span><span class="sr-only">: Me interesa</span></li><li class="tag-topic"><span class="interest-bars level-1" aria-hidden="true"><i></i><i></i><i></i></span><span>Developer Relations</span><span class="sr-only">: Me llama la atención</span></li></ul></section>
+            <section class="person-group profile-tab-panel" data-tab-label="Hobbies"><h3>Hobbies</h3><ul class="interest-legend" aria-label="Intensidad del interés"><li><span class="interest-bars level-1" aria-hidden="true"><i></i><i></i><i></i></span> Me llama la atención</li><li><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span> Me interesa</li><li><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span> Me interesa mucho</li></ul><ul class="tags person-tags interest-tags"><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Buceo</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-3" aria-hidden="true"><i></i><i></i><i></i></span><span>Patinar</span><span class="sr-only">: Me interesa mucho</span></li><li class="tag-topic"><span class="interest-bars level-2" aria-hidden="true"><i></i><i></i><i></i></span><span>Bicicleta</span><span class="sr-only">: Me interesa</span></li></ul></section>
           </div>
-        </div>
-        <p class="desc">Estoy aprendiendo a programar por mi cuenta</p>
-        <ul class="tags"><li>Programación</li><li>Software libre</li><li>Aprender</li><li>Conocer gente</li></ul>
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          <div class="facet"><span class="facet-label">Aportaría</span><ul class="facet-items"><li>Quedar a estudiar o a hacer ejercicios con más gente</li><li>Ir a charlas de nivel inicial sin sentirme fuera de sitio</li></ul></div>
-          <div class="facet"><span class="facet-label">Comunidades que le encajarían</span><ul class="facet-items"><li>Grupos de desarrollo web</li><li>Iniciativas para quien empieza</li></ul></div>
-        </details>
+          <section class="person-group"><h3>Comunidades en las que he participado</h3><ul class="tags person-tags"><li class="tag-community">La Jaquería</li><li class="tag-community">Jam Attack</li><li class="tag-community">AlmeríaTech</li><li class="tag-community">Wikiproyecto Almería</li></ul></section>
+          <div class="person-group"><span class="facet-label">Iniciativa propuesta</span><p><a href="../iniciativas/#h-open-space-ia">Open Space sobre IA</a></p></div>
+        </div></details>
+      </li>
+      <li class="card card-person" data-type="persona" data-interests="programacion software-libre" data-motivations="aprender conocer-gente">
+        <div class="card-top"><div class="avatar" aria-hidden="true">N</div><div><h3>Nura</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">Programación</li><li class="tag-topic">Software libre</li><li class="tag-open">Aprender</li><li class="tag-open">Conocer gente</li></ul>
+        <details class="person-details"><summary>Ver perfil de Nura</summary><div class="person-detail-content">
+          <h2>Nura</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span><ul class="tags person-tags"><li class="tag-topic">Programación</li><li class="tag-topic">Software libre</li><li class="tag-open">Aprender</li><li class="tag-open">Conocer gente</li></ul></div>
+          <div class="facet"><span class="facet-label">Cómo le gustaría aportar</span><ul class="facet-items"><li>Quedar a estudiar o a hacer ejercicios con más gente</li><li>Ir a charlas de nivel inicial sin sentirme fuera de sitio</li></ul></div>
+        </div></details>
       </li>
       <li class="card card-person" data-type="persona" data-interests="programacion software-libre ciberseguridad" data-motivations="compartir colaborar acompanar">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">C</div>
-          <div>
-            <h3>Chema</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Backend desde hace años, con ganas de contar lo que sé</p>
-        <ul class="tags"><li>Programación</li><li>Software libre</li><li>Ciberseguridad</li><li>Compartir lo que sé</li><li>Colaborar en proyectos</li><li>Acompañar a quien llega</li></ul>
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          <div class="facet"><span class="facet-label">Aportaría</span><ul class="facet-items"><li>Quedar con quien va por primera vez a un evento y presentarle a gente</li><li>Dar una charla o un taller cuando a alguna comunidad le encaje</li><li>Resolver dudas técnicas puntuales a quien esté empezando</li><li>Revisar código de proyectos abiertos de la provincia</li></ul></div>
-          <div class="facet"><span class="facet-label">Comunidades que le encajarían</span><ul class="facet-items"><li>Comunidades técnicas generalistas</li><li>Ciberseguridad</li></ul></div>
-        </details>
+        <div class="card-top"><div class="avatar" aria-hidden="true">C</div><div><h3>Chema</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">Programación</li><li class="tag-topic">Software libre</li><li class="tag-topic">Ciberseguridad</li><li class="tag-contribution">Compartir lo que sé</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-contribution">Acompañar a quien llega</li></ul>
+        <details class="person-details"><summary>Ver perfil de Chema</summary><div class="person-detail-content">
+          <h2>Chema</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span><ul class="tags person-tags"><li class="tag-topic">Programación</li><li class="tag-topic">Software libre</li><li class="tag-topic">Ciberseguridad</li><li class="tag-contribution">Compartir lo que sé</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-contribution">Acompañar a quien llega</li></ul></div>
+          <div class="facet"><span class="facet-label">Cómo le gustaría aportar</span><ul class="facet-items"><li>Quedar con quien va por primera vez a un evento y presentarle a gente</li><li>Dar una charla o un taller cuando a alguna comunidad le encaje</li><li>Resolver dudas técnicas puntuales a quien esté empezando</li><li>Revisar código de proyectos abiertos de la provincia</li></ul></div>
+        </div></details>
       </li>
       <li class="card card-person" data-type="persona" data-interests="educacion-stem hardware programacion" data-motivations="colaborar aprender">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">P</div>
-          <div>
-            <h3>Pau</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Doy clase en secundaria y quiero llevar más tecnología al aula</p>
-        <ul class="tags"><li>Educación y STEM</li><li>Hardware y cacharreo</li><li>Programación</li><li>Colaborar en proyectos</li><li>Aprender</li></ul>
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          <div class="facet"><span class="facet-label">Aportaría</span><ul class="facet-items"><li>Abrir el aula para actividades conjuntas con comunidades</li><li>Ayudar a adaptar talleres técnicos a público adolescente</li></ul></div>
-          <div class="facet"><span class="facet-label">Comunidades que le encajarían</span><ul class="facet-items"><li>Hacklabs</li><li>Divulgación y educación</li></ul></div>
-        </details>
+        <div class="card-top"><div class="avatar" aria-hidden="true">P</div><div><h3>Pau</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">Educación y STEM</li><li class="tag-topic">Hardware y cacharreo</li><li class="tag-topic">Programación</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-open">Aprender</li></ul>
+        <details class="person-details"><summary>Ver perfil de Pau</summary><div class="person-detail-content">
+          <h2>Pau</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span><ul class="tags person-tags"><li class="tag-topic">Educación y STEM</li><li class="tag-topic">Hardware y cacharreo</li><li class="tag-topic">Programación</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-open">Aprender</li></ul></div>
+          <div class="facet"><span class="facet-label">Cómo le gustaría aportar</span><ul class="facet-items"><li>Abrir el aula para actividades conjuntas con comunidades</li><li>Ayudar a adaptar talleres técnicos a público adolescente</li></ul></div>
+        </div></details>
       </li>
       <li class="card card-person" data-type="persona" data-interests="diseno accesibilidad programacion" data-motivations="compartir conocer-gente">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">I</div>
-          <div>
-            <h3>Irene</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Diseño interfaces y me obsesiona que sean usables por cualquiera</p>
-        <ul class="tags"><li>Diseño de producto</li><li>Accesibilidad</li><li>Programación</li><li>Compartir lo que sé</li><li>Conocer gente</li></ul>
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          <div class="facet"><span class="facet-label">Aportaría</span><ul class="facet-items"><li>Revisar la accesibilidad de proyectos o webs de comunidades</li><li>Contar cómo trabajar accesibilidad sin que cueste el doble</li></ul></div>
-          <div class="facet"><span class="facet-label">Comunidades que le encajarían</span><ul class="facet-items"><li>Diseño y experiencia de usuario</li><li>Proyectos de tecnología con impacto social</li></ul></div>
-        </details>
+        <div class="card-top"><div class="avatar" aria-hidden="true">I</div><div><h3>Irene</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">Diseño de producto</li><li class="tag-topic">Accesibilidad</li><li class="tag-topic">Programación</li><li class="tag-contribution">Compartir lo que sé</li><li class="tag-open">Conocer gente</li></ul>
+        <details class="person-details"><summary>Ver perfil de Irene</summary><div class="person-detail-content">
+          <h2>Irene</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span><ul class="tags person-tags"><li class="tag-topic">Diseño de producto</li><li class="tag-topic">Accesibilidad</li><li class="tag-topic">Programación</li><li class="tag-contribution">Compartir lo que sé</li><li class="tag-open">Conocer gente</li></ul></div>
+          <div class="facet"><span class="facet-label">Cómo le gustaría aportar</span><ul class="facet-items"><li>Revisar la accesibilidad de proyectos o webs de comunidades</li><li>Contar cómo trabajar accesibilidad sin que cueste el doble</li></ul></div>
+        </div></details>
       </li>
       <li class="card card-person" data-type="persona" data-interests="datos-ia videojuegos educacion-stem" data-motivations="organizar colaborar acompanar">
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">D</div>
-          <div>
-            <h3>Dani</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
-          </div>
-        </div>
-        <p class="desc">Se me da bien organizar cosas y me sobran las ganas</p>
-        <ul class="tags"><li>Datos e IA</li><li>Videojuegos</li><li>Educación y STEM</li><li>Organizar actividades</li><li>Colaborar en proyectos</li><li>Acompañar a quien llega</li></ul>
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          <div class="facet"><span class="facet-label">Aportaría</span><ul class="facet-items"><li>Estar pendiente de quien aparece por primera vez y que no se vaya sin hablar con nadie</li><li>Ayudar con la logística de un evento ya existente</li><li>Buscar espacios donde quedar en Almería</li><li>Echar una mano en iniciativas que estén arrancando</li></ul></div>
-          <div class="facet"><span class="facet-label">Comunidades que le encajarían</span><ul class="facet-items"><li>Cualquiera que esté montando algo</li><li>Eventos y encuentros</li></ul></div>
-        </details>
+        <div class="card-top"><div class="avatar" aria-hidden="true">D</div><div><h3>Dani</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        <ul class="tags person-tags"><li class="tag-topic">Datos e IA</li><li class="tag-topic">Videojuegos</li><li class="tag-topic">Educación y STEM</li><li class="tag-open">Organizar actividades</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-contribution">Acompañar a quien llega</li></ul>
+        <details class="person-details"><summary>Ver perfil de Dani</summary><div class="person-detail-content">
+          <h2>Dani</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span><ul class="tags person-tags"><li class="tag-topic">Datos e IA</li><li class="tag-topic">Videojuegos</li><li class="tag-topic">Educación y STEM</li><li class="tag-open">Organizar actividades</li><li class="tag-open">Colaborar en proyectos</li><li class="tag-contribution">Acompañar a quien llega</li></ul></div>
+          <div class="facet"><span class="facet-label">Cómo le gustaría aportar</span><ul class="facet-items"><li>Estar pendiente de quien aparece por primera vez y que no se vaya sin hablar con nadie</li><li>Ayudar con la logística de un evento ya existente</li><li>Buscar espacios donde quedar en Almería</li><li>Echar una mano en iniciativas que estén arrancando</li></ul></div>
+        </div></details>
       </li>
       </ul>
         <!-- /CARDS:personas -->
@@ -166,17 +145,10 @@
       </div>
     </section>
 
-    <section id="comunidades" class="tab-panel" aria-labelledby="h-comunidades">
-      <div class="grid-head">
-        <!-- MD:directorio-comunidades — texto en content/directorio-comunidades.md -->
-      <h2>Comunidades</h2>
-      <p>Orden aleatorio en cada visita: aquí no hay ranking. Los datos salen del <a href="https://combuilderses.github.io/communities-directory/es/" rel="noopener">directorio nacional de comunidades tech</a>, así que aparecer aquí no implica respaldar este proyecto.</p>
-        <!-- /MD:directorio-comunidades -->
-        <span class="count"><span data-count-for="grid-activas">7</span> en marcha</span>
-      </div>
+    <section id="comunidades" class="tab-panel" aria-label="Comunidades y Conferencias">
       <!-- FILTROS:comunidades — generado. No editar a mano. -->
       <details class="filters filters-compact" id="filtros-comunidades" hidden>
-        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
+        <summary><span>Filtrar comunidades activas</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
         <div class="filters-body">
           <div class="filter-group" role="group" aria-label="Tipo">
             <span class="facet-label">Tipo</span>
@@ -189,6 +161,11 @@
         </div>
       </details>
         <!-- /FILTROS:comunidades -->
+      <div class="directory-note">
+        <!-- MD:directorio-comunidades — texto en content/directorio-comunidades.md -->
+      <p>Orden aleatorio en cada visita: aquí no hay ranking. Los datos salen de <a href="https://combuilderses.github.io/communities-directory/es/" rel="noopener">este directorio</a>, así que aparecer aquí no implica respaldar este proyecto.</p>
+        <!-- /MD:directorio-comunidades -->
+      </div>
       <ul class="grid" id="grid-activas">
         <!-- CARDS:activas — generado. No editar a mano. -->
       <li class="card" data-type="tech-meetup" data-opento="">
@@ -302,13 +279,9 @@
         <div class="links"><a href="../contribuir/">Cómo añadirla</a></div>
       </li>
       </ul>
-    </section>
 
-      <div class="standby" id="standby">
-      <div class="grid-head standby-head">
-        <h2 id="h-standby">En stand-by</h2>
-        <span class="count"><span data-count-for="grid-standby">9</span> paradas</span>
-      </div>
+      <details class="standby" id="standby">
+      <summary>Otras comunidades que estuvieron activas <span class="count">(<span data-count-for="grid-standby">9</span>)</span></summary>
       <p class="section-intro">
         Estuvieron activas y ahora no. No se borran: dejan rastro de lo que ya se ha
         hecho aquí y varias podrían volver.
@@ -444,8 +417,9 @@
       </li>
         <!-- /CARDS:standby -->
       </ul>
-    </div>
-  </section>
+      </details>
+    </section>
+  </div>
 
 </main>
 
@@ -472,5 +446,6 @@
 <script type="module" src="../assets/js/communities.js"></script>
 <script type="module" src="../assets/js/filtros.js"></script>
 <script type="module" src="../assets/js/pestanas.js"></script>
+<script type="module" src="../assets/js/perfiles.js"></script>
 </body>
 </html>

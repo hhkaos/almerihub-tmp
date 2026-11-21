@@ -1,0 +1,103 @@
+{
+  "_readme": "Perfiles reales añadidos con autorización de la persona. Los ejemplos ficticios se mantienen en people-prototype.json.",
+  "profiles": [
+    {
+      "name": "Raúl Jiménez",
+      "interests": [
+        "programacion",
+        "datos-ia",
+        "software-libre",
+        "ciberseguridad"
+      ],
+      "motivations": [
+        "organizar",
+        "compartir",
+        "conocer-gente",
+        "acompanar"
+      ],
+      "interestLevels": {
+        "Me interesa mucho": [
+          "IA y aprendizaje automático",
+          "APIs y diseño de APIs",
+          "Visualización de datos",
+          "Documentación y comunicación técnica",
+          "IA generativa y modelos de lenguaje",
+          "Contribuidores individuales",
+          "JavaScript y TypeScript",
+          "Código abierto",
+          "Comunidades de código abierto",
+          "Rendimiento",
+          "Español",
+          "Web",
+          "Crianza"
+        ],
+        "Me interesa": [
+          "Inglés",
+          "Europa",
+          "Tecnología geoespacial y SIG",
+          "Seguridad"
+        ],
+        "Me llama la atención": [
+          "Developer Relations"
+        ]
+      },
+      "openTo": [
+        "Organizar eventos",
+        "Conocer y conectar con personas",
+        "Participar en eventos y comunidades",
+        "Acompañar a quien llega"
+      ],
+      "contributions": [
+        "Mentorizar",
+        "Organizar eventos",
+        "Conectar personas",
+        "Compartir conocimientos y recursos",
+        "Dar charlas o talleres",
+        "Ayudar a crear y dinamizar comunidades"
+      ],
+      "communities": [
+        "La Jaquería",
+        "Jam Attack",
+        "AlmeríaTech",
+        "Wikiproyecto Almería"
+      ],
+      "links": [
+        {
+          "label": "Web personal",
+          "url": "https://www.rauljimenez.info/"
+        },
+        {
+          "label": "Más enlaces",
+          "url": "https://links.rauljimenez.info/"
+        }
+      ],
+      "photo": "https://links.rauljimenez.info/images/avatar@2x.png",
+      "hobbyLevels": {
+        "Me interesa mucho": [
+          "Buceo",
+          "Patinar"
+        ],
+        "Me interesa": [
+          "Bicicleta"
+        ]
+      },
+      "socials": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/hhkaos",
+          "icon": "GH"
+        },
+        {
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/in/jimenezortegaraul/",
+          "icon": "in"
+        },
+        {
+          "name": "Bluesky",
+          "url": "https://bsky.app/profile/rauljimenez.info",
+          "icon": "BS"
+        }
+      ]
+    }
+  ]
+}

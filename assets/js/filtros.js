@@ -106,8 +106,8 @@ const personas = montarFiltros({
   counter: document.getElementById("cuenta-personas"),
   clearBtn: document.getElementById("limpiar-filtros"),
   vacio:
-    "Ningún perfil de ejemplo encaja con esa combinación. En un directorio real habría más variedad: quita algún filtro.",
-  nombre: "perfiles de ejemplo",
+    "Ningún perfil encaja con esa combinación. Prueba a quitar algún filtro.",
+  nombre: "perfiles",
 });
 
 if (personas) {
@@ -126,9 +126,7 @@ if (personas) {
 
 const comunidades = montarFiltros({
   panel: document.getElementById("filtros-comunidades"),
-  grids: [document.getElementById("grid-activas"), document.getElementById("grid-standby")].filter(
-    Boolean
-  ),
+  grids: [document.getElementById("grid-activas")].filter(Boolean),
   cardSel: ".card:not(.card-cta)",
   counter: document.getElementById("cuenta-comunidades"),
   clearBtn: document.getElementById("limpiar-comunidades"),

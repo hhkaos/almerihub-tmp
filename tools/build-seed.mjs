@@ -303,7 +303,7 @@ function communityFiltersHtml(list) {
     : `<p class="filters-nota">Todavía ninguna comunidad de Almería ha indicado a qué está abierta (ponentes, voluntariado, colaboraciones…). Es un campo nuevo del directorio nacional: que esté vacío significa que no hay información, <strong>no que digan que no</strong>. Pregúntales por su canal.</p>`;
 
   return `      <details class="filters filters-compact" id="filtros-comunidades" hidden>
-        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
+        <summary><span>Filtrar comunidades activas</span><span class="filters-count" id="cuenta-comunidades"></span></summary>
         <div class="filters-body">
           <div class="filter-group" role="group" aria-label="Tipo">
             <span class="facet-label">Tipo</span>
@@ -381,31 +381,52 @@ function chipList(slugs, vocab) {
   return `<ul class="tags">${labels.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
 }
 
-function personCardHtml(p, { interests, motivations }, { compact = false } = {}) {
-  // data-* en slugs: es sobre lo que filtra assets/js/filtros.js.
-  const data = `data-interests="${esc(p.interests.join(" "))}" data-motivations="${esc(
-    p.motivations.join(" ")
-  )}"`;
-
-  const detalle = compact
-    ? ""
-    : `
-        <details class="card-mas">
-          <summary>Cómo le gustaría aportar</summary>
-          ${facetList("Aportaría", p.contributions)}
-          ${facetList("Comunidades que le encajarían", p.communityInterests)}
-        </details>`;
-
+function personCardHtml(p, { interests, motivations }) {
+  const data = `data-interests="${esc(p.interests.join(" "))}" data-motivations="${esc(p.motivations.join(" "))}"`;
+  const tags = `<ul class="tags person-tags">${p.interests.map((v) => `<li class="tag-topic">${esc(interests[v])}</li>`).join("")}${p.motivations.map((v) => `<li class="tag-${["compartir", "acompanar"].includes(v) ? "contribution" : "open"}">${esc(motivations[v])}</li>`).join("")}</ul>`;
   return `      <li class="card card-person" data-type="persona" ${data}>
-        <div class="card-top">
-          <div class="avatar" aria-hidden="true">${esc(p.alias.slice(0, 1).toUpperCase())}</div>
-          <div>
-            <h3>${esc(p.alias)}</h3>
-            <div class="meta"><span class="type">Perfil ficticio</span></div>
+        <div class="card-top"><div class="avatar" aria-hidden="true">${esc(p.alias.slice(0, 1).toUpperCase())}</div><div><h3>${esc(p.alias)}</h3><div class="meta"><span class="type">Perfil ficticio</span></div></div></div>
+        ${tags}
+        <details class="person-details"><summary>Ver perfil de ${esc(p.alias)}</summary><div class="person-detail-content">
+          <h2>${esc(p.alias)}</h2><p class="person-profile-kind">Perfil ficticio</p>
+          <div class="person-group"><span class="facet-label">Intereses y motivaciones</span>${tags}</div>
+          ${facetList("Cómo le gustaría aportar", p.contributions)}
+        </div></details>
+      </li>`;
+}
+
+function realPersonCardHtml(p) {
+  const tags = (items, kind) => `<ul class="tags person-tags">${items.map((item) => `<li class="tag-${kind}">${esc(item)}</li>`).join("")}</ul>`;
+  const group = (label, items, kind) => `<section class="person-group"><h3>${esc(label)}</h3>${tags(items, kind)}</section>`;
+  const intensity = { "Me llama la atención": 1, "Me interesa": 2, "Me interesa mucho": 3 };
+  const bars = (level) => `<span class="interest-bars level-${level}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  const legend = Object.entries(intensity).map(([label, level]) => `<li>${bars(level)} ${esc(label)}</li>`).join("");
+  const interestTags = (levels) => Object.entries(levels).flatMap(([label, items]) => items.map((item) => `<li class="tag-topic">${bars(intensity[label])}<span>${esc(item)}</span><span class="sr-only">: ${esc(label)}</span></li>`)).join("");
+  const topics = interestTags(p.interestLevels);
+  const hobbies = interestTags(p.hobbyLevels ?? {});
+  const socialPaths = {
+    GitHub: "M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.18c-3.14.68-3.8-1.33-3.8-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.72-1.5-2.5-.28-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.11 2.99.73.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1v3.12c0 .3.21.65.78.54A11.3 11.3 0 0 0 12 .7Z",
+    LinkedIn: "M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.3 9H6.7V21H3.3ZM9 9h3.3v1.64h.05A3.62 3.62 0 0 1 15.6 8.7c3.48 0 4.1 2.29 4.1 5.26V21h-3.4v-6.24c0-1.49-.03-3.4-2.08-3.4-2.08 0-2.4 1.62-2.4 3.29V21H9Z",
+    Bluesky: "M12 10.4C10.9 8.3 7.9 4.3 5.1 2.4 2.5.6 1.5.9.9 1.2.3 1.5.2 2.5.2 3.1c0 .6.3 5  .5 5.7.6 2.3 3 3 5.2 2.7-3.8.6-7.2 2-2.8 6.8 4.8 5 6.5-1.1 7.4-4.2.2-.6.3-.9.5-.9s.3.3.5.9c.9 3.1 2.6 9.2 7.4 4.2 4.4-4.8 1-6.2-2.8-6.8 2.2.3 4.6-.4 5.2-2.7.2-.7.5-5.1.5-5.7 0-.6-.1-1.6-.7-1.9-.6-.3-1.6-.6-4.2 1.2-2.8 1.9-5.8 5.9-6.9 8Z"
+  };
+  const socials = (p.socials ?? []).map(({ name, url }) => `<a href="${esc(url)}" rel="noopener" aria-label="${esc(name)} (sitio externo)" title="${esc(name)}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${socialPaths[name] ?? ""}"/></svg></a>`).join("");
+  const previewTopics = p.interestLevels["Me interesa mucho"].slice(0, 4);
+  const remainingTopics = [...Object.values(p.interestLevels), ...Object.values(p.hobbyLevels ?? {})].reduce((total, items) => total + items.length, 0) - previewTopics.length;
+  const photo = p.photo ? `<img class="avatar person-photo" src="${esc(p.photo)}" alt="" width="128" height="128" loading="lazy" decoding="async">` : `<div class="avatar" aria-hidden="true">${esc(p.name.slice(0, 1).toUpperCase())}</div>`;
+  return `      <li class="card card-person card-person-real" data-type="persona" data-interests="${esc(p.interests.join(" "))}" data-motivations="${esc(p.motivations.join(" "))}">
+        <div class="card-top">${photo}<div><h3>${esc(p.name)}</h3><div class="meta"><span class="type">Perfil real</span></div></div></div>
+        <ul class="tags person-tags">${previewTopics.map((item) => `<li class="tag-topic">${esc(item)}</li>`).join("")}${remainingTopics > 0 ? `<li class="more">Ver ${remainingTopics} más</li>` : ""}</ul>
+        <details class="person-details"><summary>Ver perfil de ${esc(p.name)}</summary><div class="person-detail-content">
+          <header class="person-profile-header">${photo}<div><div class="person-name-row"><h2>${esc(p.name)}</h2><span class="person-kind-chip">Perfil real</span></div><nav class="person-socials" aria-label="Perfiles sociales">${socials}</nav></div></header>
+          <div class="profile-tabs-content">
+            <section class="person-group profile-tab-panel" data-tab-label="Estoy abierto a"><h3>Estoy abierto a</h3>${tags(p.openTo, "open")}</section>
+            <section class="person-group profile-tab-panel" data-tab-label="Puedo aportar"><h3>Puedo aportar</h3>${tags(p.contributions, "contribution")}</section>
+            <section class="person-group profile-tab-panel" data-tab-label="Temas"><h3>Temas</h3><ul class="interest-legend" aria-label="Intensidad del interés">${legend}</ul><ul class="tags person-tags interest-tags">${topics}</ul></section>
+            ${hobbies ? `<section class="person-group profile-tab-panel" data-tab-label="Hobbies"><h3>Hobbies</h3><ul class="interest-legend" aria-label="Intensidad del interés">${legend}</ul><ul class="tags person-tags interest-tags">${hobbies}</ul></section>` : ""}
           </div>
-        </div>
-        <p class="desc">${esc(p.headline)}</p>
-        ${chipList([...p.interests, ...p.motivations], { ...interests, ...motivations })}${detalle}
+          ${group("Comunidades en las que he participado", p.communities, "community")}
+          <div class="person-group"><span class="facet-label">Iniciativa propuesta</span><p><a href="../iniciativas/#h-open-space-ia">Open Space sobre IA</a></p></div>
+        </div></details>
       </li>`;
 }
 
@@ -426,7 +447,7 @@ function personFiltersHtml({ interests, motivations }) {
         </div>`;
 
   return `      <details class="filters filters-compact" id="filtros-personas" hidden>
-        <summary><span>Filtrar</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
+        <summary><span>Filtra para ver cómo se buscaría a alguien afín.</span><span class="filters-count" id="cuenta-personas" role="status" aria-live="polite"></span></summary>
         <div class="filters-body">${group("Intereses", interests, "interests")}${group(
           "Motivaciones",
           motivations,
@@ -666,6 +687,7 @@ const read = async (file) =>
 
 const config = await read("config.json");
 const people = await read("people-prototype.json");
+const realPeople = await read("people-real.json");
 const initiativesFile = await read("initiatives.json");
 const guionGrafo = await read("grafo.json");
 const repoUrl = (config.repoUrl ?? "").replace(/\/$/, "");
@@ -831,7 +853,9 @@ const PAGES = {
       "CARDS:personas",
       [
         personFiltersHtml(people),
+        '      <ul class="person-legend" aria-label="Leyenda de etiquetas"><li><span class="legend-dot tag-topic" aria-hidden="true"></span>Temáticas y hobbies</li><li><span class="legend-dot tag-open" aria-hidden="true"></span>Estoy abierto a</li><li><span class="legend-dot tag-contribution" aria-hidden="true"></span>Puedo aportar</li></ul>',
         '      <ul class="grid grid-personas" id="grid-personas">',
+        realPeople.profiles.map(realPersonCardHtml).join("\n"),
         people.profiles.map((p) => personCardHtml(p, people)).join("\n"),
         "      </ul>",
       ].join("\n")

@@ -24,7 +24,7 @@ Para no vender humo, lo que hay ahora mismo:
 | Estado | Qué es |
 |---|---|
 | **Funciona** | El **directorio de comunidades** de la provincia (activas y en stand-by), sincronizado con el [directorio nacional de comunidades tech](https://directory.communitybuilders.dev/), con filtros por tipo y por "abierta a…". |
-| **Es una demostración** | El **prototipo de directorio de personas** de la portada: 5 perfiles **inventados** con filtros que funcionan, para validar la idea. No hay directorio real y nadie está dado de alta. |
+| **Es una demostración** | El **prototipo de directorio de personas**: cinco perfiles ficticios y un perfil real incluido con autorización, con filtros para validar la idea. |
 | **Es una propuesta** | La sección de **iniciativas**: ideas que buscan colaboradores. Nada confirmado, y AlmeriHub no las organiza. |
 | **No existe todavía** | **Un directorio de eventos.** Es lo siguiente: hoy hay que seguir a cada comunidad por su cuenta. |
 | **Planeado, no existe** | Directorio de personas real con altas voluntarias, calendario unificado de eventos, mantenimiento distribuido. Ver [SPEC.md](SPEC.md). |
@@ -66,9 +66,9 @@ Se abre `index.html` en el navegador y ya.
   El JS solo baraja el orden de las comunidades, revalida sus datos en segundo plano y
   activa los filtros del prototipo de personas.
 - **El orden de las comunidades es aleatorio** en cada carga. No hay ranking.
-- **Los perfiles de personas son ficticios** y están etiquetados como tales en la propia
-  tarjeta, no solo en el aviso de la sección.
-- **Sin cookies, sin analítica, sin recursos de terceros.** Lo único que se guarda es una
+- **Los perfiles ficticios y reales están etiquetados** en sus tarjetas. El perfil real
+  se ha incluido con autorización de la persona.
+- **Sin cookies ni analítica.** La foto del perfil real se carga desde su web. Lo único que se guarda es una
   copia del directorio en `localStorage` para que cargue rápido.
 
 ```text
@@ -86,11 +86,13 @@ assets/css/main.css          estilos (mobile-first)
 assets/js/communities.js     barajado + revalidación del directorio
 assets/js/dolores.js         selector de dolores de la portada
 assets/js/filtros.js         filtros del prototipo de personas
+assets/js/perfiles.js        modal y pestañas de los perfiles
 assets/img/logos/            copias locales de los logos del directorio
 assets/img/personas/         fotos de quien propone una iniciativa, si las cede
 
 data/config.json             URLs externas (repo, formularios). Ver abajo
 data/people-prototype.json   perfiles FICTICIOS del prototipo
+data/people-real.json        perfiles reales autorizados
 data/initiatives.json        iniciativas que buscan gente
 data/community-filter.json   afina el filtro de comunidades, normalmente vacío
 data/descriptions.json       descripciones de las tarjetas de comunidad
@@ -165,6 +167,7 @@ Los datos editables a mano:
 - **Perfiles del prototipo**: `data/people-prototype.json`. Todos ficticios, sin datos de
   contacto y sin nada que simule adopción. Los vocabularios `interests` y `motivations`
   del propio fichero generan los filtros.
+- **Perfiles reales autorizados**: `data/people-real.json`, separados de los ejemplos.
 - **Iniciativas**: `data/initiatives.json`. Lo que no está decidido se deja en `null` y la
   web escribe "por definir".
 - **Futuro directorio real de personas**: no implementado. El esquema del prototipo está
